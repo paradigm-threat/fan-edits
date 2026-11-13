@@ -73,9 +73,11 @@ The Flashback APK loads this site from `https://flashbackrepository.org`. It doe
 
 ## Distribution
 
-Sharing fan edits of movies between people who both own a copy of the original movie is 
-**still illegal** however there has never been any real enforcement of this rule, and so the easiest way
-to get a copy of my movies is to ask my in private message (on any social network). 
+**Own the original first.** This catalog is not a substitute for buying (or buying used) the studio release.
+
+Flashback’s non-negotiable line: free, non-commercial, ownership-gated fan edits are not a demonstrated revenue substitute for studio sales — cognizable fair-use market harm is **substitution**, and for noncommercial use that harm must be **shown**, not presumed (*Sony*, *Campbell*; full write-up in [`content/motivation.md`](content/motivation.md) and [`content/legal.md`](content/legal.md)). Commercial filtering businesses (CleanFlicks, VidAngel) and crowdfunded franchise films (Axanar) are a different fact pattern. This is a project position, not a courtroom guarantee.
+
+Feature bytes ride **IPFS** (catalog on the site / Relay); ask in private message on any social network if you need a seed pointer — and only after you own the source.
 
 ## Automatic download request
 

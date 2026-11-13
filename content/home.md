@@ -18,7 +18,7 @@ This is not a pirate archive. **You must own a legal copy of each original** bef
 
 Media rides **thin IPFS**: if a file is not on the network yet, it **needs to be seeded** — the hash is known; the bytes just are not available from any peer yet.
 
-**Why this exists:** it is not only about better cuts. It is about whether we are **allowed** to improve the films we own and share those cuts with friends. [Read the full motivation →](/motivation)
+**Why this exists:** it is not only about better cuts. It is about whether we are **allowed** to improve the films we own and share those cuts with friends — and whether “harm” means **diverted dollars**, not vibes. [Read the full motivation →](/motivation) · [Fair use & market harm](/content/blog/2026-10-30-fair-use-market-harm.md)
 
 ## Working on
 

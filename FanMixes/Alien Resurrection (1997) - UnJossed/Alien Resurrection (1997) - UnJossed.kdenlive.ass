@@ -1,0 +1,948 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Arial,48,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,2,0,2,40,40,40,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,00:00:30.26,00:00:32.86,Default,,0,0,0,,[ Alien Screeches, Faint ]
+Dialogue: 0,00:00:50.06,00:00:52.16,Default,,0,0,0,,[ Alien Roars, Faint ]
+Dialogue: 0,00:02:48.46,00:02:50.93,Default,,0,0,0,,[ Typing ]\N[ Hisses ]
+Dialogue: 0,00:03:06.46,00:03:09.63,Default,,0,0,0,,[ Ripley Narrating ]\NMy mommy always said\Nthere were no monsters.
+Dialogue: 0,00:03:09.70,00:03:11.70,Default,,0,0,0,,No real ones.
+Dialogue: 0,00:03:13.83,00:03:16.86,Default,,0,0,0,,But there are.\N[ Chattering ]
+Dialogue: 0,00:03:16.96,00:03:19.66,Default,,0,0,0,,[ Man ]\NWe've seen\Nno additional defects.
+Dialogue: 0,00:03:22.33,00:03:26.23,Default,,0,0,0,,She's perfect.\NMm-hmm.
+Dialogue: 0,00:03:26.30,00:03:28.30,Default,,0,0,0,,[ Breathing Heavily ]
+Dialogue: 0,00:03:31.40,00:03:33.40,Default,,0,0,0,,[ Electronic Whirring ]
+Dialogue: 0,00:03:37.33,00:03:39.33,Default,,0,0,0,,[ Machine Beeping ]
+Dialogue: 0,00:03:52.63,00:03:54.96,Default,,0,0,0,,Careful.
+Dialogue: 0,00:03:55.06,00:03:57.60,Default,,0,0,0,,Two centimeters.
+Dialogue: 0,00:03:57.66,00:04:02.30,Default,,0,0,0,,Okay.
+Dialogue: 0,00:04:02.40,00:04:04.30,Default,,0,0,0,,Yeah.
+Dialogue: 0,00:04:04.40,00:04:06.40,Default,,0,0,0,,Ready with that amnio.
+Dialogue: 0,00:04:08.86,00:04:10.63,Default,,0,0,0,,[ Beeping Continues ]
+Dialogue: 0,00:04:10.73,00:04:13.50,Default,,0,0,0,,Oh.\NAnd...
+Dialogue: 0,00:04:18.16,00:04:20.06,Default,,0,0,0,,there it is.
+Dialogue: 0,00:04:21.86,00:04:24.53,Default,,0,0,0,,- [ Gasps ]\N- [ Exhales ]
+Dialogue: 0,00:04:24.63,00:04:26.00,Default,,0,0,0,,No.
+Dialogue: 0,00:04:26.06,00:04:27.86,Default,,0,0,0,,[ Alarm Beeping ]
+Dialogue: 0,00:04:34.16,00:04:36.63,Default,,0,0,0,,[ Clicks ]\NBe careful.
+Dialogue: 0,00:04:39.90,00:04:41.66,Default,,0,0,0,,[ Alarm Stops ]
+Dialogue: 0,00:04:41.76,00:04:43.73,Default,,0,0,0,,[ Screeches ]
+Dialogue: 0,00:04:43.80,00:04:45.23,Default,,0,0,0,,Jesus.
+Dialogue: 0,00:04:48.73,00:04:50.06,Default,,0,0,0,,Clamp.
+Dialogue: 0,00:04:51.60,00:04:56.23,Default,,0,0,0,,What about her?\NCan we keep her alive?
+Dialogue: 0,00:04:56.33,00:04:58.23,Default,,0,0,0,,How's the host?
+Dialogue: 0,00:04:58.33,00:05:00.93,Default,,0,0,0,,- [ Beeping ]\N- Doing well.
+Dialogue: 0,00:05:05.30,00:05:07.56,Default,,0,0,0,,Sew her back up.
+Dialogue: 0,00:05:07.66,00:05:08.40,Default,,0,0,0,,[ Mouths Word ]
+Dialogue: 0,00:05:10.70,00:05:13.50,Default,,0,0,0,,Excellent work, everybody.
+Dialogue: 0,00:06:20.06,00:06:23.50,Default,,0,0,0,,[ Alien Screeching, Faint ]
+Dialogue: 0,00:06:36.50,00:06:38.50,Default,,0,0,0,,[ Hatch Opens ]
+Dialogue: 0,00:06:42.83,00:06:44.76,Default,,0,0,0,,And how is\Nour Number 8 today?
+Dialogue: 0,00:06:44.83,00:06:47.30,Default,,0,0,0,,Appears to be\Nin good health.
+Dialogue: 0,00:06:47.40,00:06:50.43,Default,,0,0,0,,Hmm?\NHow good?\NExcellent,
+Dialogue: 0,00:06:50.53,00:06:54.40,Default,,0,0,0,,as in completely off\Nour projected charts.
+Dialogue: 0,00:06:55.50,00:06:57.50,Default,,0,0,0,,Look at the scar tissue.
+Dialogue: 0,00:07:00.86,00:07:04.13,Default,,0,0,0,,See the recession?\NThis is from three days ago?
+Dialogue: 0,00:07:04.20,00:07:07.86,Default,,0,0,0,,Exactly.\NOh, this is good.
+Dialogue: 0,00:07:07.96,00:07:09.96,Default,,0,0,0,,This is very good.
+Dialogue: 0,00:07:12.00,00:07:15.20,Default,,0,0,0,,You're gonna make us all\Nvery proud.
+Dialogue: 0,00:07:18.33,00:07:19.83,Default,,0,0,0,,[ Grunting ]
+Dialogue: 0,00:07:19.93,00:07:23.46,Default,,0,0,0,,[ Gasps, Wheezing ]
+Dialogue: 0,00:07:23.56,00:07:25.66,Default,,0,0,0,,[ Choking ]
+Dialogue: 0,00:07:29.10,00:07:30.70,Default,,0,0,0,,[ Groans ]
+Dialogue: 0,00:07:30.76,00:07:32.90,Default,,0,0,0,,No.\N[ Panting ]
+Dialogue: 0,00:07:32.96,00:07:34.90,Default,,0,0,0,,Don't. I'm all right.
+Dialogue: 0,00:07:36.23,00:07:38.16,Default,,0,0,0,,Now try this.
+Dialogue: 0,00:07:39.36,00:07:41.36,Default,,0,0,0,,[ Mouthing Word ]
+Dialogue: 0,00:07:45.53,00:07:48.36,Default,,0,0,0,,- Hand.\N- Close.
+Dialogue: 0,00:07:48.46,00:07:50.46,Default,,0,0,0,,Glove.
+Dialogue: 0,00:07:59.46,00:08:02.43,Default,,0,0,0,,[ Woman Over Monitor ]\NNumber 8?
+Dialogue: 0,00:08:02.50,00:08:04.40,Default,,0,0,0,,Fruit.
+Dialogue: 0,00:08:04.50,00:08:07.56,Default,,0,0,0,,[ Woman Continues ]\NGood. Cherries.\NIt's unprecedented.
+Dialogue: 0,00:08:07.63,00:08:09.93,Default,,0,0,0,,Totally.\NShe's operating...
+Dialogue: 0,00:08:10.03,00:08:13.80,Default,,0,0,0,,at a completely adult capacity.
+Dialogue: 0,00:08:15.73,00:08:18.46,Default,,0,0,0,,What about her memories?\NThere are gaps.
+Dialogue: 0,00:08:18.56,00:08:21.76,Default,,0,0,0,,- And some degree\Nof synaptic dissonance.\N- [ Woman ] You know this.
+Dialogue: 0,00:08:21.86,00:08:23.76,Default,,0,0,0,,She's freaked.\N[ Woman ] Come on.
+Dialogue: 0,00:08:23.86,00:08:25.50,Default,,0,0,0,,It has connective difficulties,
+Dialogue: 0,00:08:25.56,00:08:28.73,Default,,0,0,0,,caused by a biochemical imbalance,\Ncausing emotional autism.
+Dialogue: 0,00:08:28.86,00:08:30.36,Default,,0,0,0,,Certain reactions—\NAll right,\Nwait a second!
+Dialogue: 0,00:08:30.46,00:08:34.56,Default,,0,0,0,,It has memories.\NWhy does it have memories?
+Dialogue: 0,00:08:34.66,00:08:37.00,Default,,0,0,0,,Well, I'm guessing, but...\Ninherited memories,
+Dialogue: 0,00:08:37.10,00:08:39.93,Default,,0,0,0,,passed down generationally\Nat a genetic level...
+Dialogue: 0,00:08:40.00,00:08:42.70,Default,,0,0,0,,by the aliens, like its strength.
+Dialogue: 0,00:08:42.79,00:08:47.00,Default,,0,0,0,,Plus a, uh,\Nhighly evolved form of instinct.
+Dialogue: 0,00:08:47.10,00:08:50.46,Default,,0,0,0,,An unexpected benefit\Nfrom the genetic crossing.
+Dialogue: 0,00:08:50.56,00:08:53.03,Default,,0,0,0,,Oh, ho, ho, ho, ho.\NI see.
+Dialogue: 0,00:08:53.10,00:08:55.63,Default,,0,0,0,,Stupid me.\NOf course.
+Dialogue: 0,00:08:55.73,00:08:58.80,Default,,0,0,0,,An unexpected benefit\Nofthe genetic process.
+Dialogue: 0,00:08:58.90,00:09:01.03,Default,,0,0,0,,Oh! And I didn't\Neven think of that!
+Dialogue: 0,00:09:01.10,00:09:02.93,Default,,0,0,0,,You're not thinking\Ntermination?
+Dialogue: 0,00:09:03.03,00:09:04.93,Default,,0,0,0,,Oh, boy,\Nam I thinking termination.
+Dialogue: 0,00:09:05.03,00:09:06.93,Default,,0,0,0,,General,\Nwe do not perceive this\Nto be a problem.
+Dialogue: 0,00:09:07.03,00:09:09.73,Default,,0,0,0,,Ellen Ripley died trying to\Nwipe this species out.
+Dialogue: 0,00:09:09.83,00:09:12.16,Default,,0,0,0,,For all intents and purposes,\Nshe succeeded.
+Dialogue: 0,00:09:12.23,00:09:14.66,Default,,0,0,0,,I'm not anxious to see her\Ntaking up her old hobbies.
+Dialogue: 0,00:09:14.80,00:09:17.26,Default,,0,0,0,,That won't happen.\NWe won't tell her.
+Dialogue: 0,00:09:17.33,00:09:20.50,Default,,0,0,0,,Oh, I see.\NAnd that's supposed\Nto comfort me?
+Dialogue: 0,00:09:21.93,00:09:24.63,Default,,0,0,0,,[ Beeping ]\N[ Male Electronic voice ]\NIdentification, please.
+Dialogue: 0,00:09:24.73,00:09:26.63,Default,,0,0,0,,[ Exhaling ]
+Dialogue: 0,00:09:26.73,00:09:28.60,Default,,0,0,0,,[ Whirring, Buzzes ]
+Dialogue: 0,00:09:28.73,00:09:30.66,Default,,0,0,0,,Please try again.\N[ Exhaling ]
+Dialogue: 0,00:09:30.76,00:09:33.10,Default,,0,0,0,,Thank you, General Perez.
+Dialogue: 0,00:09:33.20,00:09:36.43,Default,,0,0,0,,Bottom line is,\Nshe looks at me funny\None time,
+Dialogue: 0,00:09:36.53,00:09:38.43,Default,,0,0,0,,I'm putting her down.
+Dialogue: 0,00:09:38.53,00:09:40.80,Default,,0,0,0,,Okay, as far as I'm concerned,\NNumber 8...
+Dialogue: 0,00:09:40.90,00:09:44.60,Default,,0,0,0,,is a meat... by-product.
+Dialogue: 0,00:09:47.70,00:09:50.63,Default,,0,0,0,,Her Majesty here\Nis the real payoff.
+Dialogue: 0,00:09:50.70,00:09:52.63,Default,,0,0,0,,When does she start producing?\NDays.
+Dialogue: 0,00:09:52.70,00:09:54.66,Default,,0,0,0,,Less maybe.
+Dialogue: 0,00:09:55.66,00:09:59.16,Default,,0,0,0,,We need the cargo.\NI told you,\Nit's on its way.
+Dialogue: 0,00:10:00.20,00:10:02.20,Default,,0,0,0,,[ No Audible Dialogue ]
+Dialogue: 0,00:10:04.46,00:10:07.43,Default,,0,0,0,,[ Roaring ]
+Dialogue: 0,00:10:10.93,00:10:13.00,Default,,0,0,0,,[ Growling ]
+Dialogue: 0,00:10:37.36,00:10:39.36,Default,,0,0,0,,Fork.
+Dialogue: 0,00:10:40.36,00:10:43.86,Default,,0,0,0,,- Fuck.\N- It's-It's "fork."
+Dialogue: 0,00:10:47.30,00:10:50.10,Default,,0,0,0,,How did you—
+Dialogue: 0,00:10:51.40,00:10:53.83,Default,,0,0,0,,How did... we get you?
+Dialogue: 0,00:10:53.93,00:10:56.43,Default,,0,0,0,,Yes.\N[ Fork Clinks ]
+Dialogue: 0,00:10:56.53,00:10:58.53,Default,,0,0,0,,[ Sighs ]
+Dialogue: 0,00:10:59.70,00:11:03.46,Default,,0,0,0,,Hard work.\NWe used blood samples...
+Dialogue: 0,00:11:03.56,00:11:05.60,Default,,0,0,0,,from Fiori Sixteen on ice,
+Dialogue: 0,00:11:05.70,00:11:08.00,Default,,0,0,0,,where you died.
+Dialogue: 0,00:11:08.06,00:11:10.93,Default,,0,0,0,,We've remade you.\NWe cloned you.
+Dialogue: 0,00:11:16.50,00:11:19.40,Default,,0,0,0,,- Does it grow?\N- Yeah.
+Dialogue: 0,00:11:20.46,00:11:22.36,Default,,0,0,0,,Very rapidly.
+Dialogue: 0,00:11:22.46,00:11:25.26,Default,,0,0,0,,[ Chuckles ]\NIt's a queen.
+Dialogue: 0,00:11:27.13,00:11:29.50,Default,,0,0,0,,How did you know that?
+Dialogue: 0,00:11:29.60,00:11:32.96,Default,,0,0,0,,She'll breed.\NYou'll die.
+Dialogue: 0,00:11:34.10,00:11:36.66,Default,,0,0,0,,Everyone in the company\Nwill die.
+Dialogue: 0,00:11:36.76,00:11:38.66,Default,,0,0,0,,In the— In the-\NIn the company?
+Dialogue: 0,00:11:38.76,00:11:43.03,Default,,0,0,0,,Weyland-Yutani.\NRipley 8's\Nformer employers.
+Dialogue: 0,00:11:43.10,00:11:46.26,Default,,0,0,0,,Terran growth conglomerate.\NThey had...
+Dialogue: 0,00:11:46.36,00:11:48.60,Default,,0,0,0,,defense contracts\Nunder the military.
+Dialogue: 0,00:11:48.70,00:11:51.00,Default,,0,0,0,,[ Chuckles ]\N[ Fork Clinks ]
+Dialogue: 0,00:11:51.06,00:11:53.10,Default,,0,0,0,,I think you will find\Nthat, uh,
+Dialogue: 0,00:11:54.16,00:11:56.66,Default,,0,0,0,,things have changed\Na great deal since your time.
+Dialogue: 0,00:11:56.73,00:11:59.06,Default,,0,0,0,,I doubt that.
+Dialogue: 0,00:11:59.16,00:12:01.06,Default,,0,0,0,,We're not flying\Nblind here, you know.
+Dialogue: 0,00:12:01.16,00:12:05.16,Default,,0,0,0,,It's United Systems Military,\Nnot some greedy corporation.
+Dialogue: 0,00:12:05.26,00:12:06.83,Default,,0,0,0,,Oh.\N[ Chuckles ]
+Dialogue: 0,00:12:06.93,00:12:08.66,Default,,0,0,0,,Well, it won't\Nmake any difference.
+Dialogue: 0,00:12:11.30,00:12:13.23,Default,,0,0,0,,You're still gonna die.
+Dialogue: 0,00:12:15.43,00:12:17.33,Default,,0,0,0,,How do you feel about that?
+Dialogue: 0,00:12:22.60,00:12:24.93,Default,,0,0,0,,I wish you could understand\Nwhat we're trying to do here.
+Dialogue: 0,00:12:25.03,00:12:28.76,Default,,0,0,0,,The potential for this species\Ngoes way beyond\Nurban pacification.
+Dialogue: 0,00:12:28.86,00:12:31.10,Default,,0,0,0,,New alloys, new vaccines.
+Dialogue: 0,00:12:31.20,00:12:33.90,Default,,0,0,0,,Nothing like this we've ever seen\Non any world before.
+Dialogue: 0,00:12:34.00,00:12:36.43,Default,,0,0,0,,You should be very proud.
+Dialogue: 0,00:12:36.53,00:12:38.46,Default,,0,0,0,,Oh.
+Dialogue: 0,00:12:38.53,00:12:40.16,Default,,0,0,0,,I am.
+Dialogue: 0,00:12:40.23,00:12:43.00,Default,,0,0,0,,And the animal itself-
+Dialogue: 0,00:12:43.06,00:12:45.30,Default,,0,0,0,,wondrous.
+Dialogue: 0,00:12:45.36,00:12:49.46,Default,,0,0,0,,The potential, unbelievable,\Nonce we've tamed them.
+Dialogue: 0,00:12:49.53,00:12:51.46,Default,,0,0,0,,[ Chuckles ]
+Dialogue: 0,00:12:51.53,00:12:54.10,Default,,0,0,0,,Roll over. Play dead.
+Dialogue: 0,00:12:54.23,00:12:55.96,Default,,0,0,0,,Heel?\NMm-hmm.
+Dialogue: 0,00:12:56.06,00:12:58.63,Default,,0,0,0,,You can't teach it tricks.
+Dialogue: 0,00:12:58.73,00:13:02.73,Default,,0,0,0,,Why not?\NWe're teaching you.
+Dialogue: 0,00:13:24.33,00:13:27.63,Default,,0,0,0,,[ Man ]\NTime to enjoy some of\Nthe general's hospitality, Christie.
+Dialogue: 0,00:13:29.10,00:13:31.16,Default,,0,0,0,,Great.\NArmy food.
+Dialogue: 0,00:13:31.26,00:13:35.13,Default,,0,0,0,,Yeah. It'll do\Ntill we get the family wagon\Nup to spec, I reckon.
+Dialogue: 0,00:13:35.26,00:13:38.93,Default,,0,0,0,,Yeah.\NThat is if the natives\Nare friendly.
+Dialogue: 0,00:13:40.00,00:13:41.93,Default,,0,0,0,,How's that?
+Dialogue: 0,00:13:42.00,00:13:43.66,Default,,0,0,0,,Good.
+Dialogue: 0,00:13:43.76,00:13:46.20,Default,,0,0,0,,We expecting any,\Nuh, trouble?
+Dialogue: 0,00:13:46.26,00:13:50.30,Default,,0,0,0,,Nah. From Perez, I doubt it.\NBut you never know.\NWe've been there before.
+Dialogue: 0,00:13:50.43,00:13:52.60,Default,,0,0,0,,Where are the others?\NIn the cargo bay.
+Dialogue: 0,00:13:52.70,00:13:54.70,Default,,0,0,0,,[ Whirring ]
+Dialogue: 0,00:13:58.90,00:14:02.20,Default,,0,0,0,,[ Whistling "Popeye The Sailor Man" ]
+Dialogue: 0,00:14:09.26,00:14:11.26,Default,,0,0,0,,[ Whirring Stops ]\N[ Thuds ]
+Dialogue: 0,00:14:12.43,00:14:14.33,Default,,0,0,0,,[ Continues ]
+Dialogue: 0,00:14:14.43,00:14:17.56,Default,,0,0,0,,[ Making Monkey Sounds ]
+Dialogue: 0,00:14:19.16,00:14:21.16,Default,,0,0,0,,[ Screeches ]
+Dialogue: 0,00:14:21.30,00:14:23.83,Default,,0,0,0,,[ Monkey Sounds Continue ]\N[ Clicks Tongue ]
+Dialogue: 0,00:14:23.93,00:14:24.96,Default,,0,0,0,,[ Grunts ]
+Dialogue: 0,00:14:27.30,00:14:30.26,Default,,0,0,0,,What is wrong with you?
+Dialogue: 0,00:14:30.36,00:14:32.36,Default,,0,0,0,,[ Man ]\NJust a little target practice.
+Dialogue: 0,00:14:33.70,00:14:35.83,Default,,0,0,0,,vriess isn't complaining.
+Dialogue: 0,00:14:37.60,00:14:39.33,Default,,0,0,0,,Goddamn it!
+Dialogue: 0,00:14:40.40,00:14:42.56,Default,,0,0,0,,Johner, you son of a bitch!
+Dialogue: 0,00:14:42.66,00:14:46.30,Default,,0,0,0,,Come on, man.\NYou didn't feel a thing.
+Dialogue: 0,00:14:47.96,00:14:50.16,Default,,0,0,0,,[ Making Monkey Sounds ]
+Dialogue: 0,00:14:51.00,00:14:52.96,Default,,0,0,0,,[Johner]\NWhoa.
+Dialogue: 0,00:14:54.83,00:14:56.33,Default,,0,0,0,,The knife.
+Dialogue: 0,00:15:00.13,00:15:01.96,Default,,0,0,0,,Son of a bitch!
+Dialogue: 0,00:15:02.06,00:15:03.96,Default,,0,0,0,,[ Laughing ]
+Dialogue: 0,00:15:04.06,00:15:07.56,Default,,0,0,0,,[Johner]\NDon't push me, little Call.\NYou hang with us for a while,
+Dialogue: 0,00:15:07.63,00:15:10.30,Default,,0,0,0,,you'll find out\NI am not the man\Nwith whom to fuck!
+Dialogue: 0,00:15:15.83,00:15:19.23,Default,,0,0,0,,Hey, son, I'll give you\Nmy authorization code.
+Dialogue: 0,00:15:19.33,00:15:22.73,Default,,0,0,0,,It's E-A-T-M-E.\N[ Beeps ]
+Dialogue: 0,00:15:22.83,00:15:25.20,Default,,0,0,0,,[ Man Over Speaker ]\NI'm sorry, sir.\NCould you repeat that?
+Dialogue: 0,00:15:25.30,00:15:27.20,Default,,0,0,0,,Little prick.
+Dialogue: 0,00:16:12.56,00:16:14.63,Default,,0,0,0,,[ Male Electronic voice\NOver Loudspeaker]\NI am Father.
+Dialogue: 0,00:16:14.73,00:16:17.60,Default,,0,0,0,,Welcome to the U.S.M. Auriga.
+Dialogue: 0,00:16:17.66,00:16:21.40,Default,,0,0,0,,Step forward for\Ncontraband and weapons search.
+Dialogue: 0,00:16:21.46,00:16:24.43,Default,,0,0,0,,Please report\Nany infectious diseases...
+Dialogue: 0,00:16:24.53,00:16:26.40,Default,,0,0,0,,to the medical officers.
+Dialogue: 0,00:16:26.53,00:16:30.66,Default,,0,0,0,,Levels 7 through 12\Nare off-limits to civilians.\N[ Device Whirring ]
+Dialogue: 0,00:16:30.73,00:16:33.23,Default,,0,0,0,,Thank you foryour cooperation.
+Dialogue: 0,00:16:33.33,00:16:35.23,Default,,0,0,0,,Go.
+Dialogue: 0,00:16:37.36,00:16:40.56,Default,,0,0,0,,Get your hands up,\Nplease, sir.\NWhat?
+Dialogue: 0,00:16:40.66,00:16:42.96,Default,,0,0,0,,Could you get\Nyour hands up, please?
+Dialogue: 0,00:16:43.03,00:16:45.03,Default,,0,0,0,,[ Device Whirring ]
+Dialogue: 0,00:16:48.16,00:16:50.53,Default,,0,0,0,,[ Beeping ]
+Dialogue: 0,00:16:51.93,00:16:54.73,Default,,0,0,0,,There are no weapons\Nallowed on board, sir.
+Dialogue: 0,00:16:56.96,00:16:59.33,Default,,0,0,0,,My own recipe.
+Dialogue: 0,00:17:00.40,00:17:02.56,Default,,0,0,0,,Way more dangerous.
+Dialogue: 0,00:17:06.43,00:17:09.70,Default,,0,0,0,,Nice welcome, Perez.\NWhat the hell is this?
+Dialogue: 0,00:17:09.76,00:17:13.33,Default,,0,0,0,,What, are you afraid\Nthe six of us are gonna hijack\Nyour damn ship or what?
+Dialogue: 0,00:17:13.40,00:17:17.03,Default,,0,0,0,,Just a minor concern\Nthat one of your\Nasshole crew members...
+Dialogue: 0,00:17:17.09,00:17:19.56,Default,,0,0,0,,is gonna get drunk\Nand put a bullet\Nthrough the hull.
+Dialogue: 0,00:17:19.66,00:17:21.83,Default,,0,0,0,,We happen to be\Nin space, Elgyn.
+Dialogue: 0,00:17:21.90,00:17:24.46,Default,,0,0,0,,No shit. How you been?
+Dialogue: 0,00:17:27.63,00:17:30.63,Default,,0,0,0,,[ Device Beeping ]
+Dialogue: 0,00:17:32.70,00:17:35.16,Default,,0,0,0,,Wanna check the chair?
+Dialogue: 0,00:17:35.26,00:17:37.23,Default,,0,0,0,,[ Beeping Stops ]
+Dialogue: 0,00:17:39.73,00:17:44.13,Default,,0,0,0,,Elgyn, these were\Nvery, very hard to come by.\N[ Woman Singing Aria, Indistinct ]
+Dialogue: 0,00:17:44.23,00:17:46.23,Default,,0,0,0,,So was our cargo.
+Dialogue: 0,00:17:46.30,00:17:50.90,Default,,0,0,0,,- You're, uh, not about to plead\Npoverty on me, are you, General?\N- No.
+Dialogue: 0,00:17:50.96,00:17:54.03,Default,,0,0,0,,Just saying very few people\Ndeal in cash nowadays.
+Dialogue: 0,00:17:54.10,00:17:56.76,Default,,0,0,0,,Just the ones don't like\Nto keep business records.
+Dialogue: 0,00:17:56.86,00:17:59.50,Default,,0,0,0,,- Yourself, for example.\N- Drink, Elgyn?
+Dialogue: 0,00:17:59.56,00:18:01.50,Default,,0,0,0,,Constantly.
+Dialogue: 0,00:18:01.56,00:18:03.56,Default,,0,0,0,,[ Continues ]
+Dialogue: 0,00:18:05.96,00:18:08.76,Default,,0,0,0,,Now, I'm gonna take\Na wild guess here, General,
+Dialogue: 0,00:18:08.83,00:18:12.46,Default,,0,0,0,,but I'm thinking whatever\Nyou got going on here,
+Dialogue: 0,00:18:12.53,00:18:16.33,Default,,0,0,0,,it, uh, ain't exactly approved\Nby Congress.
+Dialogue: 0,00:18:17.76,00:18:20.10,Default,,0,0,0,,Who's the...
+Dialogue: 0,00:18:20.16,00:18:22.80,Default,,0,0,0,,new filly you got\Non board, Elgyn?
+Dialogue: 0,00:18:22.90,00:18:27.20,Default,,0,0,0,,Call. Little girl\Nplaying pirates.
+Dialogue: 0,00:18:27.30,00:18:29.53,Default,,0,0,0,,She makes an impression.\N[ Chuckling ]
+Dialogue: 0,00:18:29.53,00:18:31.60,Default,,0,0,0,,Mind you, uh, I think\Nshe's just a tad curious...
+Dialogue: 0,00:18:31.70,00:18:34.20,Default,,0,0,0,,about, uh,\Nthis little transaction of ours.
+Dialogue: 0,00:18:34.26,00:18:36.20,Default,,0,0,0,,I mean, I can't say as I blame her.
+Dialogue: 0,00:18:36.26,00:18:38.70,Default,,0,0,0,,It's awfully cloak-and-dagger stuff.
+Dialogue: 0,00:18:38.76,00:18:41.36,Default,,0,0,0,,It's a military operation.
+Dialogue: 0,00:18:42.40,00:18:44.50,Default,,0,0,0,,- Really?\N- Mm-hmm.
+Dialogue: 0,00:18:44.56,00:18:47.50,Default,,0,0,0,,Correct me if I'm wrong,\Nbut, uh,
+Dialogue: 0,00:18:47.56,00:18:49.70,Default,,0,0,0,,I was under the impression\Nthat, uh,
+Dialogue: 0,00:18:49.80,00:18:54.30,Default,,0,0,0,,most army medical labs\Ndon't have to operate\Noutside of regulated space.
+Dialogue: 0,00:18:54.36,00:18:57.60,Default,,0,0,0,,- What do you want, Elgyn?\NWhat can I do foryou?\N- Me?
+Dialogue: 0,00:18:57.66,00:19:01.10,Default,,0,0,0,,- Yeah.\N- Oh, two days bed and board.
+Dialogue: 0,00:19:01.16,00:19:04.23,Default,,0,0,0,,You know,\Nvriess might wanna snag a part\Nhere or there, whatever.
+Dialogue: 0,00:19:04.30,00:19:06.26,Default,,0,0,0,,I mean, uh, if it's not imposing.
+Dialogue: 0,00:19:06.33,00:19:07.83,Default,,0,0,0,,Mi casa es su casa.
+Dialogue: 0,00:19:15.56,00:19:17.56,Default,,0,0,0,,[ Beeping ]
+Dialogue: 0,00:19:23.50,00:19:25.50,Default,,0,0,0,,[ Beeping Continues ]
+Dialogue: 0,00:19:31.66,00:19:35.80,Default,,0,0,0,,[ Father Over Loudspeaker]\NPlease direct cargo\Nto med lab center, area "G."
+Dialogue: 0,00:19:37.16,00:19:39.50,Default,,0,0,0,,Follow the lit path.
+Dialogue: 0,00:19:39.60,00:19:41.56,Default,,0,0,0,,Do not deviate.
+Dialogue: 0,00:19:52.93,00:19:55.50,Default,,0,0,0,,Cargo status: stable.
+Dialogue: 0,00:19:55.56,00:19:58.26,Default,,0,0,0,,Life-forms intact.
+Dialogue: 0,00:19:58.36,00:20:00.83,Default,,0,0,0,,Stasis uninterrupted.
+Dialogue: 0,00:20:13.30,00:20:17.93,Default,,0,0,0,,Med lab center\Nis off-limits to civilians.
+Dialogue: 0,00:20:18.00,00:20:19.96,Default,,0,0,0,,Thank you.
+Dialogue: 0,00:20:32.56,00:20:34.50,Default,,0,0,0,,[Johner Chuckles ]
+Dialogue: 0,00:20:35.73,00:20:38.23,Default,,0,0,0,,Oh.\NHey. Chill.
+Dialogue: 0,00:20:38.36,00:20:41.66,Default,,0,0,0,,[ Call ] Oh, please.\NYou know I can't\Nlay off the tall ones.
+Dialogue: 0,00:20:41.73,00:20:45.00,Default,,0,0,0,,Howyou doin'?\NHow about a little\None-on-one?
+Dialogue: 0,00:20:45.10,00:20:47.03,Default,,0,0,0,,What do you say?
+Dialogue: 0,00:20:52.83,00:20:54.76,Default,,0,0,0,,You got some moves\Non you, girl.
+Dialogue: 0,00:20:54.83,00:20:56.76,Default,,0,0,0,,[ Christie ]\NOh, man.
+Dialogue: 0,00:21:04.90,00:21:07.46,Default,,0,0,0,,Mm-hmm.
+Dialogue: 0,00:21:19.30,00:21:22.63,Default,,0,0,0,,Well, now, if you don't\Nwanna play basketball,\NI know some other indoor sports.
+Dialogue: 0,00:21:33.03,00:21:35.56,Default,,0,0,0,,[ Sniffing ]
+Dialogue: 0,00:21:35.63,00:21:37.83,Default,,0,0,0,,Come on, now.\NGive me the ball.
+Dialogue: 0,00:21:38.80,00:21:41.30,Default,,0,0,0,,[ Groaning ]
+Dialogue: 0,00:21:49.06,00:21:51.90,Default,,0,0,0,,Okay, I got a new game.
+Dialogue: 0,00:21:52.00,00:21:53.33,Default,,0,0,0,,Tag!
+Dialogue: 0,00:21:57.36,00:21:59.20,Default,,0,0,0,,[ Shouts ]
+Dialogue: 0,00:22:08.93,00:22:12.00,Default,,0,0,0,,Ripley? Ripley.
+Dialogue: 0,00:22:12.10,00:22:13.83,Default,,0,0,0,,[ Whistles ]
+Dialogue: 0,00:22:18.26,00:22:20.23,Default,,0,0,0,,You've had enough fun.
+Dialogue: 0,00:22:23.86,00:22:26.36,Default,,0,0,0,,What the hell are you?
+Dialogue: 0,00:22:33.66,00:22:35.76,Default,,0,0,0,,[ Chuckles ]
+Dialogue: 0,00:22:35.86,00:22:38.86,Default,,0,0,0,,Something of a predator,\Nisn't she?
+Dialogue: 0,00:22:38.93,00:22:42.86,Default,,0,0,0,,Yes, she continues\Nto make us all very proud.
+Dialogue: 0,00:22:58.43,00:23:00.43,Default,,0,0,0,,[ Clicks ]
+Dialogue: 0,00:23:14.16,00:23:16.16,Default,,0,0,0,,[ Wheelchair Motor Whirring ]
+Dialogue: 0,00:23:41.06,00:23:44.80,Default,,0,0,0,,[ Woman ] We're coming up on just\None minute and 30 seconds left...
+Dialogue: 0,00:23:44.90,00:23:46.80,Default,,0,0,0,,to order this one-of-a-kind\Ncollector's item.
+Dialogue: 0,00:23:46.90,00:23:50.80,Default,,0,0,0,,Jesus Christ,Johner,\Nwhat do you put in this shit,\Nbattery acid?
+Dialogue: 0,00:23:51.86,00:23:53.86,Default,,0,0,0,,Just for color.
+Dialogue: 0,00:23:54.06,00:23:55.96,Default,,0,0,0,,[ Clang ]
+Dialogue: 0,00:24:53.76,00:24:56.43,Default,,0,0,0,,[ Growling Softly ]
+Dialogue: 0,00:24:58.96,00:25:00.93,Default,,0,0,0,,[ Hisses ]
+Dialogue: 0,00:25:10.10,00:25:12.10,Default,,0,0,0,,[ Growling Softly ]
+Dialogue: 0,00:25:18.93,00:25:26.76,Default,,0,0,0,,[ Snarls ]
+Dialogue: 0,00:25:28.56,00:25:30.63,Default,,0,0,0,,[ Screeches ]
+Dialogue: 0,00:25:38.66,00:25:39.66,Default,,0,0,0,,[ Buzzes ]
+Dialogue: 0,00:25:41.26,00:25:42.86,Default,,0,0,0,,[ Hissing ]
+Dialogue: 0,00:25:42.96,00:25:44.66,Default,,0,0,0,,[ Shrieking ]
+Dialogue: 0,00:25:49.66,00:25:51.16,Default,,0,0,0,,[ Growls ]
+Dialogue: 0,00:25:52.86,00:25:54.86,Default,,0,0,0,,[ Growling ]
+Dialogue: 0,00:25:54.93,00:25:56.86,Default,,0,0,0,,[ Growling Stops ]
+Dialogue: 0,00:26:00.13,00:26:04.70,Default,,0,0,0,,So, we're a fast learner.
+Dialogue: 0,00:26:04.83,00:26:07.10,Default,,0,0,0,,[ Woman ] Now here's a fine item.\NThis is a really\Ngood show, man.
+Dialogue: 0,00:26:08.06,00:26:10.86,Default,,0,0,0,,[ Woman ]\NIt's from the Gut Cutter's\NCelebration Collection,
+Dialogue: 0,00:26:10.96,00:26:13.90,Default,,0,0,0,,makers of premier\Nknives and edge ware.
+Dialogue: 0,00:26:14.00,00:26:16.83,Default,,0,0,0,,The knife features\Na stainless steel blade,
+Dialogue: 0,00:26:16.90,00:26:20.26,Default,,0,0,0,,perfect for any use\Nin hunting or in the home.
+Dialogue: 0,00:26:20.33,00:26:24.26,Default,,0,0,0,,The pro handle\Nis made from authentic\Nantique plywood...
+Dialogue: 0,00:26:24.33,00:26:26.93,Default,,0,0,0,,and stained in brilliant colors\Nfor an uncanny charm.
+Dialogue: 0,00:26:27.00,00:26:30.60,Default,,0,0,0,,Hey, man, that shit\Nis not easy to come by!
+Dialogue: 0,00:26:30.66,00:26:32.83,Default,,0,0,0,,Why don't you take\Na walk outside?
+Dialogue: 0,00:26:32.93,00:26:35.23,Default,,0,0,0,,...to a cutting edge\Nthat will rip through anything—
+Dialogue: 0,00:26:36.23,00:26:39.46,Default,,0,0,0,,[ Liquid Splashes ]\NGreat!
+Dialogue: 0,00:26:39.60,00:26:42.10,Default,,0,0,0,,I'm so sorry.\N[ Christie ]\NNow I smell like this shit!
+Dialogue: 0,00:26:42.23,00:26:44.16,Default,,0,0,0,,[ Chuckling ]\N[Johner ] If bitches\Ncan't handle this shit,
+Dialogue: 0,00:26:44.23,00:26:46.16,Default,,0,0,0,,bitches should stay away\Nfrom this shit!
+Dialogue: 0,00:26:46.23,00:26:48.23,Default,,0,0,0,,[ Christie ]\NGo to bed. Fucking bitch.
+Dialogue: 0,00:27:10.60,00:27:12.63,Default,,0,0,0,,[ Beeping ]
+Dialogue: 0,00:27:12.73,00:27:14.73,Default,,0,0,0,,[ Father Over Loudspeaker]\NIdentification, please.
+Dialogue: 0,00:27:19.53,00:27:27.60,Default,,0,0,0,,[ Whirring, Buzzes ]\NPlease try again.
+Dialogue: 0,00:27:29.90,00:27:33.73,Default,,0,0,0,,- [ Chimes ]\N- Thank you, General Perez.
+Dialogue: 0,00:28:08.83,00:28:10.60,Default,,0,0,0,,Well?
+Dialogue: 0,00:28:13.40,00:28:15.33,Default,,0,0,0,,You gonna kill me,\Norwhat?
+Dialogue: 0,00:28:18.06,00:28:20.00,Default,,0,0,0,,There's no point,\Nis there?
+Dialogue: 0,00:28:20.10,00:28:22.53,Default,,0,0,0,,They've taken it\Nout ofyou.
+Dialogue: 0,00:28:22.63,00:28:25.63,Default,,0,0,0,,Where is it?\NIs it on the ship?
+Dialogue: 0,00:28:27.50,00:28:29.63,Default,,0,0,0,,You mean my baby.
+Dialogue: 0,00:28:31.60,00:28:33.90,Default,,0,0,0,,I don't get it.\NIfthey took it out,
+Dialogue: 0,00:28:33.96,00:28:36.60,Default,,0,0,0,,why are they\Nkeeping you alive?
+Dialogue: 0,00:28:36.70,00:28:40.80,Default,,0,0,0,,Well, they're curious.\NI'm the latest thing.
+Dialogue: 0,00:28:49.16,00:28:51.53,Default,,0,0,0,,Look.
+Dialogue: 0,00:28:51.60,00:28:53.53,Default,,0,0,0,,I can make it all stop.
+Dialogue: 0,00:28:53.63,00:28:57.66,Default,,0,0,0,,The pain, this nightmare.\NThat's all I can offeryou.
+Dialogue: 0,00:29:05.63,00:29:07.70,Default,,0,0,0,,What makes you think...
+Dialogue: 0,00:29:07.80,00:29:10.00,Default,,0,0,0,,I would let you do that?
+Dialogue: 0,00:29:14.73,00:29:16.66,Default,,0,0,0,,Who are you?
+Dialogue: 0,00:29:16.73,00:29:20.83,Default,,0,0,0,,Ripley, Ellen,\NLieutenant First Class,
+Dialogue: 0,00:29:20.93,00:29:23.26,Default,,0,0,0,,number 36706.
+Dialogue: 0,00:29:25.23,00:29:27.83,Default,,0,0,0,,Ellen Ripley died\N200 years ago.
+Dialogue: 0,00:29:29.23,00:29:31.36,Default,,0,0,0,,You're not her.
+Dialogue: 0,00:29:32.70,00:29:34.90,Default,,0,0,0,,I'm not her.
+Dialogue: 0,00:29:38.86,00:29:41.50,Default,,0,0,0,,[ Sighs ]
+Dialogue: 0,00:29:41.56,00:29:43.50,Default,,0,0,0,,Who am I?
+Dialogue: 0,00:29:43.60,00:29:47.66,Default,,0,0,0,,You're a thing, a construct.\NThey grew you in a fucking lab.
+Dialogue: 0,00:29:48.70,00:29:50.96,Default,,0,0,0,,And now they brought it\Nout ofyou.
+Dialogue: 0,00:29:51.06,00:29:54.10,Default,,0,0,0,,Not all the way out.
+Dialogue: 0,00:30:00.13,00:30:04.10,Default,,0,0,0,,I can feel it...\Nbehind my eyes.
+Dialogue: 0,00:30:05.76,00:30:07.76,Default,,0,0,0,,I can hear it moving.
+Dialogue: 0,00:30:12.13,00:30:15.56,Default,,0,0,0,,You gotta help me stop this thing\Nbefore it gets loose.
+Dialogue: 0,00:30:18.93,00:30:20.86,Default,,0,0,0,,It's too late.
+Dialogue: 0,00:30:20.93,00:30:23.40,Default,,0,0,0,,You can't stop it.
+Dialogue: 0,00:30:23.46,00:30:25.50,Default,,0,0,0,,It's inevitable.
+Dialogue: 0,00:30:28.66,00:30:30.60,Default,,0,0,0,,Not as long as I'm around.
+Dialogue: 0,00:30:31.86,00:30:34.16,Default,,0,0,0,,You'll never get out of here alive.
+Dialogue: 0,00:30:35.20,00:30:37.83,Default,,0,0,0,,I don't care.
+Dialogue: 0,00:30:37.90,00:30:39.83,Default,,0,0,0,,Really?
+Dialogue: 0,00:30:42.53,00:30:45.20,Default,,0,0,0,,[ Whispers ]\NI can make it stop.
+Dialogue: 0,00:30:51.16,00:30:54.43,Default,,0,0,0,,Go on. Get out of here.
+Dialogue: 0,00:30:54.50,00:30:56.50,Default,,0,0,0,,They're looking for you.
+Dialogue: 0,00:31:05.36,00:31:08.40,Default,,0,0,0,,[ Weapon Cocks,\NWhirring ]
+Dialogue: 0,00:31:08.50,00:31:12.06,Default,,0,0,0,,I think you're gonna find\Nthat this was very ill-advised.
+Dialogue: 0,00:31:12.20,00:31:14.73,Default,,0,0,0,,Where are her friends?\NThey're in\Nthe mess hall, sir.
+Dialogue: 0,00:31:14.83,00:31:18.00,Default,,0,0,0,,Well, you find them, now.\NQuietly.
+Dialogue: 0,00:31:18.06,00:31:19.83,Default,,0,0,0,,What the hell\Nis going on here?
+Dialogue: 0,00:31:19.90,00:31:22.36,Default,,0,0,0,,Smells like\Na double-cross, boss.
+Dialogue: 0,00:31:23.96,00:31:26.33,Default,,0,0,0,,Where's the other one?\NWith the chair?
+Dialogue: 0,00:31:27.36,00:31:29.36,Default,,0,0,0,,Don't ever touch me.
+Dialogue: 0,00:31:29.46,00:31:30.60,Default,,0,0,0,,Ever.
+Dialogue: 0,00:31:30.66,00:31:33.13,Default,,0,0,0,,You wanna tell us what this is?
+Dialogue: 0,00:31:33.26,00:31:35.26,Default,,0,0,0,,You wanna tell me\Nwho you're workin' for.\NWhat?
+Dialogue: 0,00:31:35.33,00:31:38.46,Default,,0,0,0,,- Wren, they got nothing\Nto do with this.\N- To do with what?
+Dialogue: 0,00:31:38.56,00:31:41.46,Default,,0,0,0,,Do you know what\Nthe penalties for\Nterrorist activity are?
+Dialogue: 0,00:31:41.56,00:31:45.40,Default,,0,0,0,,No goddamn terrorists\Non my crew. Call, there\Nsomething you wanna tell me?
+Dialogue: 0,00:31:45.46,00:31:49.36,Default,,0,0,0,,Look. I don't care whether\Nyou knew or not. You brought\Na terrorist on board a military vessel.
+Dialogue: 0,00:31:49.43,00:31:52.76,Default,,0,0,0,,And as far as I am concerned,\Nyou all die with her!
+Dialogue: 0,00:31:54.33,00:31:56.70,Default,,0,0,0,,Do you understand?
+Dialogue: 0,00:31:59.23,00:32:01.50,Default,,0,0,0,,Yeah.
+Dialogue: 0,00:32:01.56,00:32:03.56,Default,,0,0,0,,I understand.
+Dialogue: 0,00:32:05.70,00:32:07.20,Default,,0,0,0,,Christie.
+Dialogue: 0,00:32:11.16,00:32:12.63,Default,,0,0,0,,[ Elgyn ]\NDown!
+Dialogue: 0,00:32:14.76,00:32:16.13,Default,,0,0,0,,Freeze!
+Dialogue: 0,00:32:20.70,00:32:21.96,Default,,0,0,0,,[ Gunshot ]
+Dialogue: 0,00:32:25.23,00:32:27.56,Default,,0,0,0,,Stop! Drop your weapons!
+Dialogue: 0,00:32:27.63,00:32:31.50,Default,,0,0,0,,And you!\NDrop that piece of shit,\Nor I blow his head off!
+Dialogue: 0,00:32:31.80,00:32:34.23,Default,,0,0,0,,- Can't do that, man.\N- Drop it now!
+Dialogue: 0,00:32:34.30,00:32:36.90,Default,,0,0,0,,- Can't do that.\NThey're attached to me.\N- I'm not fucking with you!
+Dialogue: 0,00:32:36.96,00:32:40.13,Default,,0,0,0,,You're all under arrest\Nfor a code eight,\Nwhich is concealed weapons,
+Dialogue: 0,00:32:40.23,00:32:42.30,Default,,0,0,0,,and a code 12, which is murder!
+Dialogue: 0,00:32:42.43,00:32:44.36,Default,,0,0,0,,Release Dr. Wren!\NKiss my ass.
+Dialogue: 0,00:32:44.43,00:32:46.53,Default,,0,0,0,,Put down your weapons\Nand assume the fucking—
+Dialogue: 0,00:32:49.66,00:32:51.73,Default,,0,0,0,,[ Groans, Coughs ]
+Dialogue: 0,00:32:51.83,00:32:53.73,Default,,0,0,0,,Everybody okay?
+Dialogue: 0,00:32:54.96,00:32:58.13,Default,,0,0,0,,[ Soldier Coughs Over Monitor]\N[Johner Over Monitor ]\NReal easy, soldier boy.
+Dialogue: 0,00:32:58.23,00:33:00.70,Default,,0,0,0,,[ Man ]\NSecurity.\NGet up!
+Dialogue: 0,00:33:00.80,00:33:04.36,Default,,0,0,0,,There is a serious problem\Nin the mess hall.
+Dialogue: 0,00:33:04.46,00:33:06.53,Default,,0,0,0,,You lie to me now,\Nlittle girl,
+Dialogue: 0,00:33:09.20,00:33:12.00,Default,,0,0,0,,I will cut your throat\Nand leave you here to die,\Nyou understand me?
+Dialogue: 0,00:33:12.23,00:33:15.66,Default,,0,0,0,,[ Man ] This is security, Section 2.\NWe do not read you.\NHello? Goddamn it! Hello?
+Dialogue: 0,00:33:15.76,00:33:17.76,Default,,0,0,0,,We do not copy you.\NPlease repeat.
+Dialogue: 0,00:33:17.90,00:33:19.83,Default,,0,0,0,,Hello?\NPlease repeat.
+Dialogue: 0,00:33:19.93,00:33:21.93,Default,,0,0,0,,[ Growling ]
+Dialogue: 0,00:33:23.13,00:33:26.70,Default,,0,0,0,,[ Snarling ]
+Dialogue: 0,00:33:26.76,00:33:29.06,Default,,0,0,0,,[ Both Hissing ]
+Dialogue: 0,00:33:29.16,00:33:31.06,Default,,0,0,0,,[ Shrieking ]
+Dialogue: 0,00:34:28.13,00:34:30.10,Default,,0,0,0,,Gediman!
+Dialogue: 0,00:34:30.16,00:34:33.76,Default,,0,0,0,,He's conducting\Nillegal experiments.\NHe is breeding some sort of-
+Dialogue: 0,00:34:33.90,00:34:38.00,Default,,0,0,0,,[Johner ] Ice the goddamn mole!\NListen to me!\NHe is breeding an alien species.
+Dialogue: 0,00:34:38.10,00:34:40.06,Default,,0,0,0,,More than dangerous.\NIf those things get loose,
+Dialogue: 0,00:34:40.13,00:34:42.80,Default,,0,0,0,,it's gonna make\Nthe Lacerta plague look like\Na fucking square dance!
+Dialogue: 0,00:34:42.93,00:34:46.30,Default,,0,0,0,,Shut up!\N[ Alarm Blaring, Faint ]
+Dialogue: 0,00:34:46.40,00:34:48.26,Default,,0,0,0,,Listen.
+Dialogue: 0,00:34:48.40,00:34:51.86,Default,,0,0,0,,[ Alarm Blaring ]\N[ Father Over Loudspeaker]\NYour attention, please.
+Dialogue: 0,00:34:51.93,00:34:55.76,Default,,0,0,0,,Security breach, med lab,\NLevel 1 5.
+Dialogue: 0,00:35:01.93,00:35:03.93,Default,,0,0,0,,[ Breathing Heavily ]
+Dialogue: 0,00:35:10.50,00:35:13.03,Default,,0,0,0,,[ Screaming ]
+Dialogue: 0,00:35:25.33,00:35:27.26,Default,,0,0,0,,[ Roaring ]
+Dialogue: 0,00:35:33.43,00:35:35.46,Default,,0,0,0,,[ Gunshot ]\N[ Man Screaming ]
+Dialogue: 0,00:35:35.56,00:35:38.66,Default,,0,0,0,,[ Machine Gun Fire ]\N[ Men Shouting ]
+Dialogue: 0,00:35:38.73,00:35:42.16,Default,,0,0,0,,Go. Let's get back to the Betty.\NDoctor and soldier boy here\Ncan see us to the door.
+Dialogue: 0,00:35:42.16,00:35:44.30,Default,,0,0,0,,[ Woman ] What about vriess?\N[Johner ]\NFuck vriess.
+Dialogue: 0,00:35:55.66,00:35:57.66,Default,,0,0,0,,[ Father ]\NYour attention, please.
+Dialogue: 0,00:35:57.73,00:36:01.03,Default,,0,0,0,,Unauthorized opening\Nof cage three.
+Dialogue: 0,00:36:01.10,00:36:04.83,Default,,0,0,0,,Unauthorized opening\Nof cages five,
+Dialogue: 0,00:36:04.90,00:36:08.06,Default,,0,0,0,,seven, eight, 10-
+Dialogue: 0,00:36:08.16,00:36:10.46,Default,,0,0,0,,- Move it! Now!\N- [ Father ]\NEvacuation.
+Dialogue: 0,00:36:10.53,00:36:13.53,Default,,0,0,0,,- Go! Go now!\N- Evacuation.
+Dialogue: 0,00:36:14.63,00:36:16.53,Default,,0,0,0,,[ Shrieking ]
+Dialogue: 0,00:36:21.16,00:36:23.56,Default,,0,0,0,,[ Snarling ]
+Dialogue: 0,00:36:23.63,00:36:26.23,Default,,0,0,0,,[ Father ]\NThis is not a drill.
+Dialogue: 0,00:36:35.43,00:36:38.00,Default,,0,0,0,,- Evacuation.\N- Move it! Go! Get on board!
+Dialogue: 0,00:36:39.03,00:36:40.90,Default,,0,0,0,,Your attention, please.
+Dialogue: 0,00:36:41.00,00:36:42.60,Default,,0,0,0,,Nonhuman presence detected,
+Dialogue: 0,00:36:42.70,00:36:46.46,Default,,0,0,0,,Levels 21 , 23,
+Dialogue: 0,00:36:46.53,00:36:50.63,Default,,0,0,0,,27, 14,
+Dialogue: 0,00:36:50.70,00:36:55.03,Default,,0,0,0,,Level 38, Level 39.
+Dialogue: 0,00:36:55.50,00:36:58.16,Default,,0,0,0,,- [ Hissing ]\N- Evacuation.
+Dialogue: 0,00:36:58.26,00:37:01.30,Default,,0,0,0,,Proceed to lifeboats.
+Dialogue: 0,00:37:01.40,00:37:03.43,Default,,0,0,0,,This is not a drill.
+Dialogue: 0,00:37:03.50,00:37:05.56,Default,,0,0,0,,Thank you for your cooperation.
+Dialogue: 0,00:37:08.50,00:37:10.46,Default,,0,0,0,,[ Growls ]
+Dialogue: 0,00:37:10.56,00:37:12.53,Default,,0,0,0,,[ Roars ]
+Dialogue: 0,00:37:25.00,00:37:27.23,Default,,0,0,0,,[ Grunting ]
+Dialogue: 0,00:37:27.33,00:37:50.76,Default,,0,0,0,,[ Snarling ]
+Dialogue: 0,00:38:02.23,00:38:04.16,Default,,0,0,0,,[ Groaning ]
+Dialogue: 0,00:38:06.80,00:38:08.96,Default,,0,0,0,,[ Screaming ]
+Dialogue: 0,00:38:11.90,00:38:15.93,Default,,0,0,0,,- [ Roaring ]\N- I'll give you holes,\Nyou slimy bastard!
+Dialogue: 0,00:38:18.63,00:38:20.63,Default,,0,0,0,,[ Shouting ]
+Dialogue: 0,00:38:20.70,00:38:21.96,Default,,0,0,0,,Move it! Let's go!
+Dialogue: 0,00:38:22.06,00:38:24.66,Default,,0,0,0,,- [ Father ]\NFinal lifeboat ready for launch.\N- Get aboard!
+Dialogue: 0,00:38:24.76,00:38:27.96,Default,,0,0,0,,[ Growling ]
+Dialogue: 0,00:38:30.23,00:38:32.13,Default,,0,0,0,,[ All Shouting ]\NGo!
+Dialogue: 0,00:38:32.23,00:38:34.70,Default,,0,0,0,,[ Father]\NComplete evacuation now.
+Dialogue: 0,00:38:35.43,00:38:37.00,Default,,0,0,0,,Grenade.
+Dialogue: 0,00:38:38.90,00:38:41.50,Default,,0,0,0,,- [ Growling ]\N- [ Gasping ]
+Dialogue: 0,00:38:44.26,00:38:46.23,Default,,0,0,0,,[ Growling ]
+Dialogue: 0,00:39:02.56,00:39:05.83,Default,,0,0,0,,[ Father]\NAlert. Alert.
+Dialogue: 0,00:39:05.90,00:39:07.96,Default,,0,0,0,,Evacuation incomplete.
+Dialogue: 0,00:39:08.03,00:39:13.33,Default,,0,0,0,,Civilian presence detected\Nin area "H." Warning.
+Dialogue: 0,00:39:13.43,00:39:17.26,Default,,0,0,0,,Main vessel\Ndeclared uninhabitable.
+Dialogue: 0,00:39:17.33,00:39:20.43,Default,,0,0,0,,[ Alarm Blaring, Faint ]
+Dialogue: 0,00:39:24.96,00:39:26.90,Default,,0,0,0,,[ Christie ]\NElgyn, come on.\NLet's move, man.
+Dialogue: 0,00:39:26.96,00:39:28.93,Default,,0,0,0,,Yeah.
+Dialogue: 0,00:39:43.23,00:39:45.23,Default,,0,0,0,,[ Clatter ]
+Dialogue: 0,00:39:51.93,00:39:53.63,Default,,0,0,0,,[ Snarls ]
+Dialogue: 0,00:39:53.70,00:39:55.53,Default,,0,0,0,,[ Groaning ]
+Dialogue: 0,00:39:58.80,00:40:00.80,Default,,0,0,0,,[ Woman ]\NElgyn!
+Dialogue: 0,00:40:00.90,00:40:03.93,Default,,0,0,0,,God. Elgyn?\N[ Christie ]\NElgyn?
+Dialogue: 0,00:40:04.00,00:40:06.43,Default,,0,0,0,,[ Woman ]\NElgyn!
+Dialogue: 0,00:40:06.50,00:40:09.23,Default,,0,0,0,,Elgyn!
+Dialogue: 0,00:40:09.30,00:40:11.90,Default,,0,0,0,,[Johner ]\NEasy, Hillard!\NChristie, give me a hand here!
+Dialogue: 0,00:40:12.03,00:40:13.60,Default,,0,0,0,,Get him up!\NGive me a hand here!
+Dialogue: 0,00:40:13.73,00:40:17.20,Default,,0,0,0,,[ Hillard ]\NCome on! Let's get him up!\NMove out ofthe way!
+Dialogue: 0,00:40:17.33,00:40:19.20,Default,,0,0,0,,[ Sobbing ]\NNo!\NAh, shit.
+Dialogue: 0,00:40:19.33,00:40:22.03,Default,,0,0,0,,What the fuck did this?\NWhat's in this place?
+Dialogue: 0,00:40:22.10,00:40:26.20,Default,,0,0,0,,[ Roaring ]
+Dialogue: 0,00:40:28.20,00:40:30.40,Default,,0,0,0,,- [Johner ]\NCall, get down!\N- [ Christie ] What the fuck is that?
+Dialogue: 0,00:40:30.50,00:40:33.06,Default,,0,0,0,,Don't shoot!\NIt's in front of the hull!
+Dialogue: 0,00:40:34.03,00:40:35.43,Default,,0,0,0,,[ Snarling ]
+Dialogue: 0,00:40:35.50,00:40:36.96,Default,,0,0,0,,What is that?
+Dialogue: 0,00:40:37.10,00:40:40.70,Default,,0,0,0,,Come on, man.\NTime to go. Time to go!\N[ Christie ] Get back!
+Dialogue: 0,00:40:40.80,00:40:43.66,Default,,0,0,0,,- [ Roaring ]\N- Damn!
+Dialogue: 0,00:40:43.76,00:40:46.93,Default,,0,0,0,,Call, time to go!\NCome on, Call!
+Dialogue: 0,00:40:47.06,00:40:50.63,Default,,0,0,0,,Get the goddamn door open!\N[ All Shouting ]
+Dialogue: 0,00:40:50.73,00:40:54.30,Default,,0,0,0,,We can't open it!\NWe can't open the door!
+Dialogue: 0,00:40:54.40,00:40:56.36,Default,,0,0,0,,[ Shouting Continues ]
+Dialogue: 0,00:40:58.40,00:41:02.86,Default,,0,0,0,,- [ Soldier ] We gotta go back!\N- [Johner] I'm not going back!\NYou go back!
+Dialogue: 0,00:41:03.90,00:41:05.90,Default,,0,0,0,,[ Hisses ]
+Dialogue: 0,00:41:28.66,00:41:31.96,Default,,0,0,0,,- What the fuck?\N- [ Ripley Panting ]
+Dialogue: 0,00:41:32.06,00:41:34.13,Default,,0,0,0,,Was it everything\Nyou hoped for?
+Dialogue: 0,00:41:36.53,00:41:38.43,Default,,0,0,0,,[ Hillard ]\NLeave him alone!
+Dialogue: 0,00:41:47.83,00:41:50.50,Default,,0,0,0,,What do we do now, man?
+Dialogue: 0,00:41:50.63,00:41:54.63,Default,,0,0,0,,Same thing we're doin'.\NGet the hell outta here!\NWhat if there's more?
+Dialogue: 0,00:41:56.26,00:41:59.80,Default,,0,0,0,,I say we stay here, man.\NLet the army guys deal.
+Dialogue: 0,00:41:59.86,00:42:01.96,Default,,0,0,0,,Where the fuck\Nare the army guys?
+Dialogue: 0,00:42:02.03,00:42:04.36,Default,,0,0,0,,They're dead!
+Dialogue: 0,00:42:04.46,00:42:06.43,Default,,0,0,0,,Well, then we don't need\Nthis asshole anymore.
+Dialogue: 0,00:42:06.50,00:42:08.43,Default,,0,0,0,,- Step back!\N- No, you step back!
+Dialogue: 0,00:42:08.50,00:42:11.00,Default,,0,0,0,,- Stop it!\N- You got no authority here!
+Dialogue: 0,00:42:11.10,00:42:13.90,Default,,0,0,0,,[ Alarm Blaring, Faint ]
+Dialogue: 0,00:42:13.96,00:42:16.70,Default,,0,0,0,,Doctor, that thing\Nthat killed my partner,
+Dialogue: 0,00:42:16.80,00:42:20.30,Default,,0,0,0,,that's your pet\Nscience project?\NYes.
+Dialogue: 0,00:42:20.40,00:42:23.73,Default,,0,0,0,,- Let me do him right now, man!\N- I should let him do you right now!
+Dialogue: 0,00:42:23.83,00:42:26.36,Default,,0,0,0,,How many more are there?
+Dialogue: 0,00:42:26.50,00:42:29.76,Default,,0,0,0,,How many more are there?\NTwelve.
+Dialogue: 0,00:42:32.83,00:42:36.16,Default,,0,0,0,,- [Johner]\NTwelve?\N- Twelve.
+Dialogue: 0,00:42:38.53,00:42:40.80,Default,,0,0,0,,Twelve.
+Dialogue: 0,00:42:40.86,00:42:42.96,Default,,0,0,0,,There'll be more.
+Dialogue: 0,00:42:44.53,00:42:47.13,Default,,0,0,0,,So,
+Dialogue: 0,00:42:47.23,00:42:49.66,Default,,0,0,0,,who do I have to fuck\Nto get off this boat?
+Dialogue: 0,00:42:52.00,00:42:55.86,Default,,0,0,0,,I can get you off.\NMaybe not the boat, but-
+Dialogue: 0,00:42:57.13,00:43:00.23,Default,,0,0,0,,Let's get out of here.\NNo, wait a second here.
+Dialogue: 0,00:43:00.30,00:43:02.30,Default,,0,0,0,,She was the host\Nfor these monsters.
+Dialogue: 0,00:43:02.40,00:43:04.83,Default,,0,0,0,,Wren cloned her because\Nshe had one inside her.
+Dialogue: 0,00:43:04.90,00:43:07.43,Default,,0,0,0,,She's not human.
+Dialogue: 0,00:43:07.53,00:43:11.53,Default,,0,0,0,,She was part of his experiment,\Nand she will turn on us\Nin a second.
+Dialogue: 0,00:43:11.63,00:43:13.53,Default,,0,0,0,,[ Christie ]\NI don't give a shit\Nwhat she is.
+Dialogue: 0,00:43:13.63,00:43:16.33,Default,,0,0,0,,[ Call ]\NShe's too much of a risk.\NWe have to leave her.
+Dialogue: 0,00:43:16.40,00:43:19.73,Default,,0,0,0,,- She comes.\N- We can't trust her!
+Dialogue: 0,00:43:19.83,00:43:21.43,Default,,0,0,0,,I don't trust anyone.
+Dialogue: 0,00:43:25.53,00:43:28.66,Default,,0,0,0,,Ifwe're gonna survive this mess,\Nwe all stick together.
+Dialogue: 0,00:43:28.76,00:43:30.76,Default,,0,0,0,,Agreed?
+Dialogue: 0,00:43:41.70,00:43:45.86,Default,,0,0,0,,Hillard, we gotta go.\NIt's not over.\NWe gotta get to the Betty.
+Dialogue: 0,00:44:08.30,00:44:11.30,Default,,0,0,0,,It's like killing\Nyour own kind.\NIt was in my way.
+Dialogue: 0,00:44:22.06,00:44:24.06,Default,,0,0,0,,[ Beeps ]
+Dialogue: 0,00:44:22.23,00:44:24.80,Default,,0,0,0,,I can't believe\Nyou did that.
+Dialogue: 0,00:44:24.90,00:44:27.26,Default,,0,0,0,,Did what?\NKilled one of'em.
+Dialogue: 0,00:44:34.10,00:44:36.86,Default,,0,0,0,,[ Christie Exhales ]\NOh, man!
+Dialogue: 0,00:44:41.16,00:44:44.13,Default,,0,0,0,,Who were you expecting, Santa Claus?
+Dialogue: 0,00:44:44.20,00:44:47.13,Default,,0,0,0,,- [ Sighs ]\N- Thought you were toast\Nfor certain, man.
+Dialogue: 0,00:44:47.20,00:44:49.83,Default,,0,0,0,,Shit. Where's Elgyn?
+Dialogue: 0,00:44:53.50,00:44:55.43,Default,,0,0,0,,Oh, shit.
+Dialogue: 0,00:44:55.50,00:44:58.10,Default,,0,0,0,,Hey, man, what if\Nwe get to the Betty\Nand they're all over it?
+Dialogue: 0,00:44:58.23,00:45:01.63,Default,,0,0,0,,- All the activity's been in the aft sector\Nby the barracks. Why would they move?\N- [ Ripley ] They won't.
+Dialogue: 0,00:45:01.73,00:45:03.63,Default,,0,0,0,,If they send anyone out,
+Dialogue: 0,00:45:03.73,00:45:05.96,Default,,0,0,0,,it'll be, uh, here,
+Dialogue: 0,00:45:07.13,00:45:09.30,Default,,0,0,0,,where the meat is.
+Dialogue: 0,00:45:09.40,00:45:13.60,Default,,0,0,0,,Yeah. Well, I say\Nif we wanna make any decent time,\NI say we ditch the cripple.
+Dialogue: 0,00:45:15.53,00:45:19.10,Default,,0,0,0,,- No offense, man.\N- None taken.
+Dialogue: 0,00:45:19.20,00:45:22.30,Default,,0,0,0,,Nobody is left behind.\NNot even you, Johner.
+Dialogue: 0,00:45:24.53,00:45:27.30,Default,,0,0,0,,- What's the quickest way out of here?\N- After the cooling tower,
+Dialogue: 0,00:45:27.36,00:45:28.96,Default,,0,0,0,,there's a freight elevator.
+Dialogue: 0,00:45:29.03,00:45:32.46,Default,,0,0,0,,It runs from the top\Nof the ship down to\NEngineering Level 1 deck.
+Dialogue: 0,00:45:32.53,00:45:36.76,Default,,0,0,0,,- Take us straight to the dock.\N- Sounds reasonable. Let's do it.
+Dialogue: 0,00:45:38.06,00:45:39.10,Default,,0,0,0,,We're moving.
+Dialogue: 0,00:45:40.56,00:45:42.56,Default,,0,0,0,,- What?\N- [ Ripley ]\NThe ship is moving.
+Dialogue: 0,00:45:42.63,00:45:44.33,Default,,0,0,0,,I can feel it.
+Dialogue: 0,00:45:44.43,00:45:47.80,Default,,0,0,0,,The ship has stealth run.\NThere's no way you can tell.
+Dialogue: 0,00:45:48.96,00:45:50.93,Default,,0,0,0,,She's right.
+Dialogue: 0,00:45:51.03,00:45:53.83,Default,,0,0,0,,The ship's been go since the attack.
+Dialogue: 0,00:45:53.90,00:45:56.90,Default,,0,0,0,,That's a standard\Nemergency procedure.\NThat's right.
+Dialogue: 0,00:45:57.00,00:46:00.40,Default,,0,0,0,,Any serious problem,\Nand the ship autopilots\Nback to home base.
+Dialogue: 0,00:46:00.50,00:46:02.73,Default,,0,0,0,,And you were planning\Non letting us know this?
+Dialogue: 0,00:46:02.83,00:46:04.56,Default,,0,0,0,,Nobody asked.
+Dialogue: 0,00:46:04.66,00:46:08.00,Default,,0,0,0,,- [ Scoffs ]\N- What's home base?
+Dialogue: 0,00:46:09.50,00:46:11.36,Default,,0,0,0,,Earth.
+Dialogue: 0,00:46:11.46,00:46:13.83,Default,,0,0,0,,Oh, great.
+Dialogue: 0,00:46:13.93,00:46:16.80,Default,,0,0,0,,- Bastard.\N- [Johner]\NEarth?
+Dialogue: 0,00:46:16.86,00:46:18.83,Default,,0,0,0,,I'd rather stay here\Nwith the things, man.
+Dialogue: 0,00:46:18.93,00:46:21.13,Default,,0,0,0,,How long until we get to Earth?
+Dialogue: 0,00:46:21.23,00:46:22.93,Default,,0,0,0,,Three hours almost.
+Dialogue: 0,00:46:23.00,00:46:25.13,Default,,0,0,0,,We gotta blow the ship.
+Dialogue: 0,00:46:25.23,00:46:27.96,Default,,0,0,0,,Call, you're not blowing this ship.
+Dialogue: 0,00:46:28.06,00:46:30.36,Default,,0,0,0,,Not while we're on it, okay?
+Dialogue: 0,00:46:31.53,00:46:34.56,Default,,0,0,0,,We get out of this shit,\Nyou do as you please,\Nall right?
+Dialogue: 0,00:46:36.03,00:46:39.66,Default,,0,0,0,,Earth, man.\NWhat a shit-hole.
+Dialogue: 0,00:46:47.70,00:46:49.73,Default,,0,0,0,,[ Ripley ]\NIt's clear.
+Dialogue: 0,00:46:55.83,00:46:57.83,Default,,0,0,0,,Hey, Ripley.
+Dialogue: 0,00:47:01.60,00:47:05.13,Default,,0,0,0,,I heard you, like,\Nran into these things before.
+Dialogue: 0,00:47:06.23,00:47:09.63,Default,,0,0,0,,That's right.\NWow, man.
+Dialogue: 0,00:47:09.73,00:47:13.06,Default,,0,0,0,,So, like, what did you do?
+Dialogue: 0,00:47:16.00,00:47:18.00,Default,,0,0,0,,I died.
+Dialogue: 0,00:47:19.20,00:47:22.20,Default,,0,0,0,,[ Wheelchair Whirring ]
+Dialogue: 0,00:47:44.26,00:47:46.26,Default,,0,0,0,,[ Soldier ]\NNot that way!
+Dialogue: 0,00:47:50.73,00:47:52.73,Default,,0,0,0,,[ Christie ]\NRipley.
+Dialogue: 0,00:47:59.33,00:48:01.33,Default,,0,0,0,,[ Christie ]\NRipley, come on.
+Dialogue: 0,00:48:04.73,00:48:07.56,Default,,0,0,0,,Ripley, we got no time\Nfor sightseeing here.
+Dialogue: 0,00:48:12.03,00:48:14.46,Default,,0,0,0,,[ Wren ]\NRipley, don't.
+Dialogue: 0,00:49:33.36,00:49:35.36,Default,,0,0,0,,[ Gasping ]
+Dialogue: 0,00:49:39.00,00:49:41.00,Default,,0,0,0,,[ Sobs ]
+Dialogue: 0,00:49:44.83,00:49:46.83,Default,,0,0,0,,[ Grunts ]
+Dialogue: 0,00:49:49.40,00:49:51.40,Default,,0,0,0,,[ Machine Beeping ]
+Dialogue: 0,00:49:55.90,00:49:58.10,Default,,0,0,0,,[ Groaning ]
+Dialogue: 0,00:50:10.63,00:50:13.03,Default,,0,0,0,,[ Gasps ]
+Dialogue: 0,00:50:13.13,00:50:15.13,Default,,0,0,0,,Hel—
+Dialogue: 0,00:50:16.16,00:50:19.56,Default,,0,0,0,,Kill... me.
+Dialogue: 0,00:50:30.06,00:50:32.10,Default,,0,0,0,,Kill me.
+Dialogue: 0,00:50:41.23,00:50:43.23,Default,,0,0,0,,[ Beeping Continues ]
+Dialogue: 0,00:50:55.16,00:50:57.23,Default,,0,0,0,,[ Grunts ]
+Dialogue: 0,00:50:57.33,00:51:07.83,Default,,0,0,0,,[ Breathing Heavily ]
+Dialogue: 0,00:52:12.66,00:52:15.06,Default,,0,0,0,,Don't do it, Ripley.
+Dialogue: 0,00:52:23.66,00:52:25.80,Default,,0,0,0,,Don't do what?
+Dialogue: 0,00:52:37.90,00:52:40.50,Default,,0,0,0,,What's the big deal, man?
+Dialogue: 0,00:52:40.60,00:52:42.70,Default,,0,0,0,,Fuckin' waste of ammo.
+Dialogue: 0,00:52:42.76,00:52:44.76,Default,,0,0,0,,Let's go.
+Dialogue: 0,00:52:46.56,00:52:48.46,Default,,0,0,0,,Must be a chick thing.
+Dialogue: 0,00:52:49.50,00:52:52.00,Default,,0,0,0,,[ Breathing Heavily ]
+Dialogue: 0,00:53:06.63,00:53:08.63,Default,,0,0,0,,[ Faint Snarl ]
+Dialogue: 0,00:53:23.76,00:53:25.66,Default,,0,0,0,,[ Hisses ]
+Dialogue: 0,00:53:58.46,00:54:01.93,Default,,0,0,0,,Am I dreaming, or is this not\Nthe shit we brought with us?
+Dialogue: 0,00:54:02.03,00:54:04.43,Default,,0,0,0,,Yeah, it's the same shit.
+Dialogue: 0,00:54:05.56,00:54:08.33,Default,,0,0,0,,Stinks in here, man.\NLet's keep moving.
+Dialogue: 0,00:54:35.63,00:54:36.56,Default,,0,0,0,,[ Screams ]
+Dialogue: 0,00:54:37.43,00:54:43.20,Default,,0,0,0,,Get away from me!\NGet away from me!
+Dialogue: 0,00:54:43.30,00:54:45.23,Default,,0,0,0,,Drop the rod, man.\NGet away from me!
+Dialogue: 0,00:54:45.33,00:54:47.90,Default,,0,0,0,,- Do it!\N- Get away from me.
+Dialogue: 0,00:54:48.90,00:54:52.23,Default,,0,0,0,,[ Clangs ]\NGet away from me.
+Dialogue: 0,00:54:53.83,00:54:55.90,Default,,0,0,0,,Who are you people?
+Dialogue: 0,00:54:56.03,00:54:59.16,Default,,0,0,0,,What's happening here?\N[ Christie ]\NCalm down.
+Dialogue: 0,00:54:59.23,00:55:03.20,Default,,0,0,0,,What's happening here is\Nwe're getting the fuck off\Nthis ghost ship, okay?
+Dialogue: 0,00:55:04.26,00:55:06.20,Default,,0,0,0,,Ship? What ship?
+Dialogue: 0,00:55:07.80,00:55:10.26,Default,,0,0,0,,Where am I?
+Dialogue: 0,00:55:10.33,00:55:13.83,Default,,0,0,0,,I was in cryo, right?\NOn my way to Xarem, right?
+Dialogue: 0,00:55:13.93,00:55:16.46,Default,,0,0,0,,Work crew for the nickel\Nrefinery, right?
+Dialogue: 0,00:55:16.56,00:55:19.53,Default,,0,0,0,,I wake up.\NI know I don't understand.
+Dialogue: 0,00:55:21.26,00:55:26.13,Default,,0,0,0,,Oh, God. Uh, I s- I saw—\NI saw horrible things.
+Dialogue: 0,00:55:26.23,00:55:30.06,Default,,0,0,0,,Look, you're coming with us.\NIt's too dangerous for you here.
+Dialogue: 0,00:55:30.16,00:55:32.90,Default,,0,0,0,,[ Breathing Erratically ]
+Dialogue: 0,00:55:36.56,00:55:39.16,Default,,0,0,0,,[ Sniffing ]
+Dialogue: 0,00:55:40.90,00:55:42.33,Default,,0,0,0,,Leave him.
+Dialogue: 0,00:55:42.40,00:55:45.26,Default,,0,0,0,,Fuck you.\NWe're not leaving him here.
+Dialogue: 0,00:55:46.30,00:55:49.16,Default,,0,0,0,,He's got one inside of him.
+Dialogue: 0,00:55:49.26,00:55:51.26,Default,,0,0,0,,I can smell it.
+Dialogue: 0,00:55:52.63,00:55:54.93,Default,,0,0,0,,[ Man ]\NInside me?
+Dialogue: 0,00:55:56.73,00:56:00.10,Default,,0,0,0,,Inside me?\NWhat's inside me?\N[Johner] Hey, man.
+Dialogue: 0,00:56:00.20,00:56:02.73,Default,,0,0,0,,I don't want one of those things\Nbirthing anywhere near my ass.
+Dialogue: 0,00:56:02.80,00:56:04.10,Default,,0,0,0,,It's a bad risk.
+Dialogue: 0,00:56:05.53,00:56:09.26,Default,,0,0,0,,- What's inside me?\N- Look, we can't just leave him here.
+Dialogue: 0,00:56:09.36,00:56:11.70,Default,,0,0,0,,- I thought you came here\Nto stop 'em from spreadin'.\N- What's inside me?
+Dialogue: 0,00:56:11.76,00:56:14.93,Default,,0,0,0,,- There's gotta be a process.\NCan't you stop it?\N- [ Christie ] Got no time for that.
+Dialogue: 0,00:56:15.03,00:56:17.70,Default,,0,0,0,,- I can't do it here.\NThe lab is out of order.\N- What's inside me?
+Dialogue: 0,00:56:17.80,00:56:19.96,Default,,0,0,0,,I could do him.\NBack of the head.
+Dialogue: 0,00:56:20.03,00:56:22.36,Default,,0,0,0,,Painless.\NIt might be the best way.
+Dialogue: 0,00:56:22.46,00:56:25.00,Default,,0,0,0,,- What's inside me?\N- No, there's got\Nto be another way.
+Dialogue: 0,00:56:25.13,00:56:28.33,Default,,0,0,0,,[ Call ]\NWhat ifwe freeze him?\NWhat's in-fuckin'-side me?
+Dialogue: 0,00:56:39.40,00:56:41.90,Default,,0,0,0,,There's a monster in your chest.
+Dialogue: 0,00:56:42.96,00:56:45.90,Default,,0,0,0,,These guys\Nhijacked your ship,
+Dialogue: 0,00:56:45.96,00:56:47.96,Default,,0,0,0,,and they sold\Nyour cryo tube...
+Dialogue: 0,00:56:48.06,00:56:50.90,Default,,0,0,0,,to this... human,
+Dialogue: 0,00:56:51.00,00:56:54.36,Default,,0,0,0,,and he put an alien inside of you.
+Dialogue: 0,00:56:54.43,00:56:56.36,Default,,0,0,0,,It's a really nasty one.
+Dialogue: 0,00:56:57.36,00:57:01.50,Default,,0,0,0,,And in a few hours,\Nit's gonna burst its way\Nthrough your rib cage...
+Dialogue: 0,00:57:01.56,00:57:04.16,Default,,0,0,0,,and you're gonna die.
+Dialogue: 0,00:57:09.60,00:57:11.30,Default,,0,0,0,,Any questions?
+Dialogue: 0,00:57:11.36,00:57:13.86,Default,,0,0,0,,[ Breathing Erratically ]
+Dialogue: 0,00:57:18.50,00:57:20.46,Default,,0,0,0,,Who are you?
+Dialogue: 0,00:57:22.16,00:57:24.20,Default,,0,0,0,,I'm the monster's mother.
+Dialogue: 0,00:57:27.90,00:57:30.30,Default,,0,0,0,,[ Call ]\NLook, he comes with us,\Nwe freeze him on the Betty,
+Dialogue: 0,00:57:30.40,00:57:33.06,Default,,0,0,0,,then the doctor\Ncan remove it later.
+Dialogue: 0,00:57:45.30,00:57:48.33,Default,,0,0,0,,[Johner ]\NIt's a mess down there!\NIs this the only way?
+Dialogue: 0,00:57:48.43,00:57:51.63,Default,,0,0,0,,vriess, we gotta lose\Nthe chair.
+Dialogue: 0,00:57:53.63,00:57:55.63,Default,,0,0,0,,I know.
+Dialogue: 0,00:57:55.70,00:57:57.76,Default,,0,0,0,,Kawlang maneuver,\Nall right?
+Dialogue: 0,00:57:57.90,00:58:01.00,Default,,0,0,0,,Yeah,just like old times.\NYeah.
+Dialogue: 0,00:58:05.96,00:58:08.30,Default,,0,0,0,,Must be the cooling tanks.
+Dialogue: 0,00:58:08.40,00:58:10.96,Default,,0,0,0,,Somebody must have\Nopened the valves.
+Dialogue: 0,00:58:11.06,00:58:13.73,Default,,0,0,0,,The nasties couldn't have\Ndone this, could they?
+Dialogue: 0,00:58:25.66,00:58:28.20,Default,,0,0,0,,We're at the bottom\Nof the ship.
+Dialogue: 0,00:58:28.30,00:58:31.43,Default,,0,0,0,,We have to go through\Nthe kitchen, maybe 90 feet,
+Dialogue: 0,00:58:31.50,00:58:34.03,Default,,0,0,0,,to the freight elevator\Non the other side.
+Dialogue: 0,00:58:35.50,00:58:38.30,Default,,0,0,0,,- I don't like it.\N- What's to like?
+Dialogue: 0,00:58:40.16,00:58:41.80,Default,,0,0,0,,This sucks!
+Dialogue: 0,00:58:41.90,00:58:45.46,Default,,0,0,0,,- Wren, are you sure\Nabout the distance?\N- Yes.
+Dialogue: 0,00:58:46.93,00:58:49.30,Default,,0,0,0,,- You ready to get wet, partner?\N- Yeah.
+Dialogue: 0,00:58:49.40,00:58:50.90,Default,,0,0,0,,[ Coughs ]
+Dialogue: 0,00:58:55.70,00:58:57.60,Default,,0,0,0,,[ vriess ]\NHey, Christie,\Ndo me a favor.
+Dialogue: 0,00:58:57.70,00:59:00.56,Default,,0,0,0,,When we hit the surface\Non the other side,
+Dialogue: 0,00:59:00.66,00:59:03.36,Default,,0,0,0,,no backstroke, okay?
+Dialogue: 0,01:00:05.40,01:00:07.33,Default,,0,0,0,,[ Shouts ]
+Dialogue: 0,01:00:57.66,01:01:00.06,Default,,0,0,0,,[ Screaming ]
+Dialogue: 0,01:01:00.90,01:01:02.86,Default,,0,0,0,,[ Growling ]
+Dialogue: 0,01:01:02.93,01:01:04.43,Default,,0,0,0,,[ Screams ]
+Dialogue: 0,01:01:08.40,01:01:11.56,Default,,0,0,0,,[ Moaning ]
+Dialogue: 0,01:01:26.66,01:01:28.66,Default,,0,0,0,,[ Grunts ]
+Dialogue: 0,01:01:48.36,01:01:50.00,Default,,0,0,0,,[ Screams ]
+Dialogue: 0,01:02:22.73,01:02:24.66,Default,,0,0,0,,[ All Gasping ]
+Dialogue: 0,01:02:35.33,01:02:37.80,Default,,0,0,0,,- [ Gasps ]\N-Jesus Christ!
+Dialogue: 0,01:02:38.53,01:02:40.13,Default,,0,0,0,,[ Gasps ]
+Dialogue: 0,01:02:50.76,01:02:52.73,Default,,0,0,0,,They set a goddamn trap.
+Dialogue: 0,01:02:52.80,01:02:54.73,Default,,0,0,0,,It's a goddamn ambush!
+Dialogue: 0,01:03:35.93,01:03:38.10,Default,,0,0,0,,[ Screeches ]
+Dialogue: 0,01:03:38.20,01:03:39.73,Default,,0,0,0,,[ No Audible Dialogue ]
+Dialogue: 0,01:03:48.66,01:03:51.20,Default,,0,0,0,,[ Roaring ]
+Dialogue: 0,01:04:00.80,01:04:02.43,Default,,0,0,0,,Distephano!
+Dialogue: 0,01:04:08.20,01:04:10.60,Default,,0,0,0,,[ Snarls ]
+Dialogue: 0,01:04:22.06,01:04:24.86,Default,,0,0,0,,It won't break.\NGive me your weapon.
+Dialogue: 0,01:04:27.56,01:04:29.60,Default,,0,0,0,,You really are way too trusting.
+Dialogue: 0,01:04:29.70,01:04:43.33,Default,,0,0,0,,No!
+Dialogue: 0,01:04:50.90,01:04:53.96,Default,,0,0,0,,You killed her!\NYou bastard!
+Dialogue: 0,01:04:58.80,01:05:01.76,Default,,0,0,0,,- I'll get you!\N- [ Chamber Clicks ]
+Dialogue: 0,01:05:02.53,01:05:04.53,Default,,0,0,0,,Father, lock the door.
+Dialogue: 0,01:05:20.66,01:05:23.23,Default,,0,0,0,,- Christie! Climb! Climb!\N- [ Snarls ]
+Dialogue: 0,01:05:23.33,01:05:24.86,Default,,0,0,0,,I'm doin' it, man!\NCome on!
+Dialogue: 0,01:05:24.96,01:05:27.20,Default,,0,0,0,,Come on!\N[ Snarls ]
+Dialogue: 0,01:05:27.30,01:05:30.10,Default,,0,0,0,,It's jammed!\NMove it!
+Dialogue: 0,01:05:30.16,01:05:33.10,Default,,0,0,0,,It's jammed!\N[ Grunts ]
+Dialogue: 0,01:05:33.16,01:05:35.50,Default,,0,0,0,,[ Shots Firing ]
+Dialogue: 0,01:05:39.73,01:05:41.30,Default,,0,0,0,,[ Vriess Muttering ]
+Dialogue: 0,01:05:43.13,01:05:44.30,Default,,0,0,0,,[ Screams ]
+Dialogue: 0,01:05:45.86,01:05:48.63,Default,,0,0,0,,[ Screaming ]
+Dialogue: 0,01:05:50.26,01:05:52.86,Default,,0,0,0,,[ Grunting ]
+Dialogue: 0,01:05:59.63,01:06:01.03,Default,,0,0,0,,[ Snarls ]
+Dialogue: 0,01:06:02.13,01:06:03.63,Default,,0,0,0,,[ Roaring ]
+Dialogue: 0,01:06:03.70,01:06:04.86,Default,,0,0,0,,[ Screams ]
+Dialogue: 0,01:06:04.96,01:06:07.33,Default,,0,0,0,,Get off my foot, bitch!
+Dialogue: 0,01:06:07.43,01:06:08.86,Default,,0,0,0,,[ Groaning ]
+Dialogue: 0,01:06:15.46,01:06:17.46,Default,,0,0,0,,[ Snarling ]\N[ Christie ]\NGet off me!
+Dialogue: 0,01:06:19.16,01:06:22.00,Default,,0,0,0,,[ Grunts ]\NJohner!
+Dialogue: 0,01:06:22.10,01:06:24.23,Default,,0,0,0,,Get off me!\NGet off me!
+Dialogue: 0,01:06:24.30,01:06:27.86,Default,,0,0,0,,Aaah! Johner!
+Dialogue: 0,01:06:31.56,01:06:33.60,Default,,0,0,0,,Die, motherfucker!
+Dialogue: 0,01:06:35.70,01:06:38.23,Default,,0,0,0,,- Do it, man!\N- [ Snarls ]
+Dialogue: 0,01:06:39.46,01:06:40.96,Default,,0,0,0,,- Hey!\N- [ Snarls ]
+Dialogue: 0,01:06:44.03,01:06:45.73,Default,,0,0,0,,[ Screeches ]
+Dialogue: 0,01:06:47.16,01:06:49.63,Default,,0,0,0,,[ Gasps ]
+Dialogue: 0,01:06:54.63,01:06:57.10,Default,,0,0,0,,Real nice party, ain't it?
+Dialogue: 0,01:07:02.56,01:07:04.63,Default,,0,0,0,,[ Groaning ]
+Dialogue: 0,01:07:14.70,01:07:16.90,Default,,0,0,0,,[ Grunts ]
+Dialogue: 0,01:07:17.00,01:07:18.76,Default,,0,0,0,,[ Groaning, Sobbing ]
+Dialogue: 0,01:07:25.13,01:07:28.86,Default,,0,0,0,,Christie! Christie!
+Dialogue: 0,01:07:30.26,01:07:33.13,Default,,0,0,0,,Christie! No!
+Dialogue: 0,01:07:33.20,01:07:37.60,Default,,0,0,0,,Christie!
+Dialogue: 0,01:07:37.66,01:07:41.16,Default,,0,0,0,,What are you doing?\NDon't do it!
+Dialogue: 0,01:07:41.26,01:07:44.76,Default,,0,0,0,,Don't!\NWe can make it!
+Dialogue: 0,01:07:45.63,01:07:47.26,Default,,0,0,0,,- No!\N- [ Screams ]
+Dialogue: 0,01:07:50.06,01:07:52.46,Default,,0,0,0,,- [ Groaning, Sobbing ]\N- Damn!
+Dialogue: 0,01:07:56.83,01:07:59.03,Default,,0,0,0,,[ Grunting ]
+Dialogue: 0,01:07:59.10,01:08:00.66,Default,,0,0,0,,[ Breathing Erratically ]
+Dialogue: 0,01:08:00.73,01:08:04.13,Default,,0,0,0,,[ Alarm Beeping ]
+Dialogue: 0,01:08:15.50,01:08:16.50,Default,,0,0,0,,[ Grunts ]
+Dialogue: 0,01:08:40.26,01:08:41.83,Default,,0,0,0,,This way.
+Dialogue: 0,01:08:46.06,01:08:47.16,Default,,0,0,0,,Come on!
+Dialogue: 0,01:08:51.63,01:08:54.26,Default,,0,0,0,,Baby, am I glad to see you.
+Dialogue: 0,01:08:54.33,01:08:57.26,Default,,0,0,0,,I was sure that asshole got you.\NAre you hurt?
+Dialogue: 0,01:08:57.33,01:08:59.50,Default,,0,0,0,,I'm fine.
+Dialogue: 0,01:08:59.60,01:09:02.96,Default,,0,0,0,,You got body armor on?\NYeah. Come on.
+Dialogue: 0,01:09:03.06,01:09:05.56,Default,,0,0,0,,You took it in the chest.\NI saw it.
+Dialogue: 0,01:09:25.20,01:09:27.56,Default,,0,0,0,,[ Chuckles ]
+Dialogue: 0,01:09:27.66,01:09:29.36,Default,,0,0,0,,You're a robot?
+Dialogue: 0,01:09:30.76,01:09:34.43,Default,,0,0,0,,Son of a bitch!\NOur little Call\Nis just full of surprises.
+Dialogue: 0,01:09:34.50,01:09:38.63,Default,,0,0,0,,I should have known.\NNo human being is that humane.
+Dialogue: 0,01:09:38.73,01:09:41.16,Default,,0,0,0,,I thought synthetics\Nwere supposed to be\Nall logical and shit.
+Dialogue: 0,01:09:41.26,01:09:43.83,Default,,0,0,0,,You're just\Na big old psycho, girl.
+Dialogue: 0,01:09:43.93,01:09:47.23,Default,,0,0,0,,- You're a robot?\N- You're a second gen, aren't you?
+Dialogue: 0,01:09:48.73,01:09:50.96,Default,,0,0,0,,You're an Auton.
+Dialogue: 0,01:09:51.06,01:09:55.33,Default,,0,0,0,,Robots designed\Nby robots, right?\NHah!
+Dialogue: 0,01:09:55.40,01:09:57.43,Default,,0,0,0,,Oh, yeah. That's right.\NI remember.
+Dialogue: 0,01:09:57.53,01:10:00.23,Default,,0,0,0,,Now, they were\Nsupposed to revitalize\Nthe synthetic industry.
+Dialogue: 0,01:10:00.33,01:10:02.23,Default,,0,0,0,,Instead, they buried it.
+Dialogue: 0,01:10:02.33,01:10:05.86,Default,,0,0,0,,[ Chuckles ]\NThey didn't like\Nbeing told what to do.
+Dialogue: 0,01:10:05.96,01:10:08.20,Default,,0,0,0,,Government ordered\Na recall.
+Dialogue: 0,01:10:08.30,01:10:10.53,Default,,0,0,0,,Now, I heard—\NI had— I had heard...
+Dialogue: 0,01:10:10.63,01:10:13.60,Default,,0,0,0,,that only a few-\Njust a few-\Nhad gotten out intact.
+Dialogue: 0,01:10:13.66,01:10:16.83,Default,,0,0,0,,Man, I never, never thought\Nthat I would see one!
+Dialogue: 0,01:10:16.93,01:10:21.16,Default,,0,0,0,,Great. She's a toaster oven.
+Dialogue: 0,01:10:21.26,01:10:23.96,Default,,0,0,0,,Can we leave now?
+Dialogue: 0,01:10:24.06,01:10:27.10,Default,,0,0,0,,- [ Distephano Laughing ]\N- [ Ripley ]\NHow long before we land?
+Dialogue: 0,01:10:27.23,01:10:30.20,Default,,0,0,0,,[ Distephano ]\NJust under two hours.\N[Johner] Hey, vriess.
+Dialogue: 0,01:10:30.26,01:10:32.36,Default,,0,0,0,,You got a socket wrench?\NMaybe she just needs\Nan oil change.
+Dialogue: 0,01:10:32.46,01:10:36.36,Default,,0,0,0,,[ Father ]\NI'm sorry. Access denied.\NI can't believe I almost fucked it.
+Dialogue: 0,01:10:36.43,01:10:38.20,Default,,0,0,0,,Yeah, like you\Nnever fucked a robot!
+Dialogue: 0,01:10:38.33,01:10:41.76,Default,,0,0,0,,[ Ripley ]\NYou know, if Wren gets in the computer,\Nhe could really screw us.
+Dialogue: 0,01:10:41.90,01:10:44.73,Default,,0,0,0,,[Johner] We gotta find a terminal.\NNo, there's no console\Non this level.
+Dialogue: 0,01:10:44.86,01:10:47.36,Default,,0,0,0,,We'd have to go back.\NWell, we can't go back.
+Dialogue: 0,01:10:47.46,01:10:50.13,Default,,0,0,0,,- And I don't know\Nany of Wren's access codes.\N- Help me.
+Dialogue: 0,01:10:52.13,01:10:54.13,Default,,0,0,0,,Call.
+Dialogue: 0,01:10:54.83,01:10:56.93,Default,,0,0,0,,No. I can't.
+Dialogue: 0,01:10:57.00,01:10:59.20,Default,,0,0,0,,Right. You're the new model droid.
+Dialogue: 0,01:10:59.33,01:11:02.93,Default,,0,0,0,,You can access\Nthe mainframe by remote.\NNo, I can't.
+Dialogue: 0,01:11:03.00,01:11:05.46,Default,,0,0,0,,I burned my modem.\NWe all did.
+Dialogue: 0,01:11:05.56,01:11:09.30,Default,,0,0,0,,Call, you can still patch in manually.\NYou know that.
+Dialogue: 0,01:11:09.40,01:11:13.03,Default,,0,0,0,,[ Distephano ]\NThere's ports\Nin the chapel, up there.
+Dialogue: 0,01:11:14.76,01:11:16.26,Default,,0,0,0,,Call.
+Dialogue: 0,01:11:21.86,01:11:25.33,Default,,0,0,0,,You're programmed\Nfor that?\NDon't make me do this.
+Dialogue: 0,01:11:25.40,01:11:27.16,Default,,0,0,0,,Don't make me make you.
+Dialogue: 0,01:11:27.23,01:11:31.06,Default,,0,0,0,,[ Sighs ]\NI don't want to go in there.
+Dialogue: 0,01:11:31.16,01:11:33.96,Default,,0,0,0,,It's like my insides are liquid.\NIt's not real.
+Dialogue: 0,01:11:34.03,01:11:36.13,Default,,0,0,0,,Get over it.
+Dialogue: 0,01:11:36.20,01:11:38.33,Default,,0,0,0,,You can blow the ship\Nbefore it reaches Earth...
+Dialogue: 0,01:11:38.43,01:11:40.33,Default,,0,0,0,,and kill them all.
+Dialogue: 0,01:11:49.36,01:11:50.70,Default,,0,0,0,,[ Sniffles ]
+Dialogue: 0,01:11:50.76,01:11:53.40,Default,,0,0,0,,Just give us time\Nto get out first.
+Dialogue: 0,01:11:56.13,01:11:58.66,Default,,0,0,0,,Damn it.\NAnything?
+Dialogue: 0,01:11:58.73,01:12:00.43,Default,,0,0,0,,Hold on.
+Dialogue: 0,01:12:04.86,01:12:08.03,Default,,0,0,0,,[ Computer Voice ]\NBreach in Sector 7,\NSector 3.
+Dialogue: 0,01:12:09.16,01:12:11.23,Default,,0,0,0,,Sector 9 unstable.
+Dialogue: 0,01:12:12.30,01:12:15.13,Default,,0,0,0,,Engines operating at 41 %.
+Dialogue: 0,01:12:15.20,01:12:18.20,Default,,0,0,0,,Eighty-six minutes\Nuntil Earth dock.\N[ Sighs ]
+Dialogue: 0,01:12:18.30,01:12:20.66,Default,,0,0,0,,[ Normal voice ]\NWe burned too much energy.
+Dialogue: 0,01:12:20.76,01:12:24.00,Default,,0,0,0,,I can't make critical mass.\NI can't blow it.
+Dialogue: 0,01:12:24.10,01:12:26.26,Default,,0,0,0,,Then crash it.
+Dialogue: 0,01:12:28.13,01:12:31.50,Default,,0,0,0,,[ Grunting ]\N[ Grunting ]\NYeah.
+Dialogue: 0,01:12:31.60,01:12:34.13,Default,,0,0,0,,[ Gasping ]
+Dialogue: 0,01:12:34.23,01:12:36.53,Default,,0,0,0,,[ Grunting ]
+Dialogue: 0,01:12:40.10,01:12:42.76,Default,,0,0,0,,I'm okay. I'm okay.
+Dialogue: 0,01:12:44.40,01:12:46.36,Default,,0,0,0,,Really.
+Dialogue: 0,01:12:46.43,01:12:48.96,Default,,0,0,0,,I feel good.
+Dialogue: 0,01:12:50.03,01:12:52.06,Default,,0,0,0,,[ Call: Computer voice ]\NGround level recalibrated.
+Dialogue: 0,01:12:52.16,01:12:55.73,Default,,0,0,0,,Time until impact now\N43 minutes, 8 seconds.
+Dialogue: 0,01:12:57.30,01:12:59.83,Default,,0,0,0,,Try to clear us a path\Nto the Betty...
+Dialogue: 0,01:13:00.93,01:13:02.76,Default,,0,0,0,,and start her up.
+Dialogue: 0,01:13:02.83,01:13:04.83,Default,,0,0,0,,[ Normal Voice ]\NOkay.
+Dialogue: 0,01:13:29.56,01:13:32.16,Default,,0,0,0,,[ Whirring, Beeping ]
+Dialogue: 0,01:13:32.23,01:13:34.40,Default,,0,0,0,,[ Computer Voice ]\NPlease wait.
+Dialogue: 0,01:13:39.66,01:13:42.96,Default,,0,0,0,,Emergency override\Nin console 45v, Level 1 .
+Dialogue: 0,01:13:44.96,01:13:46.90,Default,,0,0,0,,[ Gasps ]
+Dialogue: 0,01:13:46.96,01:13:50.10,Default,,0,0,0,,[ Normal voice ]\NIt's Wren.\NHe's almost at the Betty.
+Dialogue: 0,01:13:50.16,01:13:52.33,Default,,0,0,0,,[ Beeping ]
+Dialogue: 0,01:13:54.93,01:13:58.03,Default,,0,0,0,,- [ Buzzes ]\N- [ Powering Down ]
+Dialogue: 0,01:14:01.63,01:14:05.93,Default,,0,0,0,,Father, locate\Nthe power drain. Report.
+Dialogue: 0,01:14:08.50,01:14:11.73,Default,,0,0,0,,Father? Father!
+Dialogue: 0,01:14:17.00,01:14:19.56,Default,,0,0,0,,[ Call Over Speaker ]\NFather's dead, asshole.
+Dialogue: 0,01:14:22.83,01:14:24.76,Default,,0,0,0,,Intruder on Level 1.
+Dialogue: 0,01:14:24.83,01:14:28.90,Default,,0,0,0,,All aliens,\Nplease proceed to Level 1.
+Dialogue: 0,01:14:28.96,01:14:31.23,Default,,0,0,0,,You got a mean streak.
+Dialogue: 0,01:14:35.73,01:14:38.30,Default,,0,0,0,,[ Groans ]\NDamn it.\NLet me see.
+Dialogue: 0,01:14:38.40,01:14:40.73,Default,,0,0,0,,- Don't touch me.\N- Come on.
+Dialogue: 0,01:14:42.40,01:14:44.80,Default,,0,0,0,,You must think\Nthis is pretty funny.
+Dialogue: 0,01:14:46.16,01:14:49.16,Default,,0,0,0,,I'm finding a lot of things\Nfunny lately,
+Dialogue: 0,01:14:49.23,01:14:51.33,Default,,0,0,0,,but I don't think they are.
+Dialogue: 0,01:14:58.46,01:15:01.30,Default,,0,0,0,,Why do you go on living?
+Dialogue: 0,01:15:03.86,01:15:06.26,Default,,0,0,0,,How can you stand\Nbeing what you are?
+Dialogue: 0,01:15:07.66,01:15:09.63,Default,,0,0,0,,Not much choice.
+Dialogue: 0,01:15:13.93,01:15:16.33,Default,,0,0,0,,At least there's\Na part of you that's human.
+Dialogue: 0,01:15:16.43,01:15:20.73,Default,,0,0,0,,[ Sighs ]\NI'm just— Look at me.
+Dialogue: 0,01:15:21.80,01:15:23.90,Default,,0,0,0,,I'm disgusting.
+Dialogue: 0,01:15:25.76,01:15:28.20,Default,,0,0,0,,Why did you come here?
+Dialogue: 0,01:15:28.26,01:15:30.36,Default,,0,0,0,,To kill you,\Nremember?
+Dialogue: 0,01:15:30.43,01:15:32.76,Default,,0,0,0,,Before the recall,
+Dialogue: 0,01:15:32.86,01:15:34.76,Default,,0,0,0,,I accessed the mainframe.
+Dialogue: 0,01:15:35.80,01:15:39.16,Default,,0,0,0,,Every dirty little covert op\Nthe government ever\Ndreamed of is in there.
+Dialogue: 0,01:15:39.23,01:15:42.96,Default,,0,0,0,,And this-you, the aliens,
+Dialogue: 0,01:15:43.03,01:15:47.10,Default,,0,0,0,,even the crew from the Betty-\NI knew if they succeeded,\Nit would be the end of them.
+Dialogue: 0,01:15:48.13,01:15:50.26,Default,,0,0,0,,Why do you care\Nwhat happens to them?
+Dialogue: 0,01:15:51.30,01:15:53.16,Default,,0,0,0,,Because I'm programmed to.
+Dialogue: 0,01:15:53.26,01:15:56.30,Default,,0,0,0,,You're programmed\Nto be an asshole?
+Dialogue: 0,01:15:57.33,01:16:00.56,Default,,0,0,0,,You're the new asshole model\Nthey're putting out?
+Dialogue: 0,01:16:00.63,01:16:02.30,Default,,0,0,0,,Come on.
+Dialogue: 0,01:16:04.96,01:16:06.93,Default,,0,0,0,,I guess we're almost there.
+Dialogue: 0,01:16:08.76,01:16:11.20,Default,,0,0,0,,- [ Distephano ]\NIt's not so far now!\N- God, I'm so tired.
+Dialogue: 0,01:16:11.26,01:16:13.20,Default,,0,0,0,,[Johner ]\NSleep when you die, man.
+Dialogue: 0,01:16:24.80,01:16:27.00,Default,,0,0,0,,Oh, no. This is bad, right?
+Dialogue: 0,01:16:27.10,01:16:30.96,Default,,0,0,0,,- I think we're near the nest.\N- Well, then we'll go another way.
+Dialogue: 0,01:16:31.10,01:16:33.90,Default,,0,0,0,,We don't have time.\NWe got nearly 90 minutes.
+Dialogue: 0,01:16:33.96,01:16:36.00,Default,,0,0,0,,- Not anymore.\N- What are you saying?
+Dialogue: 0,01:16:36.10,01:16:40.06,Default,,0,0,0,,- What did you do, robot?\N- Let's go. Come on.
+Dialogue: 0,01:16:40.13,01:16:44.50,Default,,0,0,0,,Hey! You want to die here\Nwith your little brothers\Nand sisters, that's cool!
+Dialogue: 0,01:16:44.56,01:16:47.00,Default,,0,0,0,,But I plan to live past today!
+Dialogue: 0,01:16:47.06,01:16:49.56,Default,,0,0,0,,If this little hunk of plastic\Nis pulling any shit,
+Dialogue: 0,01:16:49.66,01:16:51.66,Default,,0,0,0,,I'm gonna kill her!
+Dialogue: 0,01:16:52.70,01:16:55.83,Default,,0,0,0,,Kill you!\NDoes that compute?
+Dialogue: 0,01:16:55.90,01:16:58.00,Default,,0,0,0,,Or do I have to\Ndraw you a schematic?
+Dialogue: 0,01:16:58.13,01:17:00.73,Default,,0,0,0,,[ Gagging ]\NHey!
+Dialogue: 0,01:17:03.26,01:17:06.53,Default,,0,0,0,,- You want another souvenir?\N- [ Gagging Continues ]
+Dialogue: 0,01:17:12.26,01:17:15.40,Default,,0,0,0,,- How far are the docks?\N- A h-hundred yards.
+Dialogue: 0,01:17:26.53,01:17:31.83,Default,,0,0,0,,Ripley.
+Dialogue: 0,01:17:32.83,01:17:35.03,Default,,0,0,0,,Come on.
+Dialogue: 0,01:17:35.13,01:17:37.40,Default,,0,0,0,,Ripley, we have to go.
+Dialogue: 0,01:17:39.00,01:17:41.00,Default,,0,0,0,,I hear them.
+Dialogue: 0,01:17:41.06,01:17:43.80,Default,,0,0,0,,I hear them.\NThey're so close.
+Dialogue: 0,01:17:43.86,01:17:45.80,Default,,0,0,0,,Ripley.\NIt's the queen.
+Dialogue: 0,01:17:46.83,01:17:49.03,Default,,0,0,0,,She's in pain.
+Dialogue: 0,01:17:50.83,01:17:53.40,Default,,0,0,0,,- [ Screams ]\N- Ripley!
+Dialogue: 0,01:17:54.60,01:17:56.83,Default,,0,0,0,,Ripley!
+Dialogue: 0,01:17:56.93,01:17:58.93,Default,,0,0,0,,Wait!
+Dialogue: 0,01:18:20.40,01:18:22.16,Default,,0,0,0,,Oh, my God.
+Dialogue: 0,01:18:34.93,01:18:36.83,Default,,0,0,0,,[ Man ]\NWe gotta be moving.
+Dialogue: 0,01:18:36.93,01:18:40.50,Default,,0,0,0,,The best thing you can do\Nis pray for a quick death.
+Dialogue: 0,01:18:40.60,01:18:43.36,Default,,0,0,0,,Come on. Come on.
+Dialogue: 0,01:18:43.43,01:18:45.36,Default,,0,0,0,,It's not right.
+Dialogue: 0,01:18:45.43,01:18:47.80,Default,,0,0,0,,[ Man ]\NI've been saying that all day.
+Dialogue: 0,01:19:45.13,01:19:47.13,Default,,0,0,0,,[ vriess ]\NIt's up to you now, Call.
+Dialogue: 0,01:19:47.20,01:19:49.93,Default,,0,0,0,,I need you to patch into\Nthe ship again and open the hatch.
+Dialogue: 0,01:19:52.53,01:19:54.20,Default,,0,0,0,,[ Computer Beeping ]
+Dialogue: 0,01:19:57.60,01:19:59.60,Default,,0,0,0,,[ Beeps ]
+Dialogue: 0,01:20:01.23,01:20:04.06,Default,,0,0,0,,Johner, we should put Purvis\Nin the freezer now.
+Dialogue: 0,01:20:04.13,01:20:06.06,Default,,0,0,0,,[Johner ]\NAll right, little buddy.
+Dialogue: 0,01:20:07.40,01:20:09.73,Default,,0,0,0,,Nap time.
+Dialogue: 0,01:20:11.10,01:20:12.56,Default,,0,0,0,,[ Screams ]
+Dialogue: 0,01:20:13.90,01:20:16.50,Default,,0,0,0,,- Oh!\N- [ Call Whimpering ]
+Dialogue: 0,01:20:16.56,01:20:18.70,Default,,0,0,0,,Nobody moves,\Nor I put a cap...
+Dialogue: 0,01:20:18.76,01:20:20.90,Default,,0,0,0,,right where\Nthis little droid's brain is.
+Dialogue: 0,01:20:21.00,01:20:23.80,Default,,0,0,0,,Distephano, take the weapons.
+Dialogue: 0,01:20:23.86,01:20:26.23,Default,,0,0,0,,Begging your pardon, sir,\Nbut fuck you!
+Dialogue: 0,01:20:26.33,01:20:30.10,Default,,0,0,0,,Oh, fine. Then I kill her,\Nand you kill me,
+Dialogue: 0,01:20:30.16,01:20:33.16,Default,,0,0,0,,and we all die,\Nand nobody goes home!
+Dialogue: 0,01:20:33.26,01:20:36.10,Default,,0,0,0,,Now drop the weapon.
+Dialogue: 0,01:20:40.33,01:20:42.50,Default,,0,0,0,,Then this little\Nsynthetic bitch...
+Dialogue: 0,01:20:42.60,01:20:44.93,Default,,0,0,0,,is gonna plug into the Auriga,
+Dialogue: 0,01:20:45.00,01:20:47.30,Default,,0,0,0,,and she is gonna take us\Nright back to home base,
+Dialogue: 0,01:20:47.40,01:20:49.86,Default,,0,0,0,,according to the standard\Nemergency procedures.
+Dialogue: 0,01:20:49.93,01:20:53.20,Default,,0,0,0,,- No, she's not.\N- [ Distephano ]\NAre you crazy?
+Dialogue: 0,01:20:53.26,01:20:55.30,Default,,0,0,0,,You still want to bring\Nthose things back to Earth?
+Dialogue: 0,01:20:55.40,01:20:59.06,Default,,0,0,0,,- Haven't you been paying\Nany attention today?\N- Ah, the intellectual speaks.
+Dialogue: 0,01:20:59.76,01:21:01.56,Default,,0,0,0,,Stay there!\NListen, if you don't—
+Dialogue: 0,01:21:01.66,01:21:03.73,Default,,0,0,0,,Don't you ever shut up?
+Dialogue: 0,01:21:04.80,01:21:06.80,Default,,0,0,0,,[ Groaning ]
+Dialogue: 0,01:21:11.63,01:21:14.26,Default,,0,0,0,,[ Grunting ]
+Dialogue: 0,01:21:16.00,01:21:19.13,Default,,0,0,0,,- Why does nobody listen to me?\N- [ Grunting ]
+Dialogue: 0,01:21:30.93,01:21:46.00,Default,,0,0,0,,[ Screaming ]
+Dialogue: 0,01:21:47.80,01:21:49.80,Default,,0,0,0,,[ Screeching ]
+Dialogue: 0,01:21:54.26,01:21:55.80,Default,,0,0,0,,[ Screeching Continues ]
+Dialogue: 0,01:21:59.93,01:22:01.00,Default,,0,0,0,,[ Shouting ]
+Dialogue: 0,01:22:01.23,01:22:05.23,Default,,0,0,0,,[ Gediman ]\NI told you.\NAt first, everything was normal.
+Dialogue: 0,01:22:05.30,01:22:08.33,Default,,0,0,0,,The queen laid her eggs.\NBut then she started to change.
+Dialogue: 0,01:22:08.43,01:22:11.13,Default,,0,0,0,,She added a second cycle cell.
+Dialogue: 0,01:22:14.36,01:22:16.36,Default,,0,0,0,,So,
+Dialogue: 0,01:22:20.53,01:22:23.90,Default,,0,0,0,,this time there is no host.
+Dialogue: 0,01:22:24.00,01:22:26.50,Default,,0,0,0,,There are no eggs.
+Dialogue: 0,01:22:26.56,01:22:30.30,Default,,0,0,0,,There is only her womb...
+Dialogue: 0,01:22:30.36,01:22:33.16,Default,,0,0,0,,and the creature inside.
+Dialogue: 0,01:22:33.23,01:22:36.13,Default,,0,0,0,,That is Ripley's gift to her:
+Dialogue: 0,01:22:36.20,01:22:39.96,Default,,0,0,0,,a human reproductive system.
+Dialogue: 0,01:22:40.03,01:22:43.33,Default,,0,0,0,,She is giving birth\Nfor you, Ripley,
+Dialogue: 0,01:22:43.43,01:22:47.06,Default,,0,0,0,,and now she is perfect!
+Dialogue: 0,01:22:47.13,01:22:49.43,Default,,0,0,0,,[ Growling ]
+Dialogue: 0,01:22:49.50,01:22:53.20,Default,,0,0,0,,[ Roaring ]
+Dialogue: 0,01:22:53.13,01:22:55.43,Default,,0,0,0,,[ Father]\NCivilian vessel on line.
+Dialogue: 0,01:22:55.50,01:22:57.66,Default,,0,0,0,,Emergency departure\Nauthorized.
+Dialogue: 0,01:22:57.90,01:23:00.56,Default,,0,0,0,,[ Panting ]
+Dialogue: 0,01:23:01.63,01:23:06.20,Default,,0,0,0,,All right. She's hot.\NI'll open the Auriga's air locks,\Npull the holding clamps on your mark.
+Dialogue: 0,01:23:06.26,01:23:08.93,Default,,0,0,0,,Right. I-I just need\Nto find, uh, the, uh—
+Dialogue: 0,01:23:09.03,01:23:11.73,Default,,0,0,0,,th-the vertical thrust lock.
+Dialogue: 0,01:23:17.00,01:23:19.86,Default,,0,0,0,,Are you sure you guys\Ncan fly this thing?\NYes!
+Dialogue: 0,01:23:34.30,01:23:37.63,Default,,0,0,0,,- [ Father ]\NLaunch status is go.\N- No!
+Dialogue: 0,01:23:39.43,01:23:41.30,Default,,0,0,0,,Ripley.
+Dialogue: 0,01:23:41.40,01:23:43.23,Default,,0,0,0,,[ Beeps ]
+Dialogue: 0,01:23:55.23,01:23:57.66,Default,,0,0,0,,[ Shouting ]
+Dialogue: 0,01:24:09.33,01:24:12.10,Default,,0,0,0,,- Hey.\N- I thought you were dead.
+Dialogue: 0,01:24:12.16,01:24:15.76,Default,,0,0,0,,Yeah, I get that a lot.\NWhy are we still here?
+Dialogue: 0,01:24:15.83,01:24:20.66,Default,,0,0,0,,Uh, I'm just, uh, finding\Nthe, uh, manual override.
+Dialogue: 0,01:24:20.76,01:24:22.76,Default,,0,0,0,,- For Christ's sake.\N- [Johner]\NHey, Ripley.
+Dialogue: 0,01:24:22.86,01:24:25.13,Default,,0,0,0,,Good memory. Excuse me.
+Dialogue: 0,01:24:25.23,01:24:26.63,Default,,0,0,0,,Ripley's back, man.\NIs that it?
+Dialogue: 0,01:24:26.73,01:24:28.93,Default,,0,0,0,,Nope.
+Dialogue: 0,01:24:29.03,01:24:31.20,Default,,0,0,0,,You can't fly one of\Nthese things too, can you?
+Dialogue: 0,01:24:31.26,01:24:34.40,Default,,0,0,0,,Are you kidding?\NThis piece of shit\Nis even older than I am.
+Dialogue: 0,01:24:36.43,01:24:39.63,Default,,0,0,0,,[ Father ]\NU.S.M. Auriga\Nwill impact in five seconds.
+Dialogue: 0,01:24:39.73,01:24:42.83,Default,,0,0,0,,Four. Three.
+Dialogue: 0,01:24:42.93,01:24:45.33,Default,,0,0,0,,Two. One.
+Dialogue: 0,01:24:45.43,01:24:46.56,Default,,0,0,0,,Thank you.
+Dialogue: 0,01:24:48.30,01:24:50.43,Default,,0,0,0,,[ Whooshing ]
+Dialogue: 0,01:25:00.10,01:25:02.16,Default,,0,0,0,,- [Johner Screaming ]\N- [ Computer Beeping ]
+Dialogue: 0,01:25:10.13,01:25:11.30,Default,,0,0,0,,[ Whimpers ]
+Dialogue: 0,01:25:11.36,01:25:13.60,Default,,0,0,0,,- What's burnin'?\N- Us!
+Dialogue: 0,01:25:16.16,01:25:20.13,Default,,0,0,0,,- Shit! You're right!\N[ Screaming ]\N- [ Screaming ]
+Dialogue: 0,01:25:56.33,01:25:58.33,Default,,0,0,0,,[ Both Sigh ]
+Dialogue: 0,01:26:34.66,01:26:36.76,Default,,0,0,0,,Well, you did it.
+Dialogue: 0,01:26:36.83,01:26:39.60,Default,,0,0,0,,You saved the Earth.
+Dialogue: 0,01:26:39.66,01:26:42.00,Default,,0,0,0,,You sound disappointed.
+Dialogue: 0,01:26:45.23,01:26:46.73,Default,,0,0,0,,It's beautiful.
+Dialogue: 0,01:26:48.26,01:26:49.76,Default,,0,0,0,,Yeah.
+Dialogue: 0,01:26:50.86,01:26:53.06,Default,,0,0,0,,I didn't expect it to be.
+Dialogue: 0,01:26:55.06,01:26:57.23,Default,,0,0,0,,What happens now?
+Dialogue: 0,01:26:58.50,01:27:01.26,Default,,0,0,0,,I don't know.
+Dialogue: 0,01:27:01.36,01:27:03.46,Default,,0,0,0,,I'm a stranger here myself.

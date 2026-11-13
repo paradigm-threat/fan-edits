@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mlt LC_NUMERIC="C" producer="main_bin" root="/home/ari/dev/fan-edits/FanMixes/War of the Worlds (2005) - Family Therapy" version="7.36.1">
- <profile colorspace="709" description="1920x1040 23.98fps" display_aspect_den="13" display_aspect_num="24" frame_rate_den="1001" frame_rate_num="24000" height="1040" progressive="1" sample_aspect_den="1" sample_aspect_num="1" width="1920"/>
+ <profile colorspace="709" description="1920x1040 23.98fps" display_aspect_den="13" display_aspect_num="24" frame_rate_den="1001" frame_rate_num="24000" height="1040" progressive="1" sample_aspect_den="1" sample_aspect_num="1" width="1920" />
  <chain id="chain14" out="01:56:31.823">
   <property name="length">167636</property>
   <property name="eof">pause</property>
@@ -508,7 +508,7 @@
  </chain>
  <playlist id="playlist0">
   <property name="kdenlive:audio_track">1</property>
-  <blank length="00:27:13.096"/>
+  <blank length="00:27:13.096" />
   <entry in="00:18:10.093" out="00:18:24.858" producer="chain0">
    <property name="kdenlive:id">9</property>
    <filter id="filter0" in="00:18:10.093" out="00:18:24.900">
@@ -544,7 +544,7 @@
     <property name="kdenlive:collapsed">0</property>
    </filter>
   </entry>
-  <blank length="00:00:01.627"/>
+  <blank length="00:00:01.627" />
   <entry in="00:18:41.583" out="00:19:01.043" producer="chain0">
    <property name="kdenlive:id">9</property>
    <filter id="filter3">
@@ -567,7 +567,7 @@
     <property name="kdenlive:collapsed">0</property>
    </filter>
   </entry>
-  <blank length="00:00:12.804"/>
+  <blank length="00:00:12.804" />
   <entry in="00:19:03.170" out="00:19:35.744" producer="chain0">
    <property name="kdenlive:id">9</property>
    <filter id="filter5">
@@ -599,10 +599,10 @@
   <property name="kdenlive:trackheight">84</property>
   <property name="kdenlive:timeline_active">1</property>
   <property name="kdenlive:collapsed">0</property>
-  <property name="kdenlive:thumbs_format"/>
-  <property name="kdenlive:audio_rec"/>
-  <track hide="video" producer="playlist0"/>
-  <track hide="video" producer="playlist1"/>
+  <property name="kdenlive:thumbs_format" />
+  <property name="kdenlive:audio_rec" />
+  <track hide="video" producer="playlist0" />
+  <track hide="video" producer="playlist1" />
   <filter id="filter7">
    <property name="window">75</property>
    <property name="max_gain">20dB</property>
@@ -626,10 +626,10 @@
    <property name="disable">1</property>
   </filter>
  </tractor>
- <chain id="chain1" out="00:09:07.674">
-  <property name="length">13132</property>
+ <chain id="chain1" out="00:00:37.746">
+  <property name="length">905</property>
   <property name="eof">pause</property>
-  <property name="resource">ost/01 - Jeff Wayne - The Eve Of The War.mp3</property>
+  <property name="resource">ost/Richard Burton - Opening Narration (The Eve Of The War).mp3</property>
   <property name="mlt_service">avformat-novalidate</property>
   <property name="seekable">1</property>
   <property name="audio_index">0</property>
@@ -694,7 +694,7 @@
   <property name="meta.media.sample_aspect_den">200</property>
   <property name="vstream">-1</property>
   <property name="format">3</property>
- </chain>
+ <property name="kdenlive:clipname">Richard Burton - Opening Narration (The Eve Of The War)</property></chain>
  <chain id="chain2" out="00:05:52.052">
   <property name="length">8441</property>
   <property name="eof">pause</property>
@@ -800,11 +800,11 @@
  </chain>
  <playlist id="playlist2">
   <property name="kdenlive:audio_track">1</property>
-  <blank length="00:00:47.256"/>
+  <blank length="00:00:39.331" />
   <entry in="00:00:00.000" out="00:00:37.746" producer="chain1">
    <property name="kdenlive:id">5</property>
   </entry>
-  <blank length="01:13:36.578"/>
+  <blank length="01:13:36.578" />
   <entry in="00:00:06.590" out="00:05:49.091" producer="chain2">
    <property name="kdenlive:id">6</property>
    <filter id="filter10" in="00:00:06.590" out="00:00:31.281">
@@ -827,7 +827,7 @@
     <property name="end">0</property>
    </filter>
   </entry>
-  <blank length="00:00:51.051"/>
+  <blank length="00:00:51.051" />
   <entry in="00:01:40.874" out="00:02:42.626" producer="chain3">
    <property name="kdenlive:id">7</property>
    <filter id="filter12" in="00:02:16.850" out="00:02:42.626">
@@ -912,7 +912,7 @@
  </chain>
  <playlist id="playlist3">
   <property name="kdenlive:audio_track">1</property>
-  <blank length="01:20:43.877"/>
+  <blank length="01:20:43.877" />
   <entry in="00:00:00.000" out="00:00:51.426" producer="chain4">
    <property name="kdenlive:id">7</property>
    <filter id="filter13" out="00:00:00.042">
@@ -932,10 +932,10 @@
   <property name="kdenlive:trackheight">84</property>
   <property name="kdenlive:timeline_active">1</property>
   <property name="kdenlive:collapsed">0</property>
-  <property name="kdenlive:thumbs_format"/>
-  <property name="kdenlive:audio_rec"/>
-  <track hide="video" producer="playlist2"/>
-  <track hide="video" producer="playlist3"/>
+  <property name="kdenlive:thumbs_format" />
+  <property name="kdenlive:audio_rec" />
+  <track hide="video" producer="playlist2" />
+  <track hide="video" producer="playlist3" />
   <transition id="transition1" in="01:21:35.202" out="01:21:35.369">
    <property name="a_track">0</property>
    <property name="b_track">1</property>
@@ -1229,10 +1229,10 @@
  </chain>
  <playlist id="playlist4">
   <property name="kdenlive:audio_track">1</property>
-  <blank length="00:00:23.690"/>
-  <entry in="00:00:00.000" out="00:01:09.551" producer="chain5">
+  <blank length="00:00:23.690" />
+  <entry in="00:00:00.000" out="00:00:39.331" producer="chain5">
    <property name="kdenlive:id">4</property>
-   <filter id="filter17" in="00:01:01.668" out="00:01:09.551">
+   <filter id="filter17" in="00:00:38.331" out="00:00:39.331">
     <property name="window">75</property>
     <property name="max_gain">20dB</property>
     <property name="channel_mask">-1</property>
@@ -1253,7 +1253,7 @@
     <property name="kdenlive:collapsed">0</property>
    </filter>
   </entry>
-  <blank length="00:21:04.254"/>
+  <blank length="00:21:04.254" />
   <entry in="00:39:51.843" out="00:40:07.299" producer="chain5">
    <property name="kdenlive:id">4</property>
    <filter id="filter19" in="00:39:51.843" out="00:40:07.341">
@@ -1276,7 +1276,7 @@
     <property name="end">0</property>
    </filter>
   </entry>
-  <blank length="00:04:42.960"/>
+  <blank length="00:04:42.960" />
   <entry in="00:50:33.492" out="00:50:43.126" producer="chain5">
    <property name="kdenlive:id">4</property>
    <filter id="filter21" in="00:50:33.492" out="00:50:43.085">
@@ -1290,7 +1290,7 @@
     <property name="kdenlive:collapsed">0</property>
    </filter>
   </entry>
-  <blank length="00:13:43.794"/>
+  <blank length="00:13:43.794" />
   <entry in="01:06:23.023" out="01:06:31.156" producer="chain5">
    <property name="kdenlive:id">4</property>
    <filter id="filter22" in="01:06:23.023" out="01:06:23.565">
@@ -1304,7 +1304,7 @@
     <property name="kdenlive:collapsed">0</property>
    </filter>
   </entry>
-  <blank length="00:17:50.759"/>
+  <blank length="00:17:50.759" />
   <entry in="01:28:25.317" out="01:28:50.217" producer="chain5">
    <property name="kdenlive:id">4</property>
    <filter id="filter23" in="01:28:44.711" out="01:28:50.217">
@@ -1318,7 +1318,7 @@
     <property name="kdenlive:collapsed">0</property>
    </filter>
   </entry>
-  <blank length="00:14:38.372"/>
+  <blank length="00:14:38.372" />
   <entry in="00:00:04.713" out="00:00:57.015" producer="chain5">
    <property name="kdenlive:id">4</property>
    <filter id="filter24" in="00:00:49.132" out="00:00:57.015">
@@ -1351,10 +1351,10 @@
   <property name="kdenlive:trackheight">84</property>
   <property name="kdenlive:timeline_active">1</property>
   <property name="kdenlive:collapsed">0</property>
-  <property name="kdenlive:thumbs_format"/>
-  <property name="kdenlive:audio_rec"/>
-  <track hide="video" producer="playlist4"/>
-  <track hide="video" producer="playlist5"/>
+  <property name="kdenlive:thumbs_format" />
+  <property name="kdenlive:audio_rec" />
+  <track hide="video" producer="playlist4" />
+  <track hide="video" producer="playlist5" />
   <filter id="filter26">
    <property name="window">75</property>
    <property name="max_gain">20dB</property>
@@ -1628,7 +1628,7 @@
  </chain>
  <playlist id="playlist6">
   <property name="kdenlive:audio_track">1</property>
-  <blank length="00:01:23.982"/>
+  <blank length="00:01:23.982" />
   <entry in="00:02:31.114" out="00:02:53.053" producer="chain6">
    <property name="kdenlive:id">4</property>
    <filter id="filter29" in="00:02:31.114" out="00:02:33.867">
@@ -1645,18 +1645,18 @@
   <entry in="00:02:53.095" out="00:04:28.111" producer="chain6">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:00:00.667"/>
+  <blank length="00:00:00.667" />
   <entry in="00:10:51.635" out="00:11:16.516" producer="chain6">
    <property name="kdenlive:id">4</property>
   </entry>
   <entry in="00:13:17.434" out="00:16:02.127" producer="chain6">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:03:24.441"/>
+  <blank length="00:03:24.441" />
   <entry in="00:19:39.414" out="00:19:43.335" producer="chain6">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:00:05.422"/>
+  <blank length="00:00:05.422" />
   <entry in="00:20:15.724" out="00:26:45.337" producer="chain6">
    <property name="kdenlive:id">4</property>
   </entry>
@@ -1673,38 +1673,38 @@
     <property name="kdenlive:collapsed">0</property>
    </filter>
   </entry>
-  <blank length="00:00:01.710"/>
+  <blank length="00:00:01.710" />
   <entry in="00:27:20.854" out="00:27:53.804" producer="chain6">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:00:45.087"/>
+  <blank length="00:00:45.087" />
   <entry in="00:30:30.864" out="00:30:40.999" producer="chain6">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:00:10.928"/>
+  <blank length="00:00:10.928" />
   <entry in="00:31:27.736" out="00:31:33.367" producer="chain6">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:00:33.158"/>
+  <blank length="00:00:33.158" />
   <entry in="00:32:51.218" out="00:33:03.837" producer="chain6">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:00:38.247"/>
+  <blank length="00:00:38.247" />
   <entry in="00:33:51.468" out="00:33:55.180" producer="chain6">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:00:09.635"/>
+  <blank length="00:00:09.635" />
   <entry in="00:34:44.544" out="00:35:37.037" producer="chain6">
    <property name="kdenlive:id">4</property>
   </entry>
   <entry in="00:35:37.079" out="00:35:39.331" producer="chain6">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:00:02.461"/>
+  <blank length="00:00:02.461" />
   <entry in="00:37:53.345" out="00:38:00.584" producer="chain6">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:00:04.087"/>
+  <blank length="00:00:04.087" />
   <entry in="00:38:29.821" out="00:39:46.838" producer="chain6">
    <property name="kdenlive:id">4</property>
   </entry>
@@ -1714,7 +1714,7 @@
   <entry in="00:39:46.880" out="00:39:46.880" producer="chain6">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:00:13.055"/>
+  <blank length="00:00:13.055" />
   <entry in="00:40:08.258" out="00:40:09.426" producer="chain6">
    <property name="kdenlive:id">4</property>
    <filter id="filter31" in="00:40:08.258" out="00:40:09.051">
@@ -1728,11 +1728,11 @@
     <property name="kdenlive:collapsed">0</property>
    </filter>
   </entry>
-  <blank length="00:00:01.668"/>
+  <blank length="00:00:01.668" />
   <entry in="00:40:20.938" out="00:40:24.900" producer="chain6">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:00:05.088"/>
+  <blank length="00:00:05.088" />
   <entry in="00:40:38.705" out="00:40:49.258" producer="chain6">
    <property name="kdenlive:id">4</property>
    <filter id="filter32" in="00:40:41.917" out="00:40:49.258">
@@ -1749,7 +1749,7 @@
   <entry in="00:40:54.930" out="00:43:19.686" producer="chain6">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:00:18.644"/>
+  <blank length="00:00:18.644" />
   <entry in="00:43:52.803" out="00:43:59.810" producer="chain6">
    <property name="kdenlive:id">4</property>
   </entry>
@@ -1759,33 +1759,33 @@
   <entry in="00:44:20.562" out="00:44:22.356" producer="chain6">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:00:11.803"/>
+  <blank length="00:00:11.803" />
   <entry in="00:45:44.086" out="00:46:04.796" producer="chain6">
    <property name="kdenlive:id">4</property>
   </entry>
   <entry in="00:46:04.838" out="00:46:08.508" producer="chain6">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:00:41.959"/>
+  <blank length="00:00:41.959" />
   <entry in="00:50:43.168" out="00:52:18.977" producer="chain6">
    <property name="kdenlive:id">4</property>
   </entry>
   <entry in="00:52:34.826" out="00:53:04.838" producer="chain6">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:01:29.363"/>
+  <blank length="00:01:29.363" />
   <entry in="00:54:41.083" out="00:56:31.949" producer="chain6">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:03:38.205"/>
+  <blank length="00:03:38.205" />
   <entry in="01:00:39.957" out="01:01:11.094" producer="chain6">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:00:12.179"/>
+  <blank length="00:00:12.179" />
   <entry in="01:01:34.159" out="01:01:43.502" producer="chain6">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:03:50.842"/>
+  <blank length="00:03:50.842" />
   <entry in="01:07:24.608" out="01:07:28.487" producer="chain6">
    <property name="kdenlive:id">4</property>
    <filter id="filter33" in="01:07:24.608" out="01:07:28.195">
@@ -1805,11 +1805,11 @@
   <entry in="01:08:27.110" out="01:08:34.159" producer="chain6">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:00:01.210"/>
+  <blank length="00:00:01.210" />
   <entry in="01:08:43.585" out="01:08:47.256" producer="chain6">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:00:02.753"/>
+  <blank length="00:00:02.753" />
   <entry in="01:09:08.759" out="01:10:02.628" producer="chain6">
    <property name="kdenlive:id">4</property>
   </entry>
@@ -1825,7 +1825,7 @@
   <entry in="01:26:55.472" out="01:27:09.760" producer="chain6">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:00:10.344"/>
+  <blank length="00:00:10.344" />
   <entry in="01:29:04.046" out="01:32:38.413" producer="chain6">
    <property name="kdenlive:id">4</property>
   </entry>
@@ -1835,11 +1835,11 @@
   <entry in="01:33:11.595" out="01:38:21.104" producer="chain6">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:04:52.970"/>
+  <blank length="00:04:52.970" />
   <entry in="01:43:21.021" out="01:43:38.247" producer="chain6">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:01:10.260"/>
+  <blank length="00:01:10.260" />
   <entry in="01:45:21.605" out="01:45:39.122" producer="chain6">
    <property name="kdenlive:id">4</property>
    <filter id="filter34" in="01:45:21.563" out="01:45:39.122">
@@ -2103,66 +2103,66 @@
  </chain>
  <playlist id="playlist7">
   <property name="kdenlive:audio_track">1</property>
-  <blank length="00:03:20.020"/>
+  <blank length="00:03:20.020" />
   <entry in="00:10:49.967" out="00:10:51.593" producer="chain7">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:03:08.675"/>
+  <blank length="00:03:08.675" />
   <entry in="00:16:14.014" out="00:19:39.373" producer="chain7">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:00:02.961"/>
+  <blank length="00:00:02.961" />
   <entry in="00:20:09.301" out="00:20:15.682" producer="chain7">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:06:42.876"/>
+  <blank length="00:06:42.876" />
   <entry in="00:27:18.143" out="00:27:20.812" producer="chain7">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:00:31.990"/>
+  <blank length="00:00:31.990" />
   <entry in="00:29:44.753" out="00:30:30.822" producer="chain7">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:00:09.176"/>
+  <blank length="00:00:09.176" />
   <entry in="00:31:12.554" out="00:31:26.860" producer="chain7">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:00:02.836"/>
+  <blank length="00:00:02.836" />
   <entry in="00:31:35.661" out="00:32:10.886" producer="chain7">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:00:10.010"/>
+  <blank length="00:00:10.010" />
   <entry in="00:33:12.221" out="00:33:51.426" producer="chain7">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:00:02.753"/>
+  <blank length="00:00:02.753" />
   <entry in="00:34:23.398" out="00:34:27.069" producer="chain7">
    <property name="kdenlive:id">4</property>
   </entry>
   <entry in="00:34:27.110" out="00:34:37.871" producer="chain7">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:00:50.676"/>
+  <blank length="00:00:50.676" />
   <entry in="00:37:50.634" out="00:37:53.303" producer="chain7">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:00:06.298"/>
+  <blank length="00:00:06.298" />
   <entry in="00:38:24.733" out="00:38:29.780" producer="chain7">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:01:30.989"/>
+  <blank length="00:01:30.989" />
   <entry in="00:40:14.306" out="00:40:17.351" producer="chain7">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:00:01.001"/>
+  <blank length="00:00:01.001" />
   <entry in="00:40:31.615" out="00:40:38.664" producer="chain7">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:02:34.409"/>
+  <blank length="00:02:34.409" />
   <entry in="00:43:22.856" out="00:43:43.460" producer="chain7">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:00:27.653"/>
+  <blank length="00:00:27.653" />
   <entry in="00:45:05.547" out="00:45:08.091" producer="chain7">
    <property name="kdenlive:id">4</property>
    <filter id="filter35" in="00:45:05.547" out="00:45:06.298">
@@ -2179,7 +2179,7 @@
   <entry in="00:45:08.133" out="00:45:19.228" producer="chain7">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:00:22.481"/>
+  <blank length="00:00:22.481" />
   <entry in="00:46:12.679" out="00:46:50.050" producer="chain7">
    <property name="kdenlive:id">4</property>
    <filter id="filter36" in="00:46:49.216" out="00:46:50.050">
@@ -2193,19 +2193,19 @@
     <property name="kdenlive:collapsed">0</property>
    </filter>
   </entry>
-  <blank length="00:02:10.385"/>
+  <blank length="00:02:10.385" />
   <entry in="00:53:08.050" out="00:54:39.331" producer="chain7">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:01:49.508"/>
+  <blank length="00:01:49.508" />
   <entry in="00:56:48.548" out="01:00:27.527" producer="chain7">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:00:29.738"/>
+  <blank length="00:00:29.738" />
   <entry in="01:01:16.558" out="01:01:30.113" producer="chain7">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:00:07.925"/>
+  <blank length="00:00:07.925" />
   <entry in="01:02:35.535" out="01:06:24.024" producer="chain7">
    <property name="kdenlive:id">4</property>
    <filter id="filter37" in="01:06:23.357" out="01:06:24.024">
@@ -2218,19 +2218,19 @@
     <property name="end">0</property>
    </filter>
   </entry>
-  <blank length="00:01:08.842"/>
+  <blank length="00:01:08.842" />
   <entry in="01:08:38.247" out="01:08:43.543" producer="chain7">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:00:02.711"/>
+  <blank length="00:00:02.711" />
   <entry in="01:09:05.005" out="01:09:08.717" producer="chain7">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:25:37.871"/>
+  <blank length="00:25:37.871" />
   <entry in="01:38:27.069" out="01:43:20.979" producer="chain7">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:00:12.304"/>
+  <blank length="00:00:12.304" />
   <entry in="01:44:06.423" out="01:45:21.563" producer="chain7">
    <property name="kdenlive:id">4</property>
    <filter id="filter38" in="01:44:06.423" out="01:44:07.841">
@@ -2250,10 +2250,10 @@
   <property name="kdenlive:trackheight">84</property>
   <property name="kdenlive:timeline_active">1</property>
   <property name="kdenlive:collapsed">0</property>
-  <property name="kdenlive:thumbs_format"/>
-  <property name="kdenlive:audio_rec"/>
-  <track hide="video" producer="playlist6"/>
-  <track hide="video" producer="playlist7"/>
+  <property name="kdenlive:thumbs_format" />
+  <property name="kdenlive:audio_rec" />
+  <track hide="video" producer="playlist6" />
+  <track hide="video" producer="playlist7" />
   <transition id="transition28" in="00:22:54.721" out="00:22:55.722">
    <property name="a_track">0</property>
    <property name="b_track">1</property>
@@ -2920,7 +2920,7 @@
   <entry in="00:31:35.869" out="00:32:09.760" producer="chain9">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:00:11.470"/>
+  <blank length="00:00:11.470" />
   <entry in="00:33:12.554" out="00:33:51.426" producer="chain9">
    <property name="kdenlive:id">4</property>
   </entry>
@@ -2930,14 +2930,14 @@
   <entry in="00:33:54.221" out="00:33:55.597" producer="chain9">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:00:12.221"/>
+  <blank length="00:00:12.221" />
   <entry in="00:34:47.547" out="00:35:37.037" producer="chain9">
    <property name="kdenlive:id">4</property>
   </entry>
   <entry in="00:35:37.079" out="00:35:38.538" producer="chain9">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:00:00.167"/>
+  <blank length="00:00:00.167" />
   <entry in="00:37:50.259" out="00:37:53.303" producer="chain9">
    <property name="kdenlive:id">4</property>
    <filter id="filter43" in="00:37:50.259" out="00:37:50.842">
@@ -2951,7 +2951,7 @@
   <entry in="00:37:53.345" out="00:38:00.626" producer="chain9">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:00:04.046"/>
+  <blank length="00:00:04.046" />
   <entry in="00:38:29.821" out="00:39:46.838" producer="chain9">
    <property name="kdenlive:id">4</property>
   </entry>
@@ -3013,7 +3013,7 @@
   <entry in="00:46:12.679" out="00:46:50.050" producer="chain9">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:00:00.667"/>
+  <blank length="00:00:00.667" />
   <entry in="00:50:38.330" out="00:50:43.126" producer="chain9">
    <property name="kdenlive:id">4</property>
    <property name="kdenlive:activeeffect">0</property>
@@ -3056,7 +3056,7 @@
   <entry in="01:06:24.066" out="01:06:27.194" producer="chain9">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:00:00.834"/>
+  <blank length="00:00:00.834" />
   <entry in="01:07:25.275" out="01:07:28.487" producer="chain9">
    <property name="kdenlive:id">4</property>
   </entry>
@@ -3066,7 +3066,7 @@
   <entry in="01:08:27.110" out="01:08:31.865" producer="chain9">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:00:01.793"/>
+  <blank length="00:00:01.793" />
   <entry in="01:08:41.875" out="01:08:43.543" producer="chain9">
    <property name="kdenlive:id">4</property>
   </entry>
@@ -3097,7 +3097,7 @@
   <entry in="01:29:04.046" out="01:32:38.413" producer="chain9">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:00:01.001"/>
+  <blank length="00:00:01.001" />
   <entry in="01:33:08.383" out="01:33:11.553" producer="chain9">
    <property name="kdenlive:id">4</property>
    <filter id="filter46" in="01:33:08.383" out="01:33:10.469">
@@ -3131,7 +3131,7 @@
     <property name="kdenlive:collapsed">0</property>
    </filter>
   </entry>
-  <blank length="00:00:04.713"/>
+  <blank length="00:00:04.713" />
   <entry in="01:46:48.215" out="01:47:42.584" producer="chain9">
    <property name="kdenlive:id">4</property>
    <filter id="filter48" in="01:46:48.215" out="01:46:55.264">
@@ -3419,26 +3419,26 @@
   <property name="set.test_image">0</property>
  </chain>
  <playlist id="playlist9">
-  <blank length="00:19:08.926"/>
+  <blank length="00:19:08.926" />
   <entry in="00:32:51.426" out="00:33:03.503" producer="chain10">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:00:41.750"/>
+  <blank length="00:00:41.750" />
   <entry in="00:34:23.815" out="00:34:27.069" producer="chain10">
    <property name="kdenlive:id">4</property>
   </entry>
   <entry in="00:34:27.110" out="00:34:37.412" producer="chain10">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:01:01.126"/>
+  <blank length="00:01:01.126" />
   <entry in="00:38:25.692" out="00:38:29.780" producer="chain10">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:20:10.636"/>
+  <blank length="00:20:10.636" />
   <entry in="01:07:23.440" out="01:07:25.234" producer="chain10">
    <property name="kdenlive:id">4</property>
   </entry>
-  <blank length="00:01:06.506"/>
+  <blank length="00:01:06.506" />
   <entry in="01:08:39.915" out="01:08:41.833" producer="chain10">
    <property name="kdenlive:id">4</property>
   </entry>
@@ -3447,10 +3447,10 @@
   <property name="kdenlive:trackheight">84</property>
   <property name="kdenlive:timeline_active">1</property>
   <property name="kdenlive:collapsed">0</property>
-  <property name="kdenlive:thumbs_format"/>
-  <property name="kdenlive:audio_rec"/>
-  <track hide="audio" producer="playlist8"/>
-  <track hide="audio" producer="playlist9"/>
+  <property name="kdenlive:thumbs_format" />
+  <property name="kdenlive:audio_rec" />
+  <track hide="audio" producer="playlist8" />
+  <track hide="audio" producer="playlist9" />
   <transition id="transition35" in="00:19:08.926" out="00:19:09.259">
    <property name="a_track">0</property>
    <property name="b_track">1</property>
@@ -3483,7 +3483,7 @@
    <property name="a_track">1</property>
    <property name="b_track">0</property>
    <property name="factory">loader</property>
-   <property name="resource"/>
+   <property name="resource" />
    <property name="mlt_service">luma</property>
    <property name="kdenlive_id">luma</property>
    <property name="kdenlive:mixcut">1</property>
@@ -3511,7 +3511,7 @@
    <property name="a_track">0</property>
    <property name="b_track">1</property>
    <property name="factory">loader</property>
-   <property name="resource"/>
+   <property name="resource" />
    <property name="mlt_service">luma</property>
    <property name="kdenlive_id">luma</property>
    <property name="kdenlive:mixcut">1</property>
@@ -3525,7 +3525,7 @@
    <property name="a_track">0</property>
    <property name="b_track">1</property>
    <property name="factory">loader</property>
-   <property name="resource"/>
+   <property name="resource" />
    <property name="mlt_service">luma</property>
    <property name="kdenlive_id">luma</property>
    <property name="kdenlive:mixcut">8</property>
@@ -3539,7 +3539,7 @@
    <property name="a_track">0</property>
    <property name="b_track">1</property>
    <property name="factory">loader</property>
-   <property name="resource"/>
+   <property name="resource" />
    <property name="mlt_service">luma</property>
    <property name="kdenlive_id">luma</property>
    <property name="kdenlive:mixcut">2</property>
@@ -3551,7 +3551,7 @@
   </transition>
  </tractor>
  <playlist id="playlist10">
-  <blank length="01:22:13.263"/>
+  <blank length="01:22:13.263" />
   <entry in="00:00:00.000" out="00:00:16.725" producer="producer1">
    <property name="kdenlive:id">8</property>
    <filter id="filter51" out="00:00:06.256">
@@ -3572,21 +3572,21 @@
    </filter>
   </entry>
  </playlist>
- <playlist id="playlist11"/>
+ <playlist id="playlist11" />
  <tractor id="tractor5" in="00:00:00.000" out="01:22:29.988">
   <property name="kdenlive:trackheight">84</property>
   <property name="kdenlive:timeline_active">1</property>
   <property name="kdenlive:collapsed">0</property>
-  <property name="kdenlive:thumbs_format"/>
-  <property name="kdenlive:audio_rec"/>
-  <track hide="audio" producer="playlist10"/>
-  <track hide="audio" producer="playlist11"/>
+  <property name="kdenlive:thumbs_format" />
+  <property name="kdenlive:audio_rec" />
+  <track hide="audio" producer="playlist10" />
+  <track hide="audio" producer="playlist11" />
  </tractor>
  <tractor id="tractor6" in="00:00:00.000" out="01:22:36.954">
   <property name="kdenlive:duration">01:22:36.995</property>
   <property name="kdenlive:maxduration">118848</property>
   <property name="kdenlive:clipname">Sequence 1</property>
-  <property name="kdenlive:description"/>
+  <property name="kdenlive:description" />
   <property name="kdenlive:uuid">{335a7faf-9e03-43df-9f34-7ec415a253af}</property>
   <property name="kdenlive:producer_type">17</property>
   <property name="kdenlive:control_uuid">{335a7faf-9e03-43df-9f34-7ec415a253af}</property>
@@ -7982,13 +7982,13 @@
   <property name="kdenlive:sequenceproperties.guides">[
 ]
 </property>
-  <track producer="producer0"/>
-  <track producer="tractor0"/>
-  <track producer="tractor1"/>
-  <track producer="tractor2"/>
-  <track producer="tractor3"/>
-  <track producer="tractor4"/>
-  <track producer="tractor5"/>
+  <track producer="producer0" />
+  <track producer="tractor0" />
+  <track producer="tractor1" />
+  <track producer="tractor2" />
+  <track producer="tractor3" />
+  <track producer="tractor4" />
+  <track producer="tractor5" />
   <transition id="transition42">
    <property name="a_track">0</property>
    <property name="b_track">1</property>
@@ -8138,8 +8138,8 @@
 </property>
   <property name="kdenlive:docproperties.kdenliveversion">25.12.3</property>
   <property name="kdenlive:docproperties.opensequences">{335a7faf-9e03-43df-9f34-7ec415a253af}</property>
-  <property name="kdenlive:docproperties.previewextension"/>
-  <property name="kdenlive:docproperties.previewparameters"/>
+  <property name="kdenlive:docproperties.previewextension" />
+  <property name="kdenlive:docproperties.previewparameters" />
   <property name="kdenlive:docproperties.profile">/home/ari/.local/share/kdenlive/profiles/customprofile8</property>
   <property name="kdenlive:docproperties.proxyextension">mp4</property>
   <property name="kdenlive:docproperties.proxyimageminsize">2000</property>
@@ -8169,17 +8169,17 @@
   <property name="kdenlive:docproperties.sessionid">{0ee3e938-5fc6-4617-8286-7e1a99276b6f}</property>
   <property name="kdenlive:docproperties.uuid">{335a7faf-9e03-43df-9f34-7ec415a253af}</property>
   <property name="kdenlive:docproperties.version">1.1</property>
-  <property name="kdenlive:expandedFolders"/>
+  <property name="kdenlive:expandedFolders" />
   <property name="kdenlive:binZoom">4</property>
   <property name="kdenlive:extraBins">project_bin:-1:0</property>
-  <property name="kdenlive:documentnotes">&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
-&lt;html>&lt;head>&lt;meta name="qrichtext" content="1" />&lt;meta charset="utf-8" />&lt;style type="text/css">
+  <property name="kdenlive:documentnotes">&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;meta charset="utf-8" /&gt;&lt;style type="text/css"&gt;
 p, li { white-space: pre-wrap; }
 hr { height: 1px; border-width: 0; }
 li.unchecked::marker { content: "\2610"; }
 li.checked::marker { content: "\2612"; }
-&lt;/style>&lt;/head>&lt;body style=" font-family:'Ubuntu Sans'; font-size:11pt; font-weight:400; font-style:normal;">
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;span style=" font-family:'Segoe UI'; font-size:9pt;">Errors found when opening project file (Sat Jul 5 18:17:27 2025)&lt;br />&lt;/span>&lt;a href="{335a7faf-9e03-43df-9f34-7ec415a253af}!5432?3">&lt;span style=" font-family:'Segoe UI'; font-size:9pt; text-decoration: underline; color:#1d99f3;">A1 00:03:46:14&lt;/span>&lt;/a>&lt;span style=" font-family:'Segoe UI'; font-size:9pt;"> Clip (chain6) on incorrect subtrack found and fixed / 684&lt;br />&lt;/span>&lt;a href="{335a7faf-9e03-43df-9f34-7ec415a253af}!14815?3">&lt;span style=" font-family:'Segoe UI'; font-size:9pt; text-decoration: underline; color:#1d99f3;">A1 00:10:17:22&lt;/span>&lt;/a>&lt;span style=" font-family:'Segoe UI'; font-size:9pt;"> Clip (chain6) on incorrect subtrack found and fixed / 684&lt;br />&lt;/span>&lt;a href="{335a7faf-9e03-43df-9f34-7ec415a253af}!31037?3">&lt;span style=" font-family:'Segoe UI'; font-size:9pt; text-decoration: underline; color:#1d99f3;">A1 00:21:34:12&lt;/span>&lt;/a>&lt;span style=" font-family:'Segoe UI'; font-size:9pt;"> Clip (chain6) on incorrect subtrack found and fixed / 684&lt;br />&lt;/span>&lt;a href="{335a7faf-9e03-43df-9f34-7ec415a253af}!33199?3">&lt;span style=" font-family:'Segoe UI'; font-size:9pt; text-decoration: underline; color:#1d99f3;">A1 00:23:04:17&lt;/span>&lt;/a>&lt;span style=" font-family:'Segoe UI'; font-size:9pt;"> Clip (chain6) on incorrect subtrack found and fixed / 684&lt;br />&lt;/span>&lt;a href="{335a7faf-9e03-43df-9f34-7ec415a253af}!33721?3">&lt;span style=" font-family:'Segoe UI'; font-size:9pt; text-decoration: underline; color:#1d99f3;">A1 00:23:26:11&lt;/span>&lt;/a>&lt;span style=" font-family:'Segoe UI'; font-size:9pt;"> Clip (chain6) on incorrect subtrack found and fixed / 684&lt;br />&lt;/span>&lt;a href="{335a7faf-9e03-43df-9f34-7ec415a253af}!33975?3">&lt;span style=" font-family:'Segoe UI'; font-size:9pt; text-decoration: underline; color:#1d99f3;">A1 00:23:37:01&lt;/span>&lt;/a>&lt;span style=" font-family:'Segoe UI'; font-size:9pt;"> Clip (chain6) on incorrect subtrack found and fixed / 684&lt;br />&lt;/span>&lt;a href="{335a7faf-9e03-43df-9f34-7ec415a253af}!61871?3">&lt;span style=" font-family:'Segoe UI'; font-size:9pt; text-decoration: underline; color:#1d99f3;">A1 00:43:00:13&lt;/span>&lt;/a>&lt;span style=" font-family:'Segoe UI'; font-size:9pt;"> Clip (chain6) on incorrect subtrack found and fixed / 684&lt;br />&lt;/span>&lt;a href="{335a7faf-9e03-43df-9f34-7ec415a253af}!62004?3">&lt;span style=" font-family:'Segoe UI'; font-size:9pt; text-decoration: underline; color:#1d99f3;">A1 00:43:06:02&lt;/span>&lt;/a>&lt;span style=" font-family:'Segoe UI'; font-size:9pt;"> Clip (chain6) on incorrect subtrack found and fixed / 684&lt;br />&lt;/span>&lt;a href="{335a7faf-9e03-43df-9f34-7ec415a253af}!101090?3">&lt;span style=" font-family:'Segoe UI'; font-size:9pt; text-decoration: underline; color:#1d99f3;">A1 01:10:16:08&lt;/span>&lt;/a>&lt;span style=" font-family:'Segoe UI'; font-size:9pt;"> Clip (chain6) with missing mix found and resized&lt;br />Incorrect Mix, clip War.of.the.Worlds.2005.1080p.BluRay.x264.mp4 was removed at &lt;/span>&lt;a href="{335a7faf-9e03-43df-9f34-7ec415a253af}!101066?3">&lt;span style=" font-family:'Segoe UI'; font-size:9pt; text-decoration: underline; color:#1d99f3;">A1 01:10:16:08&lt;/span>&lt;/a>&lt;span style=" font-family:'Segoe UI'; font-size:9pt;">.&lt;br />&lt;/span>&lt;a href="{335a7faf-9e03-43df-9f34-7ec415a253af}!61926?4">&lt;span style=" font-family:'Segoe UI'; font-size:9pt; text-decoration: underline; color:#1d99f3;">V1 00:43:02:20&lt;/span>&lt;/a>&lt;span style=" font-family:'Segoe UI'; font-size:9pt;"> Clip (chain10) on incorrect subtrack found and fixed / 745Errors found when opening project file (Tue Jul 8 10:37:02 2025)&lt;br />&lt;/span>&lt;a href="{335a7faf-9e03-43df-9f34-7ec415a253af}!1979?3">&lt;span style=" font-family:'Segoe UI'; font-size:9pt; text-decoration: underline; color:#1d99f3;">A1 00:01:22:13&lt;/span>&lt;/a>&lt;span style=" font-family:'Segoe UI'; font-size:9pt;"> Clip (chain6) on incorrect subtrack found and fixed / 684&lt;/span>&lt;/p>&lt;/body>&lt;/html></property>
+&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'Ubuntu Sans'; font-size:11pt; font-weight:400; font-style:normal;"&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-family:'Segoe UI'; font-size:9pt;"&gt;Errors found when opening project file (Sat Jul 5 18:17:27 2025)&lt;br /&gt;&lt;/span&gt;&lt;a href="{335a7faf-9e03-43df-9f34-7ec415a253af}!5432?3"&gt;&lt;span style=" font-family:'Segoe UI'; font-size:9pt; text-decoration: underline; color:#1d99f3;"&gt;A1 00:03:46:14&lt;/span&gt;&lt;/a&gt;&lt;span style=" font-family:'Segoe UI'; font-size:9pt;"&gt; Clip (chain6) on incorrect subtrack found and fixed / 684&lt;br /&gt;&lt;/span&gt;&lt;a href="{335a7faf-9e03-43df-9f34-7ec415a253af}!14815?3"&gt;&lt;span style=" font-family:'Segoe UI'; font-size:9pt; text-decoration: underline; color:#1d99f3;"&gt;A1 00:10:17:22&lt;/span&gt;&lt;/a&gt;&lt;span style=" font-family:'Segoe UI'; font-size:9pt;"&gt; Clip (chain6) on incorrect subtrack found and fixed / 684&lt;br /&gt;&lt;/span&gt;&lt;a href="{335a7faf-9e03-43df-9f34-7ec415a253af}!31037?3"&gt;&lt;span style=" font-family:'Segoe UI'; font-size:9pt; text-decoration: underline; color:#1d99f3;"&gt;A1 00:21:34:12&lt;/span&gt;&lt;/a&gt;&lt;span style=" font-family:'Segoe UI'; font-size:9pt;"&gt; Clip (chain6) on incorrect subtrack found and fixed / 684&lt;br /&gt;&lt;/span&gt;&lt;a href="{335a7faf-9e03-43df-9f34-7ec415a253af}!33199?3"&gt;&lt;span style=" font-family:'Segoe UI'; font-size:9pt; text-decoration: underline; color:#1d99f3;"&gt;A1 00:23:04:17&lt;/span&gt;&lt;/a&gt;&lt;span style=" font-family:'Segoe UI'; font-size:9pt;"&gt; Clip (chain6) on incorrect subtrack found and fixed / 684&lt;br /&gt;&lt;/span&gt;&lt;a href="{335a7faf-9e03-43df-9f34-7ec415a253af}!33721?3"&gt;&lt;span style=" font-family:'Segoe UI'; font-size:9pt; text-decoration: underline; color:#1d99f3;"&gt;A1 00:23:26:11&lt;/span&gt;&lt;/a&gt;&lt;span style=" font-family:'Segoe UI'; font-size:9pt;"&gt; Clip (chain6) on incorrect subtrack found and fixed / 684&lt;br /&gt;&lt;/span&gt;&lt;a href="{335a7faf-9e03-43df-9f34-7ec415a253af}!33975?3"&gt;&lt;span style=" font-family:'Segoe UI'; font-size:9pt; text-decoration: underline; color:#1d99f3;"&gt;A1 00:23:37:01&lt;/span&gt;&lt;/a&gt;&lt;span style=" font-family:'Segoe UI'; font-size:9pt;"&gt; Clip (chain6) on incorrect subtrack found and fixed / 684&lt;br /&gt;&lt;/span&gt;&lt;a href="{335a7faf-9e03-43df-9f34-7ec415a253af}!61871?3"&gt;&lt;span style=" font-family:'Segoe UI'; font-size:9pt; text-decoration: underline; color:#1d99f3;"&gt;A1 00:43:00:13&lt;/span&gt;&lt;/a&gt;&lt;span style=" font-family:'Segoe UI'; font-size:9pt;"&gt; Clip (chain6) on incorrect subtrack found and fixed / 684&lt;br /&gt;&lt;/span&gt;&lt;a href="{335a7faf-9e03-43df-9f34-7ec415a253af}!62004?3"&gt;&lt;span style=" font-family:'Segoe UI'; font-size:9pt; text-decoration: underline; color:#1d99f3;"&gt;A1 00:43:06:02&lt;/span&gt;&lt;/a&gt;&lt;span style=" font-family:'Segoe UI'; font-size:9pt;"&gt; Clip (chain6) on incorrect subtrack found and fixed / 684&lt;br /&gt;&lt;/span&gt;&lt;a href="{335a7faf-9e03-43df-9f34-7ec415a253af}!101090?3"&gt;&lt;span style=" font-family:'Segoe UI'; font-size:9pt; text-decoration: underline; color:#1d99f3;"&gt;A1 01:10:16:08&lt;/span&gt;&lt;/a&gt;&lt;span style=" font-family:'Segoe UI'; font-size:9pt;"&gt; Clip (chain6) with missing mix found and resized&lt;br /&gt;Incorrect Mix, clip War.of.the.Worlds.2005.1080p.BluRay.x264.mp4 was removed at &lt;/span&gt;&lt;a href="{335a7faf-9e03-43df-9f34-7ec415a253af}!101066?3"&gt;&lt;span style=" font-family:'Segoe UI'; font-size:9pt; text-decoration: underline; color:#1d99f3;"&gt;A1 01:10:16:08&lt;/span&gt;&lt;/a&gt;&lt;span style=" font-family:'Segoe UI'; font-size:9pt;"&gt;.&lt;br /&gt;&lt;/span&gt;&lt;a href="{335a7faf-9e03-43df-9f34-7ec415a253af}!61926?4"&gt;&lt;span style=" font-family:'Segoe UI'; font-size:9pt; text-decoration: underline; color:#1d99f3;"&gt;V1 00:43:02:20&lt;/span&gt;&lt;/a&gt;&lt;span style=" font-family:'Segoe UI'; font-size:9pt;"&gt; Clip (chain10) on incorrect subtrack found and fixed / 745Errors found when opening project file (Tue Jul 8 10:37:02 2025)&lt;br /&gt;&lt;/span&gt;&lt;a href="{335a7faf-9e03-43df-9f34-7ec415a253af}!1979?3"&gt;&lt;span style=" font-family:'Segoe UI'; font-size:9pt; text-decoration: underline; color:#1d99f3;"&gt;A1 00:01:22:13&lt;/span&gt;&lt;/a&gt;&lt;span style=" font-family:'Segoe UI'; font-size:9pt;"&gt; Clip (chain6) on incorrect subtrack found and fixed / 684&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</property>
   <property name="kdenlive:documentnotesversion">2</property>
   <property name="kdenlive:docproperties.layout">{
     "allDockWidgets": [
@@ -9260,16 +9260,16 @@ li.checked::marker { content: "\2612"; }
     "serializationVersion": 3
 }</property>
   <property name="xml_retain">1</property>
-  <entry in="00:00:00.000" out="01:56:31.823" producer="chain14"/>
-  <entry in="00:00:00.000" out="00:09:07.674" producer="chain8"/>
-  <entry in="00:00:00.000" out="00:05:52.052" producer="chain11"/>
-  <entry in="00:00:00.000" out="00:02:42.626" producer="chain12"/>
-  <entry in="00:00:00.000" out="00:00:30.906" producer="producer1"/>
-  <entry in="00:00:00.000" out="00:57:02.211" producer="chain13"/>
-  <entry in="00:00:00.000" out="01:23:43.043" producer="tractor6"/>
+  <entry in="00:00:00.000" out="01:56:31.823" producer="chain14" />
+  <entry in="00:00:00.000" out="00:09:07.674" producer="chain8" />
+  <entry in="00:00:00.000" out="00:05:52.052" producer="chain11" />
+  <entry in="00:00:00.000" out="00:02:42.626" producer="chain12" />
+  <entry in="00:00:00.000" out="00:00:30.906" producer="producer1" />
+  <entry in="00:00:00.000" out="00:57:02.211" producer="chain13" />
+  <entry in="00:00:00.000" out="01:23:43.043" producer="tractor6" />
  </playlist>
  <tractor id="tractor7" in="00:00:00.000" out="01:22:36.954">
   <property name="kdenlive:projectTractor">1</property>
-  <track in="00:00:00.000" out="01:22:36.954" producer="tractor6"/>
+  <track in="00:00:00.000" out="01:22:36.954" producer="tractor6" />
  </tractor>
 </mlt>

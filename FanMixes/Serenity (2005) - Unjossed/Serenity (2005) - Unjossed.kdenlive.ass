@@ -9,7 +9,6 @@ Style: Default,Arial,48,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,0,0,0,0,100,
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-
 Dialogue: 0,0:00:03.88,0:00:07.92,Default,,0,0,0,,﻿1
 Dialogue: 0,0:00:08.01,0:00:12.92,Default,,0,0,0,,<i>And so I'm going to provide you\Nwith an exciting commentary on it,</i>
 Dialogue: 0,0:00:20.27,0:00:21.93,Default,,0,0,0,,<i>Well, here we begin.</i>

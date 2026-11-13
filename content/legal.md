@@ -28,6 +28,16 @@ That ownership rule is the long-standing precedent used by fanedit communities a
 - A promise that every CID stays pinned on every node forever
 - Legal advice
 
+## Fair use & market harm (project position)
+
+This is **not** legal advice. Full analysis with case citations lives on [Why we’re doing this](/motivation#fair-use-market-harm-and-where-this-project-will-not-budge) and the [fair-use blog note](/content/blog/2026-10-30-fair-use-market-harm.md).
+
+**Non-negotiable here:** free, non-commercial fan edits gated on ownership of the commercial original are not treated as a revenue-harming substitute for studio sales. Without evidence of diverted **transactions**, especially for catalog titles whose copies already moved through first sale and secondary markets (used discs, eBay), this project will not concede that “copyright violation” rhetoric ends the craft.
+
+Doctrine that supports reading factor four that way includes *Sony* (noncommercial market harm must be **demonstrated**, not presumed), *Campbell* (cognizable harm is **market substitution**, not criticism), and the Google Books / HathiTrust line (no meaningful substitute → fair use). Cases often waved as “fan edits lose” — CleanFlicks, VidAngel, Axanar — were **commercial** or fundraising ventures with substitution or licensing facts, not ownership-gated zero-dollar remix.
+
+U.S. law still allows statutory damages without proof of lost sales in many registered-work cases, and fair use remains a defense a court must accept. We state the economic and moral line this catalog will not abandon; we do not promise a particular courtroom outcome.
+
 If you do not own the original, do not play the edit. Confirm ownership on the disclaimer when you first visit, and again whenever that acknowledgment is cleared.
 
 See also [Terms](/terms) and [Why we’re doing this](/motivation).
