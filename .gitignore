@@ -3,3 +3,27 @@
 !downloads/
 !downloads/*.apk
 ops/chat/chat-edge/node_modules/
+
+# Local source rips and extracts. Project files (.kdenlive, edit subs, notes) stay tracked.
+FanMixes/**/_sources/
+FanMixes/**/ost/
+*.mkv
+*.mp4
+*.m4v
+*.avi
+*.wmv
+*.ts
+*1080p.srt
+*1080p.vtt
+*2160p.srt
+*2160p.vtt
+
+# Editor backups and local noise
+*.bak
+*.bak-*
+*_backup*
+node_modules/
+__pycache__/
+.relay/logs/
+hooks/client/native/test-results/
+gmail/
