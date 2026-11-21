@@ -4,6 +4,10 @@ This document tells an AI assistant how to create, maintain, and render **movie 
 
 Human overview: [README.md](../README.md).
 
+### Clevertree virtue: Max and simple
+
+FanEdits shares the Relay virtue **Max and simple**: fullest useful capability behind the fewest controls; free for everyone (no paywall for the owner’s own edits); free forever (no subscription trap for the tool). Prefer one continuous timeline and one ASS rebuild path over many half-modes. Canonical list: Relay `clevertree-llc-plan/README.md` and myproblem.app virtues.
+
 ---
 
 ## 1. What you are building
