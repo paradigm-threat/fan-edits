@@ -2,7 +2,7 @@
 
 Directed by **Robert Zemeckis**. A cut of *Contact* that strips obnoxious alpha-male private beats so Ellie’s story is the signal, the machine, and the cosmos — not their insecurities.
 
-Same **1997** shelf in this repo as [Event Horizon](../Event%20Horizon%201997/) (**Paul W.S. Anderson** — not PTA) and [Boogie Nights — The Dream](../Boogie%20Nights%20%281997%29%20-%20The%20Dream/) (**Paul Thomas Anderson**). Three directors; one disclosure-era year. The two Pauls were billed so alike that the public still merges them — Hollywood confusion as control. We name them here so that fog does not win.
+Same **1997** shelf in this repo as [Event Horizon](../WIP/Event%20Horizon%201997/) (**Paul W.S. Anderson** — not PTA) and [Boogie Nights — The Dream](../Boogie%20Nights%20%281997%29%20-%20The%20Dream/) (**Paul Thomas Anderson**). Three directors; one disclosure-era year. The two Pauls were billed so alike that the public still merges them — Hollywood confusion as control. We name them here so that fog does not win.
 
 ## Motivation
 

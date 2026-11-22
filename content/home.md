@@ -22,6 +22,7 @@ Media rides **thin IPFS**: if a file is not on the network yet, it **needs to be
 
 ## Working on
 
-- Widescreen finish for *The Pentagon Papers*
+- *The Bourne Legacy* — Viral Off (chems off; Manila as a hide; WIP shelf)
+- Unpublished cuts under `FanMixes/WIP/` (Event Horizon, Pentagon Papers, citation titles)
 - Dual English + citation subtitles on recent Debugged / DeAnna’d mixes
 - Seams QC and catalog polish across the library

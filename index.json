@@ -112,30 +112,6 @@
       "poster": "poster.jpg"
     },
     {
-      "slug": "boogie-nights-1997-no-lookout",
-      "category": "FanMixes",
-      "path": "FanMixes/Boogie Nights (1997) - No Lookout",
-      "title": "Boogie Nights (1997) \u2014 No Lookout",
-      "originalTitle": "Boogie Nights (1997)",
-      "status": "coming_soon",
-      "media": "Boogie Nights (1997) - No Lookout - final.hevc.mp4",
-      "mediaWeb": "",
-      "mediaMobile": "",
-      "image": "",
-      "subtitles": [
-        {
-          "src": "FanMixes/Boogie Nights (1997) - No Lookout/subs/Boogie Nights (1997) - No Lookout.english.vtt",
-          "label": "English (default)",
-          "lang": "en",
-          "default": true
-        }
-      ],
-      "subtitlesJson": "[{\"src\":\"/FanMixes/Boogie Nights (1997) - No Lookout/subs/Boogie Nights (1997) - No Lookout.english.vtt\",\"label\":\"English (default)\",\"lang\":\"en\",\"default\":true}]",
-      "qualityWebEnabled": false,
-      "qualityMobileEnabled": false,
-      "blurb": "A single-block cut of PTA\u2019s *Boogie Nights* that skips the late-film collapse from the office whip-pan through On the Lookout and the donut-shop stick-up, then resumes on the film\u2019s own fade into the Rahad-planning scene."
-    },
-    {
       "slug": "boogie-nights-1997-the-dream",
       "category": "FanMixes",
       "path": "FanMixes/Boogie Nights (1997) - The Dream",
@@ -199,23 +175,6 @@
       "qualityWebEnabled": false,
       "qualityMobileEnabled": false,
       "blurb": "Directed by **Robert Zemeckis**. A cut of *Contact* that strips obnoxious alpha-male private beats so Ellie\u2019s story is the signal, the machine, and the cosmos \u2014 not their insecurities."
-    },
-    {
-      "slug": "event-horizon-1997",
-      "category": "FanMixes",
-      "path": "FanMixes/Event Horizon 1997",
-      "title": "Event Horizon (1997)",
-      "originalTitle": "Event Horizon (1997)",
-      "status": "wip",
-      "media": "",
-      "mediaWeb": "",
-      "mediaMobile": "",
-      "image": "",
-      "subtitles": [],
-      "subtitlesJson": "[]",
-      "qualityWebEnabled": false,
-      "qualityMobileEnabled": false,
-      "blurb": "Directed by **Paul W.S. Anderson** (credited then as Paul Anderson). *Event Horizon* is another NSA-aligned picture from the same late-nineties disclosure window as the other titles in this set. Its payload is specific: a ship that can teleport from one planet to another. That te"
     },
     {
       "slug": "fear-and-loathing-in-las-vegas-1998-no-north-star",
@@ -341,23 +300,6 @@
       "qualityMobileEnabled": true,
       "blurb": "CGI scenes were clearly designed by Square USA before being finished by ESC.",
       "poster": "poster.jpg"
-    },
-    {
-      "slug": "mission-to-mars-2000-enhanced-citations",
-      "category": "FanMixes",
-      "path": "FanMixes/Mission to Mars (2000) - Enhanced Citations",
-      "title": "Mission to Mars (2000) \u2014 Enhanced Citations",
-      "originalTitle": "Mission to Mars (2000)",
-      "status": "wip",
-      "media": "",
-      "mediaWeb": "",
-      "mediaMobile": "",
-      "image": "",
-      "subtitles": [],
-      "subtitlesJson": "[]",
-      "qualityWebEnabled": false,
-      "qualityMobileEnabled": false,
-      "blurb": "Paradigm Threat [AU-062](https://paradigmthreat.net/influence/smithsonian/investigations/occult-icons-mountain-of-heaven-glitch-investigation.md)."
     },
     {
       "slug": "ninja-scroll-1993-minor-damage",
@@ -553,35 +495,6 @@
       "poster": "poster.jpg"
     },
     {
-      "slug": "the-big-lebowski-1998-enhanced-citations",
-      "category": "FanMixes",
-      "path": "FanMixes/The Big Lebowski (1998) - Enhanced Citations",
-      "title": "The Big Lebowski (1998) \u2014 Enhanced Citations",
-      "originalTitle": "The Big Lebowski (1998)",
-      "status": "wip",
-      "media": "",
-      "mediaWeb": "",
-      "mediaMobile": "",
-      "image": "",
-      "subtitles": [
-        {
-          "src": "FanMixes/The Big Lebowski (1998) - Enhanced Citations/subs/The Big Lebowski.english.vtt",
-          "label": "English (default)",
-          "lang": "en",
-          "default": true
-        },
-        {
-          "src": "FanMixes/The Big Lebowski (1998) - Enhanced Citations/subs/The Big Lebowski.enhanced.vtt",
-          "label": "Enhanced / Citations",
-          "lang": "en"
-        }
-      ],
-      "subtitlesJson": "[{\"src\":\"/FanMixes/The Big Lebowski (1998) - Enhanced Citations/subs/The Big Lebowski.english.vtt\",\"label\":\"English (default)\",\"lang\":\"en\",\"default\":true},{\"src\":\"/FanMixes/The Big Lebowski (1998) - Enhanced Citations/subs/The Big Lebowski.enhanced.vtt\",\"label\":\"Enhanced / Citations\",\"lang\":\"en\"}]",
-      "qualityWebEnabled": false,
-      "qualityMobileEnabled": false,
-      "blurb": "Follow-up to [The Mummy (1999) - Debugged](../The%20Mummy%20%281999%29%20-%20Debugged/) and Paradigm Threat [AU-062](https://paradigmthreat.net/influence/eugene/investigations/occult-icons-mountain-of-heaven-glitch-investigation.md)."
-    },
-    {
       "slug": "the-chronicles-of-riddick-2004-fry-s-edition",
       "category": "FanMixes",
       "path": "FanMixes/The Chronicles Of Riddick (2004) - Fry's Edition",
@@ -702,35 +615,6 @@
       "height": 2160,
       "videoCodec": "hevc",
       "poster": "poster.jpg"
-    },
-    {
-      "slug": "the-pentagon-papers-2003-widescreen",
-      "category": "FanMixes",
-      "path": "FanMixes/The Pentagon Papers (2003) - Widescreen",
-      "title": "The Pentagon Papers (2003) \u2014 Widescreen",
-      "originalTitle": "The Pentagon Papers (2003)",
-      "status": "wip",
-      "media": "",
-      "mediaWeb": "",
-      "mediaMobile": "",
-      "image": "",
-      "subtitles": [
-        {
-          "src": "FanMixes/The Pentagon Papers (2003) - Widescreen/subs/The Pentagon Papers (2003).english.vtt",
-          "label": "English (default)",
-          "lang": "en",
-          "default": true
-        },
-        {
-          "src": "FanMixes/The Pentagon Papers (2003) - Widescreen/subs/The Pentagon Papers (2003).enhanced.vtt",
-          "label": "Enhanced / Citations",
-          "lang": "en"
-        }
-      ],
-      "subtitlesJson": "[{\"src\":\"/FanMixes/The Pentagon Papers (2003) - Widescreen/subs/The Pentagon Papers (2003).english.vtt\",\"label\":\"English (default)\",\"lang\":\"en\",\"default\":true},{\"src\":\"/FanMixes/The Pentagon Papers (2003) - Widescreen/subs/The Pentagon Papers (2003).enhanced.vtt\",\"label\":\"Enhanced / Citations\",\"lang\":\"en\"}]",
-      "qualityWebEnabled": false,
-      "qualityMobileEnabled": false,
-      "blurb": "Sharper **16:9** presentation of the FX / Paramount TV movie. No story cuts. The 4:3 PAL DVD is AI-upscaled, then center-cropped \u2014 not stretched, not outpainted."
     },
     {
       "slug": "thor-ragnarok-2017-kid-friendly",

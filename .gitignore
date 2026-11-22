@@ -22,6 +22,8 @@ FanMixes/**/ost/
 *.bak
 *.bak-*
 *_backup*
+*.from-clone
+*.from-shelf
 node_modules/
 __pycache__/
 .relay/logs/

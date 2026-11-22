@@ -107,7 +107,13 @@ def git_readmes() -> list[str]:
         text=True,
         check=True,
     )
-    return [p for p in proc.stdout.splitlines() if p.strip()]
+    # FanMixes/WIP/ is unpublished until a feature render. Git's pathspec
+    # star matches through that extra directory, so drop it here.
+    return [
+        p
+        for p in proc.stdout.splitlines()
+        if p.strip() and "/WIP/" not in p.replace("\\", "/")
+    ]
 
 
 def load_manifest_paths() -> set[str]:

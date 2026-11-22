@@ -1,0 +1,19 @@
+{
+  "name": "fanedits",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://gitlab.com/clevertree/fan-edits.git"
+  },
+  "private": true,
+  "dependencies": {
+    "dotenv": "^17.2.2",
+    "markdown-it": "^14.1.0",
+    "nodemailer": "^7.0.6"
+  }
+}

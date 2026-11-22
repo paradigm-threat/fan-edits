@@ -61,6 +61,8 @@ FanMixes/
 
 **Naming:** `Title (Year) - Edition Name` — match existing projects (`Alien Resurrection (1997) - UnJossed`, `Riddick (2013) - Unjinxed`).
 
+Unpublished work lives in `FanMixes/WIP/` and stays out of the catalog until it has a feature render.
+
 `_sources/` is gitignored (`FanMixes/**/_sources/`). Keep theatrical SRTs there locally; document how to extract them in the FanMix README.
 
 ---
