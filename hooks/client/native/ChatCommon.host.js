@@ -237,8 +237,10 @@
 
     return {
       send: send,
-      join: function (ch) {
-        send({ type: 'join', channel: normalizeChannel(ch) });
+      join: function (ch, limit) {
+        var payload = { type: 'join', channel: normalizeChannel(ch) };
+        if (limit) payload.limit = limit;
+        send(payload);
       },
       part: function (ch) {
         send({ type: 'part', channel: normalizeChannel(ch) });

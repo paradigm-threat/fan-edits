@@ -90,9 +90,21 @@ function dayStamp(d = new Date()) {
   return `${y}-${m}-${day}`;
 }
 
+/** Ops bus channels — not durable chat transcripts. */
+function isOpsChannel(channel) {
+  const key = String(channelToKey(channel) || '')
+    .replace(/^#/, '')
+    .toLowerCase();
+  if (!key) return false;
+  if (key === 'logs' || key === 'relay' || key === 'relay-stats') return true;
+  if (key.startsWith('logs-')) return true;
+  return false;
+}
+
 function appendLog(channel, entry) {
   const key = channelToKey(channel);
   if (!key) return;
+  if (isOpsChannel(key)) return;
   const dir = path.join(LOG_ROOT, key);
   fs.mkdirSync(dir, { recursive: true });
   const file = path.join(dir, `${dayStamp()}.jsonl`);
@@ -341,6 +353,22 @@ wss.on('connection', async (ws, req) => {
       if (!ch) return;
       ensureLoggerJoins(ch);
       irc.join(ch);
+      // Server backlog over the same WS message stream (no separate REST call).
+      const limit = Math.min(100, Math.max(1, Number(msg.limit) || 50));
+      const hist = readHistory(ch, limit);
+      for (const m of hist) {
+        send({
+          type: 'message',
+          id: m.id || `${m.ts || Date.now()}-${m.nick || 'hist'}`,
+          ts: m.ts || new Date().toISOString(),
+          channel: m.channel || channelToKey(ch),
+          nick: m.nick || '?',
+          kind: m.kind || 'privmsg',
+          text: m.text || '',
+          history: true,
+        });
+      }
+      send({ type: 'history_done', channel: channelToKey(ch), count: hist.length });
       return;
     }
     if (t === 'part') {

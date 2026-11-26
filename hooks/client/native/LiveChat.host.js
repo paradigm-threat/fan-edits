@@ -124,53 +124,51 @@
             C.appendMessage(body, m);
           }
 
-          return C.fetchHistory(channel, 40).then(function (msgs) {
-            for (var i = 0; i < msgs.length; i++) pushMsg(msgs[i]);
-            sock = C.connectChat({
-              nick: nick,
-              onEvent: function (ev) {
-                if (ev.type === 'open') {
-                  sock.join(channel);
-                  meta.textContent = '#' + channel + ' · connected';
-                }
-                if (ev.type === 'hello' && ev.nick) {
-                  nickInput.value = ev.nick;
-                  C.setStoredNick(ev.nick);
-                }
-                if (ev.type === 'message' && C.normalizeChannel(ev.channel) === channel) {
-                  pushMsg(ev);
-                }
-                if (ev.type === 'close' || ev.type === 'error') {
-                  meta.textContent = '#' + channel + ' · disconnected';
-                }
-              },
-            });
+          // History arrives as type:message on join (same WS stream); no REST fetch.
+          sock = C.connectChat({
+            nick: nick,
+            onEvent: function (ev) {
+              if (ev.type === 'open') {
+                sock.join(channel, 40);
+                meta.textContent = '#' + channel + ' · connected';
+              }
+              if (ev.type === 'hello' && ev.nick) {
+                nickInput.value = ev.nick;
+                C.setStoredNick(ev.nick);
+              }
+              if (ev.type === 'message' && C.normalizeChannel(ev.channel) === channel) {
+                pushMsg(ev);
+              }
+              if (ev.type === 'close' || ev.type === 'error') {
+                meta.textContent = '#' + channel + ' · disconnected';
+              }
+            },
+          });
 
-            function doSend() {
-              var text = String(input.value || '').trim();
-              if (!text) return;
-              var n = String(nickInput.value || '').trim();
-              if (n && n !== nick) {
-                nick = n;
-                sock.nick(n);
-              }
-              sock.privmsg(channel, text);
-              input.value = '';
+          function doSend() {
+            var text = String(input.value || '').trim();
+            if (!text) return;
+            var n = String(nickInput.value || '').trim();
+            if (n && n !== nick) {
+              nick = n;
+              sock.nick(n);
             }
-            sendBtn.addEventListener('click', doSend);
-            input.addEventListener('keydown', function (e) {
-              if (e.key === 'Enter') {
-                e.preventDefault();
-                doSend();
-              }
-            });
-            nickInput.addEventListener('change', function () {
-              var n = String(nickInput.value || '').trim();
-              if (n.length >= 2) {
-                nick = n;
-                sock.nick(n);
-              }
-            });
+            sock.privmsg(channel, text);
+            input.value = '';
+          }
+          sendBtn.addEventListener('click', doSend);
+          input.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              doSend();
+            }
+          });
+          nickInput.addEventListener('change', function () {
+            var n = String(nickInput.value || '').trim();
+            if (n.length >= 2) {
+              nick = n;
+              sock.nick(n);
+            }
           });
         });
       });

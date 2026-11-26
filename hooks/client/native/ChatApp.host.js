@@ -198,7 +198,7 @@
       }
       if (state.sock) {
         state.sock.part(state.channel);
-        state.sock.join(next);
+        state.sock.join(next, 80);
       }
       state.channel = next;
       setTopicLine('');
@@ -209,9 +209,6 @@
         u.searchParams.set('c', next);
         global.history.replaceState({}, '', u.pathname + u.search);
       } catch (_) {}
-      C.fetchHistory(next, 80).then(function (msgs) {
-        for (var i = 0; i < msgs.length; i++) pushMsg(msgs[i]);
-      });
       input.placeholder = 'Message #' + next + ' (or /me /join /part)';
     }
 
@@ -241,7 +238,7 @@
           onEvent: function (ev) {
             if (ev.type === 'open') {
               status.textContent = 'Connected';
-              state.sock.join(state.channel);
+              state.sock.join(state.channel, 80);
             }
             if (ev.type === 'hello' && ev.nick) {
               nickInput.value = ev.nick;
@@ -276,9 +273,6 @@
           },
         });
 
-        C.fetchHistory(state.channel, 80).then(function (msgs) {
-          for (var i = 0; i < msgs.length; i++) pushMsg(msgs[i]);
-        });
         refreshChannels();
 
         function doSend() {
