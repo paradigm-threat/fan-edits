@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Install Flashback chat sidecar (Ergo + chat-edge) on a fleet node.
 # Usage:
-#   sudo ./install.sh              # primary (iad1): ergo + edge + local caddy
-#   sudo ./install.sh --edge-only  # ord1/hkg1: caddy remote proxy + mirror dirs
+#   sudo CHAT_PRIMARY_FQDN=pub1.relaygateway.net ./install.sh              # primary (pub1)
+#   sudo CHAT_PRIMARY_FQDN=pub1.relaygateway.net ./install.sh --edge-only  # mesh1/mesh2
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
@@ -11,7 +11,7 @@ for a in "$@"; do
   case "$a" in
     --edge-only) EDGE_ONLY=1 ;;
     -h|--help)
-      echo "Usage: sudo $0 [--edge-only]"
+      echo "Usage: sudo CHAT_PRIMARY_FQDN=pub1.relaygateway.net $0 [--edge-only]"
       exit 0
       ;;
   esac
@@ -23,16 +23,25 @@ if [[ "$(id -u)" -ne 0 ]]; then
 fi
 
 CHAT_ROOT=/opt/relay/chat
+CHAT_PRIMARY_FQDN="${CHAT_PRIMARY_FQDN:-${RELAY_CHAT_PRIMARY_FQDN:-pub1.relaygateway.net}}"
+export CHAT_PRIMARY_FQDN
 ERGO_VER="${ERGO_VER:-2.19.1}"
 ERGO_URL="https://github.com/ergochat/ergo/releases/download/v${ERGO_VER}/ergo-${ERGO_VER}-linux-x86_64.tar.gz"
 
 id relay-chat >/dev/null 2>&1 || useradd --system --home "${CHAT_ROOT}" --shell /usr/sbin/nologin relay-chat
 
-mkdir -p "${CHAT_ROOT}"/{ergo/bin,chat-edge,logs,scripts,backups,logs-mirror,backups-mirror}
+mkdir -p "${CHAT_ROOT}"/{ergo/bin,chat-edge,irc-agent,logs,scripts,backups,logs-mirror,backups-mirror}
 chown -R relay-chat:relay-chat "${CHAT_ROOT}"
 
 install -m 0755 "${ROOT}/scripts/backup.sh" "${CHAT_ROOT}/scripts/backup.sh"
 install -m 0755 "${ROOT}/scripts/patch-caddy.sh" "${CHAT_ROOT}/scripts/patch-caddy.sh"
+
+# irc-agent (warn/error journal + emit) — primary and edge nodes
+if [[ -d "${ROOT}/irc-agent" ]]; then
+  rsync -a --delete \
+    --exclude node_modules \
+    "${ROOT}/irc-agent/" "${CHAT_ROOT}/irc-agent/"
+fi
 
 mkdir -p "${CHAT_ROOT}/caddy"
 if [[ "${EDGE_ONLY}" -eq 1 ]]; then
@@ -52,8 +61,41 @@ fi
 
 
 if [[ "${EDGE_ONLY}" -eq 1 ]]; then
-  echo "[install] edge-only: Caddy remote proxy + mirror dirs"
-  CHAT_CADDY_MODE=remote "${CHAT_ROOT}/scripts/patch-caddy.sh"
+  echo "[install] edge-only: Caddy remote proxy + mirror dirs + irc-agent → ${CHAT_PRIMARY_FQDN}"
+  if [[ -f "${ROOT}/systemd/flashback-irc-proxy@.service" ]]; then
+    if ! command -v socat >/dev/null 2>&1; then
+      apt-get update -qq
+      DEBIAN_FRONTEND=noninteractive apt-get install -y -qq socat
+    fi
+    install -m 0644 "${ROOT}/systemd/flashback-irc-proxy@.service" /etc/systemd/system/flashback-irc-proxy@.service
+    printf 'CHAT_PRIMARY_FQDN=%s\n' "${CHAT_PRIMARY_FQDN}" >/etc/default/flashback-irc-proxy
+    systemctl daemon-reload
+    systemctl enable --now flashback-irc-proxy@6667.service || true
+  fi
+  if [[ -f "${ROOT}/systemd/flashback-irc-agent.service" ]]; then
+    install -m 0644 "${ROOT}/systemd/flashback-irc-agent.service" /etc/systemd/system/flashback-irc-agent.service
+    # Edge nodes talk to chat primary Ergo via local socat proxy on :6667
+    NODE_NICK="$(hostname -s 2>/dev/null || hostname | cut -d. -f1)"
+    NODE_FQDN="$(hostname -f 2>/dev/null || hostname)"
+    case "${NODE_FQDN}" in
+      pub1.*) NODE_NICK=pub1 ;;
+      mesh1.*) NODE_NICK=mesh1 ;;
+      mesh2.*) NODE_NICK=mesh2 ;;
+    esac
+    mkdir -p /etc/systemd/system/flashback-irc-agent.service.d
+    cat >/etc/systemd/system/flashback-irc-agent.service.d/node.conf <<EOF
+[Service]
+Environment=RELAY_NODE_NICK=${NODE_NICK}
+Environment=RELAY_NODE_FQDN=${NODE_FQDN}
+Environment=RELAY_IRC_HOST=127.0.0.1
+Environment=RELAY_IRC_PORT=6667
+Environment=RELAY_IRC_JOURNAL_UNITS=relay-gateway,caddy,flashback-ergo
+Environment=RELAY_IRC_CHANNELS=#logs,#relay,#relay-stats
+EOF
+    systemctl daemon-reload
+    systemctl enable --now flashback-irc-agent.service || true
+  fi
+  CHAT_CADDY_MODE=remote CHAT_PRIMARY_FQDN="${CHAT_PRIMARY_FQDN}" "${CHAT_ROOT}/scripts/patch-caddy.sh"
   echo "[install] edge-only done"
   exit 0
 fi
@@ -98,12 +140,49 @@ install -m 0644 "${ROOT}/systemd/flashback-ergo.service" /etc/systemd/system/fla
 install -m 0644 "${ROOT}/systemd/flashback-chat-edge.service" /etc/systemd/system/flashback-chat-edge.service
 install -m 0644 "${ROOT}/systemd/flashback-chat-backup.service" /etc/systemd/system/flashback-chat-backup.service
 install -m 0644 "${ROOT}/systemd/flashback-chat-backup.timer" /etc/systemd/system/flashback-chat-backup.timer
+if [[ -f "${ROOT}/systemd/flashback-irc-agent.service" ]]; then
+  install -m 0644 "${ROOT}/systemd/flashback-irc-agent.service" /etc/systemd/system/flashback-irc-agent.service
+  NODE_NICK="$(hostname -s 2>/dev/null || hostname | cut -d. -f1)"
+  NODE_FQDN="$(hostname -f 2>/dev/null || hostname)"
+  case "${NODE_FQDN}" in
+    pub1.*) NODE_NICK=pub1 ;;
+    mesh1.*) NODE_NICK=mesh1 ;;
+    mesh2.*) NODE_NICK=mesh2 ;;
+  esac
+  # Prefer explicit FQDN for the chat hub.
+  if [[ "${NODE_FQDN}" != *.* ]]; then
+    NODE_FQDN="${CHAT_PRIMARY_FQDN}"
+    NODE_NICK=pub1
+  fi
+  mkdir -p /etc/systemd/system/flashback-irc-agent.service.d
+  cat >/etc/systemd/system/flashback-irc-agent.service.d/node.conf <<EOF
+[Service]
+Environment=RELAY_NODE_NICK=${NODE_NICK}
+Environment=RELAY_NODE_FQDN=${NODE_FQDN}
+Environment=RELAY_CHAT_PRIMARY_FQDN=${CHAT_PRIMARY_FQDN}
+EOF
+fi
+
+# Catalog IRC inventory → seed for chat-edge (SoT for ensure-exists)
+install -m 0755 "${ROOT}/scripts/ensure-irc-channels.sh" "${CHAT_ROOT}/scripts/ensure-irc-channels.sh"
+if [[ -d /opt/relay/src/relay-master/catalog ]]; then
+  RELAY_MASTER_CATALOG_PATH=/opt/relay/src/relay-master \
+    CHAT_ROOT="${CHAT_ROOT}" \
+    "${CHAT_ROOT}/scripts/ensure-irc-channels.sh" || true
+fi
+mkdir -p /etc/systemd/system/flashback-chat-edge.service.d
+cat >/etc/systemd/system/flashback-chat-edge.service.d/catalog-irc.conf <<EOF
+[Service]
+Environment=RELAY_MASTER_CATALOG_PATH=/opt/relay/src/relay-master
+Environment=RELAY_IRC_SEED_JSON=${CHAT_ROOT}/channels.seed.json
+EOF
 
 systemctl daemon-reload
 systemctl enable --now flashback-ergo.service
 sleep 2
 systemctl enable --now flashback-chat-edge.service
 systemctl enable --now flashback-chat-backup.timer
+systemctl enable --now flashback-irc-agent.service 2>/dev/null || true
 
 CHAT_CADDY_MODE=local "${CHAT_ROOT}/scripts/patch-caddy.sh"
 

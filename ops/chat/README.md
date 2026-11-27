@@ -5,6 +5,8 @@ Off-repo live chat for parked apexes (e.g. [flashbackrepository.org](https://fla
 **Edges:** `mesh1` / `mesh2` reverse-proxy `/chat/*` and socat local `:6667` → pub1.  
 Do **not** reuse Rackspace names (`iad1` / `ord1` / `hkg1`) for this fleet.
 
+**IRC channel SoT:** `relay-master/catalog/irc-channels.json` via `scripts/ensure-irc-channels.sh` (seed for chat-edge). Flashback web UI uses **Clevertree Chat** (`api.clevertree.chat`, `#flashback`); this sidecar remains the Ergo mesh.
+
 ## Components
 
 | Piece | Role |

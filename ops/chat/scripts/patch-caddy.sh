@@ -5,18 +5,19 @@ set -euo pipefail
 
 PARKED="${1:-/opt/relay/state/park-tls/Caddyfile.parked}"
 CERTS="${CHAT_CADDY_CERTS:-/opt/relay/state/park-tls/certs}"
-MODE="${CHAT_CADDY_MODE:-local}" # local = 127.0.0.1 chat-edge; remote = proxy to iad1
+MODE="${CHAT_CADDY_MODE:-local}" # local = 127.0.0.1 chat-edge; remote = proxy to chat primary
+CHAT_PRIMARY_FQDN="${CHAT_PRIMARY_FQDN:-${RELAY_CHAT_PRIMARY_FQDN:-pub1.relaygateway.net}}"
 
 if [[ ! -d "${CERTS}" ]]; then
   echo "missing certs dir ${CERTS}" >&2
   exit 1
 fi
 
-python3 - "$PARKED" "$CERTS" "$MODE" <<'PY'
+python3 - "$PARKED" "$CERTS" "$MODE" "$CHAT_PRIMARY_FQDN" <<'PY'
 import os
 import sys
 
-parked, certs, mode = sys.argv[1:4]
+parked, certs, mode, hub = sys.argv[1:5]
 hosts = sorted(
     d
     for d in os.listdir(certs)
@@ -35,23 +36,23 @@ if mode == "local":
 \t}
 """
 else:
-    chat = """\t# flashback-chat-sidecar
-\thandle /chat/api* {
-\t\treverse_proxy https://iad1.relaygateway.net {
+    chat = f"""\t# flashback-chat-sidecar
+\thandle /chat/api* {{
+\t\treverse_proxy https://{hub} {{
 \t\t\theader_up Host flashbackrepository.org
-\t\t\ttransport http {
+\t\t\ttransport http {{
 \t\t\t\ttls_server_name flashbackrepository.org
-\t\t\t}
-\t\t}
-\t}
-\thandle /chat/ws {
-\t\treverse_proxy https://iad1.relaygateway.net {
+\t\t\t}}
+\t\t}}
+\t}}
+\thandle /chat/ws {{
+\t\treverse_proxy https://{hub} {{
 \t\t\theader_up Host flashbackrepository.org
-\t\t\ttransport http {
+\t\t\ttransport http {{
 \t\t\t\ttls_server_name flashbackrepository.org
-\t\t\t}
-\t\t}
-\t}
+\t\t\t}}
+\t\t}}
+\t}}
 """
 
 rp = """\treverse_proxy 127.0.0.1:8080 {

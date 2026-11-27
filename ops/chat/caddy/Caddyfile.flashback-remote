@@ -1,10 +1,13 @@
-# Imported on ord1/hkg1 — proxy public /chat/* to iad1 chat-edge.
+# Imported on mesh edges — apex-specific /chat alias (optional).
+# Prefer also adding handle /chat/* on the node catch-all https:// and :80 blocks
+# (see install.sh --edge-only / patch-caddy.sh) so mesh1/mesh2 FQDNs proxy to pub1.
+# CHAT_PRIMARY_FQDN is baked at install via patch-caddy.sh (default pub1.relaygateway.net).
 flashbackrepository.org, www.flashbackrepository.org {
 	handle /chat/* {
-		reverse_proxy https://iad1.relaygateway.net {
-			header_up Host flashbackrepository.org
+		reverse_proxy https://pub1.relaygateway.net {
+			header_up Host pub1.relaygateway.net
 			transport http {
-				tls_server_name flashbackrepository.org
+				tls_server_name pub1.relaygateway.net
 			}
 		}
 	}

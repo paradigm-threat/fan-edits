@@ -1,0 +1,18 @@
+[Unit]
+Description=Flashback IRC TCP proxy to chat primary (%i)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# %i is the listen port (6667 or 6697). Forwards to Ergo on the chat primary.
+# Override with EnvironmentFile or systemctl edit: CHAT_PRIMARY_FQDN=pub1.relaygateway.net
+Environment=CHAT_PRIMARY_FQDN=pub1.relaygateway.net
+EnvironmentFile=-/etc/default/flashback-irc-proxy
+ExecStart=/bin/bash -c 'exec /usr/bin/socat TCP-LISTEN:%i,bind=0.0.0.0,fork,reuseaddr,keepalive TCP:${CHAT_PRIMARY_FQDN}:%i'
+Restart=always
+RestartSec=2
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

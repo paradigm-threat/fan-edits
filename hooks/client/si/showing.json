@@ -1,0 +1,143 @@
+{
+  "schema": "flashback.showing.v1",
+  "items": [
+    {
+      "title": "Boogie Nights (1997) \u2014 The Dream",
+      "readme": "/FanMixes/the-dream/README.md",
+      "poster": "/FanMixes/the-dream/poster.jpg",
+      "year": 1997
+    },
+    {
+      "title": "Fear and Loathing in Las Vegas (1998) \u2014 No North Star",
+      "readme": "/FanMixes/no-north-star/README.md",
+      "poster": "/FanMixes/no-north-star/poster.jpg",
+      "year": 1998
+    },
+    {
+      "title": "The Day After Tomorrow (2004) \u2014 Yuppocolypse",
+      "readme": "/FanMixes/yuppocolypse/README.md",
+      "poster": "/FanMixes/yuppocolypse/poster.jpg",
+      "year": 2004
+    },
+    {
+      "title": "Tron Legacy (2010) \u2014 The Miracle",
+      "readme": "/FanMixes/the-miracle/README.md",
+      "poster": "/FanMixes/the-miracle/poster.jpg",
+      "year": 2010
+    },
+    {
+      "title": "Terminator 3 (2003) \u2014 Brass Monkey Edition",
+      "readme": "/FanMixes/brass-monkey/README.md",
+      "poster": "/FanMixes/brass-monkey/poster.jpg",
+      "year": 2003
+    },
+    {
+      "title": "American Psycho (2000) \u2014 Psychosomatic",
+      "readme": "/FanMixes/psychosomatic/README.md",
+      "poster": "/FanMixes/psychosomatic/poster.jpg",
+      "year": 2000
+    },
+    {
+      "title": "The Chronicles Of Riddick (2004) \u2014 Fry's Edition",
+      "readme": "/FanMixes/frys-edition/README.md",
+      "poster": "/FanMixes/frys-edition/poster.jpg",
+      "year": 2004
+    },
+    {
+      "title": "Riddick (2013) \u2014 Unjinxed",
+      "readme": "/FanMixes/unjinxed/README.md",
+      "poster": "/FanMixes/unjinxed/poster.jpg",
+      "year": 2013
+    },
+    {
+      "title": "Alien Resurrection (1997) \u2014 UnJossed",
+      "readme": "/FanMixes/alien-unjossed/README.md",
+      "poster": "/FanMixes/alien-unjossed/poster.jpg",
+      "year": 1997
+    },
+    {
+      "title": "2012 (2009) \u2014 Open The Gates",
+      "readme": "/FanMixes/open-the-gates/README.md",
+      "poster": "/FanMixes/open-the-gates/poster.jpg",
+      "year": 2009
+    },
+    {
+      "title": "Congo (1995) \u2014 Adult Supervision",
+      "readme": "/FanMixes/adult-supervision/README.md",
+      "poster": "/FanMixes/adult-supervision/poster.jpg",
+      "year": 1995
+    },
+    {
+      "title": "War of the Worlds (2005) \u2014 Family Therapy Edition",
+      "readme": "/FanMixes/family-therapy/README.md",
+      "poster": "/FanMixes/family-therapy/poster.jpg",
+      "year": 2005
+    },
+    {
+      "title": "Ninja Scroll (1993) \u2014 Minor Damage",
+      "readme": "/FanMixes/minor-damage/README.md",
+      "poster": "/FanMixes/minor-damage/poster.jpg",
+      "year": 1993
+    },
+    {
+      "title": "Silent Hill (2006) \u2014 Nay Tomorrow Edition",
+      "readme": "/FanMixes/nay-tomorrow/README.md",
+      "poster": "/FanMixes/nay-tomorrow/poster.jpg",
+      "year": 2006
+    },
+    {
+      "title": "Sonic 3 (2024) \u2014 DeSchwartzed Edition",
+      "readme": "/FanMixes/sonic-3-deschwartzed/README.md",
+      "poster": "/FanMixes/sonic-3-deschwartzed/poster.jpg",
+      "year": 2024
+    },
+    {
+      "title": "Sonic 2 (2022) \u2014 DeSchwartzed Edition",
+      "readme": "/FanMixes/sonic-2-deschwartzed/README.md",
+      "poster": "/FanMixes/sonic-2-deschwartzed/poster.jpg",
+      "year": 2022
+    },
+    {
+      "title": "Sonic (2020) \u2014 DeSchwartzed Edition",
+      "readme": "/FanMixes/sonic-deschwartzed/README.md",
+      "poster": "/FanMixes/sonic-deschwartzed/poster.jpg",
+      "year": 2020
+    },
+    {
+      "title": "Final Fantasy (2001) \u2014 The Phantom Menace",
+      "readme": "/FanMixes/the-phantom-menace/README.md",
+      "poster": "/FanMixes/the-phantom-menace/poster.jpg",
+      "year": 2001
+    },
+    {
+      "title": "Van Helsing (2004) \u2014 DeAnna'd",
+      "readme": "/FanMixes/deannad/README.md",
+      "poster": "/FanMixes/deannad/poster.jpg",
+      "year": 2004
+    },
+    {
+      "title": "The Mummy Returns (2001) \u2014 Debugged",
+      "readme": "/FanMixes/mummy-returns-debugged/README.md",
+      "poster": "/FanMixes/mummy-returns-debugged/poster.jpg",
+      "year": 2001
+    },
+    {
+      "title": "The Mummy (1999) \u2014 Debugged",
+      "readme": "/FanMixes/mummy-debugged/README.md",
+      "poster": "/FanMixes/mummy-debugged/poster.jpg",
+      "year": 1999
+    },
+    {
+      "title": "Matrix Reloaded (2003) \u2014 Unlinked",
+      "readme": "/FanMixes/matrix-reloaded-unlinked/README.md",
+      "poster": "/FanMixes/matrix-reloaded-unlinked/poster.jpg",
+      "year": 2003
+    },
+    {
+      "title": "Matrix Revolutions (2003) \u2014 Unlinked",
+      "readme": "/FanMixes/matrix-revolutions-unlinked/README.md",
+      "poster": "/FanMixes/matrix-revolutions-unlinked/poster.jpg",
+      "year": 2003
+    }
+  ]
+}

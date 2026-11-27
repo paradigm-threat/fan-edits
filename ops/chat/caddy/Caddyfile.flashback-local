@@ -1,6 +1,16 @@
-# Imported on iad1 (chat primary). Merges with park-tls / on_demand site blocks.
-flashbackrepository.org, www.flashbackrepository.org {
+# Chat primary only. Use http:// so Caddy does not auto-enable HTTPS redirects
+# for these hosts (that stole ACME HTTP-01 from the global :80 challenge proxy
+# and blocked park_tls issuance). HTTPS for the apex comes from park-tls /
+# on_demand site blocks; this file only adds /chat on plain HTTP + as a path
+# handle once those blocks exist.
+http://flashbackrepository.org, http://www.flashbackrepository.org {
+	handle /.well-known/acme-challenge/* {
+		reverse_proxy 127.0.0.1:8080
+	}
 	handle /chat/* {
 		reverse_proxy 127.0.0.1:8098
+	}
+	handle {
+		redir https://{host}{uri} permanent
 	}
 }

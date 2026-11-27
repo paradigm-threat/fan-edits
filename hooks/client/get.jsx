@@ -17,8 +17,7 @@ import Affirmation, {
 import NowShowing from 'hooks/client/native/NowShowing.js'
 import ExternalPlay from 'hooks/client/native/ExternalPlay.js'
 import Board from 'hooks/client/native/Board.js'
-import LiveChat from 'hooks/client/native/LiveChat.js'
-import ChatApp from 'hooks/client/native/ChatApp.js'
+import ClevertreeChatButton from 'hooks/client/native/ClevertreeChatButton.js'
 import AppDownloads from 'hooks/client/components/AppDownloads.jsx'
 // SSR-static tip (`hydrate: false`): no embed.js, so gallery CEs never upgrade.
 
@@ -1138,6 +1137,46 @@ function routeKind(route) {
   if (slug.indexOf('/') >= 0) {
     return { kind: 'home' }
   }
+  // Legacy long slugs → minimal FanMixes folder slugs.
+  const SLUG_REDIRECTS = {
+    '2012-2009-open-the-gates': 'open-the-gates',
+    '2012-2009-salvation': 'salvation',
+    'alien-resurrection-1997-unjossed': 'alien-unjossed',
+    'american-psycho-2000-psychosomatic': 'psychosomatic',
+    'boogie-nights-1997-the-dream': 'the-dream',
+    'congo-1995-adult-supervision': 'adult-supervision',
+    'congo-1995-incel': 'incel',
+    'contact-1997-no-alphas': 'no-alphas',
+    'fear-and-loathing-in-las-vegas-1998-no-north-star': 'no-north-star',
+    'final-fantasy-2001-the-phantom-menace': 'the-phantom-menace',
+    'fried-green-tomatoes-1991-no-frank-bennett': 'no-frank-bennett',
+    'matrix-reloaded-2003-unlinked': 'matrix-reloaded-unlinked',
+    'matrix-revolutions-2003-unlinked': 'matrix-revolutions-unlinked',
+    'ninja-scroll-1993-minor-damage': 'minor-damage',
+    'riddick-2013-unjinxed': 'unjinxed',
+    'serenity-2005-unjossed': 'serenity-unjossed',
+    'silent-hill-2006-nay-tomorrow': 'nay-tomorrow',
+    'sonic-2020-deschwartzed': 'sonic-deschwartzed',
+    'sonic-2-2022-deschwartzed': 'sonic-2-deschwartzed',
+    'sonic-3-2024-deschwartzed': 'sonic-3-deschwartzed',
+    'star-trek-first-contact-1996-no-ahab': 'no-ahab',
+    'terminator-3-2003-brass-monkey': 'brass-monkey',
+    'the-chronicles-of-riddick-2004-fry-s-edition': 'frys-edition',
+    'the-day-after-tomorrow-2004-yuppocolypse': 'yuppocolypse',
+    'the-mummy-1999-debugged': 'mummy-debugged',
+    'the-mummy-returns-2001-debugged': 'mummy-returns-debugged',
+    'thor-ragnarok-2017-kid-friendly': 'thor-ragnarok-kid-friendly',
+    'tron-legacy-2010-daftpunk-d': 'daftpunkd',
+    'tron-legacy-2010-the-miracle': 'the-miracle',
+    'van-helsing-deanna-d': 'deannad',
+    'war-of-the-worlds-1953-no-clip': 'war-of-the-worlds-1953',
+    'war-of-the-worlds-2005-family-therapy': 'family-therapy',
+  }
+  try {
+    if (SLUG_REDIRECTS[slug]) {
+      slug = SLUG_REDIRECTS[slug]
+    }
+  } catch (eRedir) {}
   return { kind: 'movie', slug: slug }
 }
 
@@ -1687,8 +1726,9 @@ export default function FlashbackApp() {
     }
   } catch (eHydrated) {}
   const live = pastHydrate === true || clientReadyFlag === true
-  const mediaUnlocked = live === true && ack === true && movieAck === true
-  const showMovieAck = mediaUnlocked !== true
+  // Affirmation gate removed — play after client hydrate / user Play tap.
+  const mediaUnlocked = live === true
+  const showMovieAck = false
 
   function mediaVideoEl() {
     try {
@@ -1710,23 +1750,6 @@ export default function FlashbackApp() {
       return
     }
     if (mediaUnlocked !== true) {
-      try {
-        const host = theaterHostEl()
-        if (host) {
-          const built = host.querySelector ? host.querySelector('.fb-theater-player') : null
-          if (built && built.__fbCtx && built.__fbCtx.setPlaybackError) {
-            built.__fbCtx.setPlaybackError(
-              'Confirm ownership first — the Affirmation gate must be accepted before Play.',
-            )
-          }
-        }
-        const gate = globalThis.document
-          ? globalThis.document.querySelector('.fb-affirmation-native, .fb-gate, [aria-modal="true"]')
-          : null
-        if (gate && gate.scrollIntoView) {
-          gate.scrollIntoView({ behavior: 'smooth', block: 'center' })
-        }
-      } catch (eLocked) {}
       return
     }
     const nextSeq = commandSeq + 1
@@ -1832,22 +1855,19 @@ export default function FlashbackApp() {
     ])
   }
 
-  const pageChatChannel = chatChannelForRoute(kind, route)
-
   let main = null
   if (kind.kind === 'chat') {
-    const chatCh = chatChannelFromLocation('flashback')
     main = (
       <div className="fb-doc fb-chat-page">
         <a className="fb-back" href="/">
-          ← Library
+          ← Lobby
         </a>
-        <h1 className="fb-movie-title">Chat</h1>
+        <h1 className="fb-movie-title">Lobby chat</h1>
         <p className="fb-movie-blurb">
-          Live lobby and per-page channels. Pick a nick or use a theater seat name. Limited markdown
-          and image links welcome.
+          One shared room — <strong>#flashback</strong>. Ask for a film, talk with the lobby, or hit
+          Play from the SI panel. Chat opens in the Clevertree fullscreen dock.
         </p>
-        <ChatApp channel={chatCh} />
+        <ClevertreeChatButton label="Enter #flashback" autoOpen="1" />
       </div>
     )
   } else if (kind.kind === 'board') {
@@ -2080,7 +2100,7 @@ export default function FlashbackApp() {
             cid={masterCid}
             downloadName={downloadName}
             status={projectStatus}
-            unlocked={movieAck === true && ack === true}
+            unlocked={live === true}
             setupHref="/setup"
           />
         </div>
@@ -2154,27 +2174,6 @@ export default function FlashbackApp() {
               projectMediaField(selected, 'mediaMobile').length > 0) ? (
               <div className="fb-video-panel">
                 {mediaSurface}
-                <Affirmation
-                  mode="title"
-                  eyebrow="CONFIRM"
-                  title={'I confirm I own a legal copy of ' + projectOriginalTitle(selected)}
-                  body={
-                    'Same house rule fanedit communities have used for years: the edit is for people who already have the movie.\n\nFeature video is on IPFS (not in public git repos); this site only unlocks stream access after you confirm ownership. Not a pirate archive.'
-                  }
-                  checkboxLabel={
-                    'I confirm I own a legal copy of ' +
-                    projectOriginalTitle(selected) +
-                    ' before I play its edit.'
-                  }
-                  confirmLabel="OK — I confirm"
-                  storageKey={movieStorageKey(selected.slug)}
-                  confirmed={movieAck === true}
-                  linksJson='[{"label":"Ownership policy","href":"/legal"},{"label":"Terms","href":"/terms"}]'
-                  onConfirm={() => {
-                    setMovieAck(true)
-                    setAck(true)
-                  }}
-                />
                 {inPageMkvOk === true ? (
                   <div className="fb-video-controls">
                     <button
@@ -2200,8 +2199,8 @@ export default function FlashbackApp() {
               </div>
             ) : (
               <p className="fb-movie-nomedia">
-                Feature media is not catalogued for streaming yet. Project files are still listed
-                below when present.
+                Stream this title from lobby chat — open Chat and use the SI panel (Now showing).
+                Project files are still listed below when present.
               </p>
             )}
           </div>
@@ -2214,7 +2213,7 @@ export default function FlashbackApp() {
           <h2 className="fb-section-title">Project files</h2>
           <p className="fb-files-lead">
             {
-              'Subtitles and small project files for this title. Feature video unlocks above after ownership confirm. To clone the catalog or rebuild a cut, see '
+              'Subtitles and small project files for this title. Feature streams play from lobby chat SI. To clone the catalog or rebuild a cut, see '
             }
             <a className="fb-link" href="/setup">
               {'Setup'}
@@ -2246,7 +2245,6 @@ export default function FlashbackApp() {
   } else {
     main = (
       <div className="fb-home">
-        <NowShowing variant="carousel" itemsJson={nowItemsJson} ariaLabel="Now showing" />
         <div className="fb-home-lead">
           <div className="fb-home-intro fb-prose">
             <MarkdownRenderer content={homeMd || '# Welcome'} />
@@ -2260,12 +2258,10 @@ export default function FlashbackApp() {
             )}
           </aside>
         </div>
-        <section className="fb-catalog">
-          <h2 className="fb-section-title">FanMixes</h2>
-          <div className="fb-title-grid">{fanCards}</div>
-          <h2 className="fb-section-title">KidFriendly</h2>
-          <div className="fb-title-grid">{kidCards}</div>
-        </section>
+        <p className="fb-home-chat-lead">
+          Browse and play titles in lobby chat — the SI panel is the catalog.
+        </p>
+        <ClevertreeChatButton label="Enter #flashback" autoOpen="1" />
       </div>
     )
   }
@@ -2285,24 +2281,6 @@ export default function FlashbackApp() {
           <div className="fb-wall-lights fb-wall-lights-right" />
           <div className="fb-screen-glow" />
         </div>
-        {kind.kind !== 'movie' ? (
-          <Affirmation
-            mode="welcome"
-            eyebrow="WELCOME"
-            title="Own the original — then enjoy the edit"
-            body={
-              'Before you play any fan edit here, please confirm you own a legal commercial copy of the corresponding original film. Same house rule fanedit communities have used for years: the edit is for people who already have the movie.\n\nCopyrighted feature files are not stored in the public repos — they are on the IPFS network (servers may cache temporarily for streaming). Access here follows this ownership disclaimer. Not a pirate archive, and not a substitute for buying or renting the studio release.'
-            }
-            checkboxLabel="I confirm I own a legal copy of each original film before I play its edit."
-            confirmLabel="OK — I confirm"
-            storageKey={welcomeStorageKey()}
-            confirmed={ack === true}
-            linksJson='[{"label":"Ownership policy","href":"/legal"},{"label":"Terms","href":"/terms"}]'
-            onConfirm={() => {
-              setAck(true)
-            }}
-          />
-        ) : null}
         <header className="fb-header">
           <a className="fb-brand" href="/" aria-label="Flashback Repository">
             <img
@@ -2313,18 +2291,18 @@ export default function FlashbackApp() {
               height="52"
             />
             <span className="fb-brand-text">
-              <span className="fb-brand-name">Flashback Repository</span>
+              <span className="fb-brand-name">Flashback</span>
               <span className="fb-brand-tag">
-                Reaffirming our First Amendment one Movie at a time
+                Come for the film. Stay for the conversation.
               </span>
             </span>
           </a>
           <nav className="fb-nav">
             <a className="fb-link" href="/">
-              Library
+              Lobby
             </a>
-            <a className="fb-link" href="/app">
-              App
+            <a className="fb-link" href="/chat" data-fb-open-chat="1">
+              Chat
             </a>
             <a className="fb-link" href="/setup">
               Setup
@@ -2341,8 +2319,8 @@ export default function FlashbackApp() {
             <a className="fb-link" href="/board">
               Board
             </a>
-            <a className="fb-link" href="/chat">
-              Chat
+            <a className="fb-link" href="/app">
+              Apps
             </a>
             <a className="fb-link" href="/legal">
               Legal
@@ -2353,7 +2331,7 @@ export default function FlashbackApp() {
         <main className="fb-main">
           {main}
           {kind.kind !== 'chat' ? (
-            <LiveChat channel={pageChatChannel} path={route || '/'} mode="embed" />
+            <ClevertreeChatButton label="Open lobby chat" />
           ) : null}
         </main>
         <footer className="fb-footer">

@@ -1,0 +1,111 @@
+{
+  "schema": "flashback.project-files.v1",
+  "path": "FanMixes/mummy-returns-debugged",
+  "files": [
+    {
+      "path": "The Mummy Returns Debugged.kdenlive",
+      "kind": "kdenlive",
+      "bytes": 294282
+    },
+    {
+      "path": "music/Evening of the Undead (Metal Version).mp3",
+      "kind": "music",
+      "bytes": 2094414
+    },
+    {
+      "path": "music/kevin-mummy-spooked-s08e05.m4a",
+      "kind": "music",
+      "bytes": 768612
+    },
+    {
+      "path": "music/Pyramid of Fear (Metal Version).mp3",
+      "kind": "music",
+      "bytes": 2453922
+    },
+    {
+      "path": "music/Zombie Panic (Metal Version).mp3",
+      "kind": "music",
+      "bytes": 2350610
+    },
+    {
+      "path": "CHANGES.md",
+      "kind": "other",
+      "bytes": 12118
+    },
+    {
+      "path": "generate-mummy-returns-debugged.sh",
+      "kind": "other",
+      "bytes": 618
+    },
+    {
+      "path": "remove-mummy-returns-debugged-ranges.json",
+      "kind": "other",
+      "bytes": 870
+    },
+    {
+      "path": "render_final_mkv.py",
+      "kind": "other",
+      "bytes": 6583
+    },
+    {
+      "path": "PLAN.md",
+      "kind": "plan",
+      "bytes": 2122
+    },
+    {
+      "path": "poster.jpg",
+      "kind": "poster",
+      "bytes": 556418
+    },
+    {
+      "path": "README.md",
+      "kind": "readme",
+      "bytes": 1637
+    },
+    {
+      "path": "seams.srt",
+      "kind": "srt",
+      "bytes": 4253
+    },
+    {
+      "path": "subs/The Mummy Returns Debugged.english.srt",
+      "kind": "srt",
+      "bytes": 60924
+    },
+    {
+      "path": "The Mummy Returns (2001) - Debugged.srt",
+      "kind": "srt",
+      "bytes": 80524
+    },
+    {
+      "path": "The Mummy Returns Debugged.english.srt",
+      "kind": "srt",
+      "bytes": 60675
+    },
+    {
+      "path": "The Mummy Returns Debugged.enhanced.srt",
+      "kind": "srt",
+      "bytes": 61723
+    },
+    {
+      "path": "The Mummy Returns Debugged.kdenlive.srt",
+      "kind": "srt",
+      "bytes": 60924
+    },
+    {
+      "path": "The Mummy Returns Debugged.srt",
+      "kind": "srt",
+      "bytes": 73441
+    },
+    {
+      "path": "stats.json",
+      "kind": "stats",
+      "bytes": 551
+    },
+    {
+      "path": "subs/The Mummy Returns Debugged.english.vtt",
+      "kind": "vtt",
+      "bytes": 56749
+    }
+  ]
+}

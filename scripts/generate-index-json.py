@@ -183,9 +183,9 @@ def find_poster(folder: Path, folder_rel: str) -> str | None:
 def media_root_poster(slug: str) -> str | None:
     """Optional shared art under media/ (only if the file still exists)."""
     mapped = {
-        "sonic-2020-deschwartzed": "media/Sonic DeSchwartzed Edition Poster.png",
-        "sonic-2-2022-deschwartzed": "media/Sonic DeSchwartzed Edition Poster.png",
-        "sonic-3-2024-deschwartzed": "media/Sonic DeSchwartzed Edition Poster.png",
+        "sonic-deschwartzed": "media/Sonic DeSchwartzed Edition Poster.png",
+        "sonic-2-deschwartzed": "media/Sonic DeSchwartzed Edition Poster.png",
+        "sonic-3-deschwartzed": "media/Sonic DeSchwartzed Edition Poster.png",
     }
     rel = mapped.get(slug)
     if rel and (ROOT / rel).is_file():
@@ -427,63 +427,43 @@ def status_for(folder: Path, media: str | None, readme: Path) -> str:
     return "wip"
 
 
-# Edit now-showing.json to change the marquee / carousel rotation.
-# Entries may be slug strings or objects:
-#   { "slug": "…",
-#     "streamHttps": "https://….b-cdn.net/now-showing/<slug>/<Title_Safe>.mkv",
-#     "streamHttpsWeb": "…/<Title_Safe>_web-1080p.mkv",
-#     "streamHttpsMobile": "…/<Title_Safe>_mobile-720p.mkv" }
-# Never master.mkv / parens / %encoding — see docs/BUNNY_NOW_SHOWING_PLAN.md.
-# generate-index-json maps those slugs → status=showing, copies slug list into
-# index.json.nowShowing, and stamps streamHttps* onto matching projects.
-NOW_SHOWING_FILE = ROOT / "now-showing.json"
-
-STREAM_HTTPS_KEYS = ("streamHttps", "streamHttpsWeb", "streamHttpsMobile")
+# Curated publish list (nav only). Bunny/play URLs live in each title README as <ct-video>.
+SHOWING_FILE = ROOT / "hooks" / "client" / "si" / "showing.json"
 
 
-def load_now_showing() -> tuple[list[str], dict[str, dict]]:
-    """Ordered slugs + per-slug Bunny HTTPS fields from now-showing.json."""
-    if not NOW_SHOWING_FILE.is_file():
-        return [], {}
+def load_showing_slugs() -> list[str]:
+    """Ordered FanMixes slugs from hooks/client/si/showing.json readme paths."""
+    if not SHOWING_FILE.is_file():
+        return []
     try:
-        data = json.loads(NOW_SHOWING_FILE.read_text(encoding="utf-8"))
+        data = json.loads(SHOWING_FILE.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
-        return [], {}
-    if not isinstance(data, list):
-        return [], {}
+        return []
+    items = data.get("items") if isinstance(data, dict) else None
+    if not isinstance(items, list):
+        return []
     out: list[str] = []
-    meta: dict[str, dict] = {}
     seen: set[str] = set()
-    for item in data:
-        fields: dict = {}
-        if isinstance(item, str):
-            slug = item.strip()
-        elif isinstance(item, dict):
-            slug = str(item.get("slug") or "").strip()
-            for key in STREAM_HTTPS_KEYS:
-                val = item.get(key)
-                if isinstance(val, str) and val.strip():
-                    fields[key] = val.strip()
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        readme = str(item.get("readme") or "").strip().lstrip("/")
+        # FanMixes/<slug>/README.md
+        parts = Path(readme).parts
+        if len(parts) >= 3 and parts[0] == "FanMixes":
+            slug = parts[1]
         else:
             continue
         if not slug or slug in seen:
             continue
         seen.add(slug)
         out.append(slug)
-        if fields:
-            meta[slug] = fields
-    return out, meta
+    return out
 
 
-def load_now_showing_slugs() -> list[str]:
-    """Ordered slug list from now-showing.json (single source of truth)."""
-    slugs, _meta = load_now_showing()
-    return slugs
-
-
-def publish_status(slug: str, raw: str, now_showing: set[str]) -> str:
+def publish_status(slug: str, raw: str, showing: set[str]) -> str:
     """Map seed readiness to showing | coming_soon | wip | needs-seed."""
-    if slug in now_showing and raw in ("ready", "showing"):
+    if slug in showing and raw in ("ready", "showing"):
         return "showing"
     if raw == "ready":
         return "coming_soon"
@@ -492,15 +472,16 @@ def publish_status(slug: str, raw: str, now_showing: set[str]) -> str:
 
 def main() -> None:
     manifest_paths = load_manifest_paths()
-    now_showing, now_showing_meta = load_now_showing()
-    now_showing_set = set(now_showing)
+    showing = load_showing_slugs()
+    showing_set = set(showing)
     projects = []
     for rel in sorted(git_readmes()):
         path = Path(rel)
         category = path.parts[0]
         folder = ROOT / path.parent
         folder_rel = path.parent.as_posix()
-        slug = slugify(path.parent.name)
+        # FanMixes folder name is the public slug (minimal unique).
+        slug = path.parent.name if category == "FanMixes" else slugify(path.parent.name)
         title = title_from_readme(ROOT / rel, path.parent.name)
         original_title = original_title_from(title, path.parent.name)
         blurb = blurb_from_readme(ROOT / rel)
@@ -512,14 +493,15 @@ def main() -> None:
         poster = find_poster(folder, folder_rel)
         if not poster:
             poster = media_root_poster(slug)
-        bunny_early = now_showing_meta.get(slug) or {}
-        stream_https = str(bunny_early.get("streamHttps") or "")
-        prefer_muxed = (media or "").lower().endswith(".mkv") or stream_https.lower().endswith(
-            ".mkv"
-        )
+        prefer_muxed = (media or "").lower().endswith(".mkv")
+        try:
+            readme_text = (ROOT / rel).read_text(encoding="utf-8", errors="replace")
+            if "<ct-video" in readme_text and ".mkv" in readme_text.lower():
+                prefer_muxed = True
+        except OSError:
+            pass
         subs = find_subtitles(folder, folder_rel, prefer_muxed_subs=prefer_muxed)
-        status = publish_status(slug, status_for(folder, media, ROOT / rel), now_showing_set)
-        # CleverScript SSR cannot reliably walk nested object arrays; ship a ready JSON string.
+        status = publish_status(slug, status_for(folder, media, ROOT / rel), showing_set)
         tracks_for_player = []
         for t in subs:
             src = t.get("src") or ""
@@ -538,7 +520,6 @@ def main() -> None:
             "category": category,
             "path": folder_rel,
             "title": title,
-            # Always set so CleverScript property access never throws
             "originalTitle": original_title,
             "status": status,
             "media": media if media else "",
@@ -547,25 +528,10 @@ def main() -> None:
             "image": poster if poster else "",
             "subtitles": subs,
             "subtitlesJson": json.dumps(tracks_for_player, separators=(",", ":")),
+            "qualityWebEnabled": bool(media_web),
+            "qualityMobileEnabled": bool(media_mobile),
         }
-        # Bunny Now showing HTTPS (optional). Keep mediaWeb/mediaMobile basenames for
-        # catalog UI (disabled until streamHttpsWeb/Mobile exist). Live ladder URLs
-        # only when those Bunny fields are set.
-        bunny = now_showing_meta.get(slug) or {}
-        for key in STREAM_HTTPS_KEYS:
-            if key in bunny:
-                entry[key] = bunny[key]
-        if status == "showing" and bunny.get("streamHttps"):
-            # Ladder UI only when Bunny streamHttpsWeb/Mobile exist (no tip MP4 phantoms).
-            entry["qualityWebEnabled"] = bool(bunny.get("streamHttpsWeb"))
-            entry["qualityMobileEnabled"] = bool(bunny.get("streamHttpsMobile"))
-        else:
-            entry["qualityWebEnabled"] = bool(media_web)
-            entry["qualityMobileEnabled"] = bool(media_mobile)
-        if blurb:
-            entry["blurb"] = blurb
-        else:
-            entry["blurb"] = ""
+        entry["blurb"] = blurb if blurb else ""
         if reel:
             entry["reel"] = reel
         stats = load_stats(folder)
@@ -588,17 +554,15 @@ def main() -> None:
             ):
                 if key in stats and stats[key] is not None:
                     entry[key] = stats[key]
-        # Always expose poster basename when image is the canonical poster.* path
         if poster and "poster" not in entry:
             entry["poster"] = Path(poster).name
         projects.append(entry)
 
-    # Keep only slugs that still exist in the catalog (typos / retired titles drop out).
     known = {p["slug"] for p in projects}
-    now_showing_live = [s for s in now_showing if s in known]
-    doc = {"nowShowing": now_showing_live, "projects": projects}
+    showing_live = [s for s in showing if s in known]
+    doc = {"nowShowing": showing_live, "projects": projects}
     OUT.write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
-    print(f"wrote {len(projects)} projects ({len(now_showing_live)} now showing) to {OUT}")
+    print(f"wrote {len(projects)} projects ({len(showing_live)} showing) to {OUT}")
 
 
 if __name__ == "__main__":

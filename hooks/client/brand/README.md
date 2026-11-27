@@ -1,43 +1,30 @@
-# Flashback Repository — Logo & Icon Set
+# Flashback Repository — House Lights brand
 
-Antique gold on near-black. **Header logo** = cinematic three-frame film strip (Relay path). **App / favicon** = flat three-node mark. Source under `svg/` and `png/`.
+**House Lights** (UX kit): cinema aperture + gold beam mark. Graphite lobby, paper light mode, gold usher accent. Tagline: *Come for the film. Stay for the conversation.*
+
+Source kit: `docs/design/flashback-theater-kit/` and `house-lights/`. Safe chat pack: `hooks/client/chat-theme/` (tokens + icons only — no scripts).
 
 ## In repo
 
 | Path | Role |
 |------|------|
-| `png/logo-header.png` | Header mark (film-strip / landmarks) |
-| `png/logo-primary-800.png` | Large logo still |
-| `png/icon-512.png` | App / PWA icon |
-| `png/icon-192.png` | PWA icon |
-| `png/wall-texture.png` | Theatre wall fill (`repeat-y` on `.fb-backdrop`) |
-| `png/wall-sconce-left.png` | Left wall sconce column (`repeat-y`) |
-| `png/wall-sconce-right.png` | Right wall sconce column (`repeat-y`) |
-| `svg/logo-primary.svg` | Legacy full wordmark (optional) |
-| `svg/logo-compact.svg` | Legacy header wordmark (optional) |
-| `svg/logo-mono.svg` | Legacy white mono |
-| `svg/icon-mark.svg` | Square app mark (flat Relay film) |
-| `svg/favicon.svg` | Small mark |
-| `../favicon.svg` | Site favicon (same art) |
+| `house-lights/` | Full kit brand asset mirror |
+| `png/logo-header.png` | Header mark (House Lights app icon stand-in) |
+| `png/icon-512.png` / `icon-192.png` | PWA / app icons |
+| `svg/icon-mark.svg` | Compact mark |
+| `svg/logo-primary.svg` | Wordmark (dark) |
+| `svg/logo-compact.svg` | Compact mark |
+| `svg/favicon.svg` | Favicon |
+| `HOUSE-LIGHTS.md` | Brand system notes from the kit |
 
-Raster root favicons / OG image may also live as **thin IPFS** stubs under `.relay/assets/` (or as tip binaries when small enough for git):
+Legacy velvet wall textures (`wall-texture.png`, sconces) are unused by the current theme.
 
-- `/favicon.ico`, `/favicon-16x16.png`, `/favicon-32x32.png`
-- `/apple-touch-icon.png`, `/android-chrome-192x192.png`, `/android-chrome-512x512.png`
-- `/og-image.png`
+## Palette (dark)
 
-`site.webmanifest` points at tip `hooks/client/brand/png/icon-*.png`.
-
-## Palette
-
-| Name | Hex |
+| Role | Hex |
 |------|-----|
-| Gold | `#E8C872` |
-| Gold Mid | `#D4A84B` |
-| Gold Dark | `#B8860B` |
-| Cream | `#F5E6BE` |
-| BG Dark | `#0D0505` |
-
-## Motif
-
-Three vertical film nodes linked by two bridges = Relay’s three-point / two-line path woven into Flashback’s film language.
+| Canvas | `#121419` |
+| Surface | `#1B1E24` |
+| Text | `#F4F0E8` |
+| Accent | `#E7BC70` |
+| Stage | `#090A0D` |

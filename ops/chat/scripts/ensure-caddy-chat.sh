@@ -84,14 +84,22 @@ ensure_chat_index_perms() {
   fi
 }
 
-if [[ "${node_fqdn}" == "iad1.relaygateway.net" || "${node_fqdn}" == iad1.* ]]; then
+CHAT_PRIMARY_FQDN="${CHAT_PRIMARY_FQDN:-${RELAY_CHAT_PRIMARY_FQDN:-pub1.relaygateway.net}}"
+export CHAT_PRIMARY_FQDN
+hub_short="${CHAT_PRIMARY_FQDN%%.*}"
+is_chat_hub=0
+case "${node_fqdn}" in
+  "${CHAT_PRIMARY_FQDN}"|"${hub_short}".*|"${hub_short}"|pub1.relaygateway.net|pub1.*) is_chat_hub=1 ;;
+esac
+
+if [[ "${is_chat_hub}" -eq 1 ]]; then
   ensure_chat_index_perms
 fi
 
 if [[ -z "${CHAT_CADDY_MODE:-}" ]]; then
   # Never hairpin on the chat hub: if :8098 is down, keep local proxy (fail locally)
-  # instead of reverse_proxy https://iad1 (Caddy→self TLS storm).
-  if [[ "${node_fqdn}" == "iad1.relaygateway.net" || "${node_fqdn}" == iad1.* ]]; then
+  # instead of reverse_proxy https://self (Caddy→self TLS storm).
+  if [[ "${is_chat_hub}" -eq 1 ]]; then
     export CHAT_CADDY_MODE=local
   elif curl -fsS --max-time 1 http://127.0.0.1:8098/chat/api/health >/dev/null 2>&1 \
     || curl -fsS --max-time 1 http://127.0.0.1:8098/api/health >/dev/null 2>&1; then

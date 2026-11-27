@@ -34,8 +34,8 @@ server:
 
     # addresses to listen on
     listeners:
-        # Flashback: localhost IRC + WS only (public via Caddy → chat-edge)
-        "127.0.0.1:6667":
+        # Hub + mesh socat → pub1:6667 (firewall: allow fleet peers; loopback included)
+        "0.0.0.0:6667":
         "127.0.0.1:8097":
             websocket: true
 
@@ -869,7 +869,7 @@ datastore:
 
     # connection information for SQLite (currently only used for persistent history)
     sqlite:
-        enabled: false
+        enabled: true
         # path to the SQLite database file
         database-path: "ergo_history.db"
         # timeout when waiting for write lock
@@ -1044,7 +1044,7 @@ history:
     autoresize-window: 3d
 
     # number of messages to automatically play back on channel join (0 to disable):
-    autoreplay-on-join: 0
+    autoreplay-on-join: 40
 
     # maximum number of CHATHISTORY messages that can be
     # requested at once (0 disables support for CHATHISTORY)
@@ -1058,7 +1058,7 @@ history:
     restrictions:
         # if this is set, messages older than this cannot be retrieved by anyone
         # (and will eventually be deleted from persistent storage, if that's enabled)
-        expire-time: 1w
+        expire-time: 104w
 
         # this restricts access to channel history (it can be overridden by channel
         # owners). options are: 'none' (no restrictions), 'registration-time'
@@ -1081,10 +1081,10 @@ history:
     # size limits above (`channel-length`, `client-length`, etc.); persistent
     # history has no limits other than those imposed by expire-time.
     persistent:
-        enabled: false
+        enabled: true
 
         # store unregistered channel messages in the persistent database?
-        unregistered-channels: false
+        unregistered-channels: true
 
         # for a registered channel, the channel owner can potentially customize
         # the history storage setting. as the server operator, your options are

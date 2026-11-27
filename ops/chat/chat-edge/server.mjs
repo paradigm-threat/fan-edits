@@ -23,19 +23,51 @@ const LOG_ROOT = process.env.CHAT_LOG_ROOT || '/opt/relay/chat/logs';
 const INDEX_PATH = process.env.CHAT_INDEX || '/opt/relay/chat/channels.json';
 const LOGGER_NICK = process.env.CHAT_LOGGER_NICK || 'FlashbackLog';
 
-const SEED_CHANNELS = [
-  { name: 'flashback', topic: 'Flashback lobby' },
-  { name: 'page-home', topic: 'Home page' },
-  { name: 'page-setup', topic: 'Setup' },
-  { name: 'page-board', topic: 'Board' },
-  { name: 'page-app', topic: 'App' },
-  { name: 'page-legal', topic: 'Legal' },
-  { name: 'page-terms', topic: 'Terms' },
-  { name: 'page-motivation', topic: 'Motivation' },
-  { name: 'page-submit', topic: 'Submit' },
-  { name: 'page-request', topic: 'Request' },
-  { name: 'page-chat', topic: 'Chat' },
+/** Fallback when catalog seed is missing (legacy page rooms + lobby). */
+const FALLBACK_SEED_CHANNELS = [
+  { name: 'flashback', topic: 'Flashback lobby — ask for a movie by title' },
+  { name: 'web', topic: 'Clevertree universal lobby — ask anything' },
+  { name: 'pt', topic: 'Paradigm Threat — investigations and discussion' },
+  { name: 'logs', topic: 'Relay fleet journal / logs' },
+  { name: 'relay', topic: 'Relay operations' },
+  { name: 'relay-stats', topic: 'Relay statistics' },
 ];
+
+function loadSeedChannels() {
+  const seedPath = process.env.RELAY_IRC_SEED_JSON || '';
+  if (seedPath) {
+    try {
+      const j = JSON.parse(fs.readFileSync(seedPath, 'utf8'));
+      if (j && Array.isArray(j.channels) && j.channels.length) {
+        return j.channels.map((c) => ({
+          name: String(c.name || '').replace(/^#/, ''),
+          topic: c.topic || '',
+        })).filter((c) => c.name);
+      }
+    } catch (err) {
+      console.warn('[chat-edge] RELAY_IRC_SEED_JSON unreadable:', err && err.message);
+    }
+  }
+  const catalogIrc =
+    process.env.RELAY_MASTER_CATALOG_PATH
+      ? path.join(process.env.RELAY_MASTER_CATALOG_PATH, 'catalog', 'irc-channels.json')
+      : '';
+  if (catalogIrc && fs.existsSync(catalogIrc)) {
+    try {
+      const j = JSON.parse(fs.readFileSync(catalogIrc, 'utf8'));
+      const ch = j && j.channels ? j.channels : {};
+      return Object.keys(ch).map((name) => ({
+        name: String(name).replace(/^#/, ''),
+        topic: (ch[name] && ch[name].topic) || '',
+      }));
+    } catch (err) {
+      console.warn('[chat-edge] catalog irc-channels.json unreadable:', err && err.message);
+    }
+  }
+  return FALLBACK_SEED_CHANNELS;
+}
+
+const SEED_CHANNELS = loadSeedChannels();
 
 function ensureDirs() {
   fs.mkdirSync(LOG_ROOT, { recursive: true });
