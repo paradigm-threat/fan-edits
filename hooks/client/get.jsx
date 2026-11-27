@@ -1137,41 +1137,40 @@ function routeKind(route) {
   if (slug.indexOf('/') >= 0) {
     return { kind: 'home' }
   }
-  // Legacy long slugs → minimal FanMixes folder slugs.
-  const SLUG_REDIRECTS = {
-    '2012-2009-open-the-gates': 'open-the-gates',
-    '2012-2009-salvation': 'salvation',
-    'alien-resurrection-1997-unjossed': 'alien-unjossed',
-    'american-psycho-2000-psychosomatic': 'psychosomatic',
-    'boogie-nights-1997-the-dream': 'the-dream',
-    'congo-1995-adult-supervision': 'adult-supervision',
-    'congo-1995-incel': 'incel',
-    'contact-1997-no-alphas': 'no-alphas',
-    'fear-and-loathing-in-las-vegas-1998-no-north-star': 'no-north-star',
-    'final-fantasy-2001-the-phantom-menace': 'the-phantom-menace',
-    'fried-green-tomatoes-1991-no-frank-bennett': 'no-frank-bennett',
-    'matrix-reloaded-2003-unlinked': 'matrix-reloaded-unlinked',
-    'matrix-revolutions-2003-unlinked': 'matrix-revolutions-unlinked',
-    'ninja-scroll-1993-minor-damage': 'minor-damage',
-    'riddick-2013-unjinxed': 'unjinxed',
-    'serenity-2005-unjossed': 'serenity-unjossed',
-    'silent-hill-2006-nay-tomorrow': 'nay-tomorrow',
-    'sonic-2020-deschwartzed': 'sonic-deschwartzed',
-    'sonic-2-2022-deschwartzed': 'sonic-2-deschwartzed',
-    'sonic-3-2024-deschwartzed': 'sonic-3-deschwartzed',
-    'star-trek-first-contact-1996-no-ahab': 'no-ahab',
-    'terminator-3-2003-brass-monkey': 'brass-monkey',
-    'the-chronicles-of-riddick-2004-fry-s-edition': 'frys-edition',
-    'the-day-after-tomorrow-2004-yuppocolypse': 'yuppocolypse',
-    'the-mummy-1999-debugged': 'mummy-debugged',
-    'the-mummy-returns-2001-debugged': 'mummy-returns-debugged',
-    'thor-ragnarok-2017-kid-friendly': 'thor-ragnarok-kid-friendly',
-    'tron-legacy-2010-daftpunk-d': 'daftpunkd',
-    'tron-legacy-2010-the-miracle': 'the-miracle',
-    'van-helsing-deanna-d': 'deannad',
-    'war-of-the-worlds-1953-no-clip': 'war-of-the-worlds-1953',
-    'war-of-the-worlds-2005-family-therapy': 'family-therapy',
-  }
+  // Legacy long slugs → minimal FanMixes folder slugs (CleverScript: no quoted object keys).
+  const SLUG_REDIRECTS = {}
+  SLUG_REDIRECTS['2012-2009-open-the-gates'] = 'open-the-gates'
+  SLUG_REDIRECTS['2012-2009-salvation'] = 'salvation'
+  SLUG_REDIRECTS['alien-resurrection-1997-unjossed'] = 'alien-unjossed'
+  SLUG_REDIRECTS['american-psycho-2000-psychosomatic'] = 'psychosomatic'
+  SLUG_REDIRECTS['boogie-nights-1997-the-dream'] = 'the-dream'
+  SLUG_REDIRECTS['congo-1995-adult-supervision'] = 'adult-supervision'
+  SLUG_REDIRECTS['congo-1995-incel'] = 'incel'
+  SLUG_REDIRECTS['contact-1997-no-alphas'] = 'no-alphas'
+  SLUG_REDIRECTS['fear-and-loathing-in-las-vegas-1998-no-north-star'] = 'no-north-star'
+  SLUG_REDIRECTS['final-fantasy-2001-the-phantom-menace'] = 'the-phantom-menace'
+  SLUG_REDIRECTS['fried-green-tomatoes-1991-no-frank-bennett'] = 'no-frank-bennett'
+  SLUG_REDIRECTS['matrix-reloaded-2003-unlinked'] = 'matrix-reloaded-unlinked'
+  SLUG_REDIRECTS['matrix-revolutions-2003-unlinked'] = 'matrix-revolutions-unlinked'
+  SLUG_REDIRECTS['ninja-scroll-1993-minor-damage'] = 'minor-damage'
+  SLUG_REDIRECTS['riddick-2013-unjinxed'] = 'unjinxed'
+  SLUG_REDIRECTS['serenity-2005-unjossed'] = 'serenity-unjossed'
+  SLUG_REDIRECTS['silent-hill-2006-nay-tomorrow'] = 'nay-tomorrow'
+  SLUG_REDIRECTS['sonic-2020-deschwartzed'] = 'sonic-deschwartzed'
+  SLUG_REDIRECTS['sonic-2-2022-deschwartzed'] = 'sonic-2-deschwartzed'
+  SLUG_REDIRECTS['sonic-3-2024-deschwartzed'] = 'sonic-3-deschwartzed'
+  SLUG_REDIRECTS['star-trek-first-contact-1996-no-ahab'] = 'no-ahab'
+  SLUG_REDIRECTS['terminator-3-2003-brass-monkey'] = 'brass-monkey'
+  SLUG_REDIRECTS['the-chronicles-of-riddick-2004-fry-s-edition'] = 'frys-edition'
+  SLUG_REDIRECTS['the-day-after-tomorrow-2004-yuppocolypse'] = 'yuppocolypse'
+  SLUG_REDIRECTS['the-mummy-1999-debugged'] = 'mummy-debugged'
+  SLUG_REDIRECTS['the-mummy-returns-2001-debugged'] = 'mummy-returns-debugged'
+  SLUG_REDIRECTS['thor-ragnarok-2017-kid-friendly'] = 'thor-ragnarok-kid-friendly'
+  SLUG_REDIRECTS['tron-legacy-2010-daftpunk-d'] = 'daftpunkd'
+  SLUG_REDIRECTS['tron-legacy-2010-the-miracle'] = 'the-miracle'
+  SLUG_REDIRECTS['van-helsing-deanna-d'] = 'deannad'
+  SLUG_REDIRECTS['war-of-the-worlds-1953-no-clip'] = 'war-of-the-worlds-1953'
+  SLUG_REDIRECTS['war-of-the-worlds-2005-family-therapy'] = 'family-therapy'
   try {
     if (SLUG_REDIRECTS[slug]) {
       slug = SLUG_REDIRECTS[slug]
