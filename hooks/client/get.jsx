@@ -2333,7 +2333,6 @@ export default function FlashbackApp() {
             </a>
           </nav>
         </header>
-        <NowShowing variant="lcd" itemsJson={nowItemsJson} ariaLabel="Now showing titles" />
         <main className="fb-main">
           {main}
           {kind.kind !== 'chat' ? (
