@@ -17,7 +17,6 @@ import Affirmation, {
 import NowShowing from 'hooks/client/native/NowShowing.js'
 import ExternalPlay from 'hooks/client/native/ExternalPlay.js'
 import Board from 'hooks/client/native/Board.js'
-import ClevertreeChatButton from 'hooks/client/native/ClevertreeChatButton.js'
 import AppDownloads from 'hooks/client/components/AppDownloads.jsx'
 // SSR-static tip (`hydrate: false`): no embed.js, so gallery CEs never upgrade.
 
@@ -2269,9 +2268,17 @@ export default function FlashbackApp() {
         <p className="fb-home-chat-lead">
           Browse and play titles in lobby chat — the SI panel is the catalog.
         </p>
-        <a className="fb-btn fb-btn-primary" href="/chat" data-fb-open-chat="1" data-auto-open="1">
+        <a className="fb-btn fb-btn-primary" href="/chat" data-fb-open-chat="1">
           {'Enter #' + 'flashback'}
         </a>
+        <div
+          className="fb-ct-chat-host"
+          data-relay-park-native="fb-clevertree-chat"
+          data-label={'Enter #' + 'flashback'}
+          data-auto-open="1"
+          data-movie-slug=""
+          hidden
+        />
       </div>
     )
   }
