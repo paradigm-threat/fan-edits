@@ -1866,7 +1866,9 @@ export default function FlashbackApp() {
           One shared room — <strong>{'#' + 'flashback'}</strong>. Ask for a film, talk with the lobby,
           or hit Play from the SI panel. Chat opens in the Clevertree fullscreen dock.
         </p>
-        <ClevertreeChatButton label={'Enter #' + 'flashback'} autoOpen="1" />
+        <a className="fb-btn fb-btn-primary" href="/chat" data-fb-open-chat="1">
+          {'Enter #' + 'flashback'}
+        </a>
       </div>
     )
   } else if (kind.kind === 'board') {
@@ -2267,7 +2269,9 @@ export default function FlashbackApp() {
         <p className="fb-home-chat-lead">
           Browse and play titles in lobby chat — the SI panel is the catalog.
         </p>
-        <ClevertreeChatButton label={'Enter #' + 'flashback'} autoOpen="1" />
+        <a className="fb-btn fb-btn-primary" href="/chat" data-fb-open-chat="1" data-auto-open="1">
+          {'Enter #' + 'flashback'}
+        </a>
       </div>
     )
   }
@@ -2336,7 +2340,9 @@ export default function FlashbackApp() {
         <main className="fb-main">
           {main}
           {kind.kind !== 'chat' ? (
-            <ClevertreeChatButton label="Open lobby chat" />
+            <a className="fb-btn" href="/chat" data-fb-open-chat="1">
+              Open lobby chat
+            </a>
           ) : null}
         </main>
         <footer className="fb-footer">
