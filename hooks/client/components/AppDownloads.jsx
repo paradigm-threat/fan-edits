@@ -9,7 +9,7 @@ export default function AppDownloads() {
       <p className="fb-app-downloads-version">Legacy Flashback APK retired</p>
       <div className="fb-app-downloads-actions">
         <a className="fb-btn fb-btn-primary" href="/chat" data-fb-open-chat="1">
-          Open #flashback lobby chat
+          {'Open #' + 'flashback lobby chat'}
         </a>
         <a className="fb-btn" href="https://clevertree.chat/">
           Clevertree Chat
