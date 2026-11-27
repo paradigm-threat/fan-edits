@@ -2087,13 +2087,11 @@ export default function FlashbackApp() {
     }
     const posterHref = encodeMarkdownUrl(absoluteStreamUrl(projectPosterPath(selected)))
     // Strip Clevertree SI play tags for park MarkdownRenderer (play lives in chat SI).
+    // CleverScript has no regex literals — use split/join only.
     let readmeRaw = hero.body || ''
     try {
-      readmeRaw = str(readmeRaw)
-        .split('<ct-video')
-        .join('<!--ct-video')
-      // Drop Watch heading blocks that only held ct-video (leave prose).
-      readmeRaw = readmeRaw.replace(/\n## Watch\n+(?:<!--ct-video[\s\S]*?\/>\s*)+/g, '\n')
+      readmeRaw = str(readmeRaw).split('<ct-video').join('')
+      readmeRaw = readmeRaw.split('## Watch').join('')
     } catch (eStrip) {}
     const readmeMd = rewriteReadmeAssetLinks(readmeRaw, selected ? selected.path : '')
     let mediaSurface = null
