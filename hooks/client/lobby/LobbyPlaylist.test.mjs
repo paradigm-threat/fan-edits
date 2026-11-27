@@ -256,37 +256,22 @@ test('readWebVolume defaults to 25% and persists', () => {
   assert.equal(L.readWebVolume(), 0.8)
 })
 
-test('LobbyAudio.host.js selects a playlist and volume instead of cycling', () => {
-  const audioSrc = fs.readFileSync(
-    path.join(dir, '../native/LobbyAudio.host.js'),
-    'utf8',
-  )
-  assert.match(audioSrc, /writeWebMode/)
-  assert.match(audioSrc, /readWebMode/)
-  assert.match(audioSrc, /readWebVolume/)
-  assert.match(audioSrc, /data-fb-lobby-playlist/)
-  assert.match(audioSrc, /data-fb-lobby-volume/)
-  assert.match(audioSrc, /playBlocked/)
-  assert.match(audioSrc, /unlock \/ resume/)
-  assert.match(audioSrc, /armGestureUnlock/)
-})
-
-test('park-host-common loads lobby host scripts', () => {
+test('park-host-common loads LobbyPlaylist only (no header LobbyAudio)', () => {
   const common = fs.readFileSync(
     path.join(dir, '../native/park-host-common.js'),
     'utf8',
   )
   assert.match(common, /ensureLobbyHostScripts/)
   assert.match(common, /LobbyPlaylist\.js/)
-  assert.match(common, /LobbyAudio\.host\.js/)
-  assert.match(common, /v=44/)
+  assert.match(common, /v=45/)
+  assert.doesNotMatch(common, /LobbyAudio\.host\.js/)
 })
 
-test('registry lists LobbyPlaylist + LobbyAudio', () => {
+test('registry lists LobbyPlaylist and omits LobbyAudio', () => {
   const registry = fs.readFileSync(
     path.join(dir, '../native/registry.host.js'),
     'utf8',
   )
   assert.match(registry, /lobby\/LobbyPlaylist\.js/)
-  assert.match(registry, /LobbyAudio\.host\.js/)
+  assert.doesNotMatch(registry, /LobbyAudio\.host\.js/)
 })

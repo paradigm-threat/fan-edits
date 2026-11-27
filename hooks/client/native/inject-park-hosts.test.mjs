@@ -29,7 +29,7 @@ function injectParkNativeHosts(html) {
   var snip =
     '<script data-fb-park-native="1" src="/hooks/client/native/park-host-common.js"></script>' +
     '<script data-fb-park-native="1" src="/hooks/client/native/telemetry.js"></script>' +
-    '<script data-fb-park-native="1" src="/hooks/client/native/Affirmation.host.js"></script>' +
+    '<script data-fb-park-native="1" src="/hooks/client/native/ClevertreeChatButton.host.js"></script>' +
     '<script data-fb-park-native="1" src="/hooks/client/native/Board.host.js"></script>'
   bodyClose = html.lastIndexOf('</body>')
   var embedIdx = html.lastIndexOf('<script type="module"')
@@ -44,7 +44,7 @@ const sample =
   '<html><body><div id="root"></div>' +
   '<script type="application/json" id="relay-embed-config">{}</script>' +
   '<script type="module" src="/assets/c/abc/embed.js"></script></body></html>' +
-  '<script data-fb-park-native="1" src="/hooks/client/native/Affirmation.host.js"></script>'
+  '<script data-fb-park-native="1" src="/hooks/client/native/ClevertreeChatButton.host.js"></script>'
 
 const out = injectParkNativeHosts(sample)
 const bodyClose = out.lastIndexOf('</body>')
@@ -53,6 +53,8 @@ assert.ok(firstHost >= 0 && firstHost < bodyClose, 'hosts must be inside body')
 assert.ok(out.indexOf('park-host-common.js') >= 0, 'common boot script included')
 assert.ok(out.indexOf('telemetry.js') >= 0, 'theater telemetry script included')
 assert.ok(out.indexOf('Board.host.js') >= 0, 'board host script included')
+assert.ok(out.indexOf('ClevertreeChatButton.host.js') >= 0, 'clevertree chat host included')
+assert.ok(!out.includes('Affirmation.host.js'), 'affirmation host not injected by default')
 assert.ok(!out.includes('</html><script data-fb-park-native'), 'no hosts after html')
 
 console.log('inject-park-hosts.test.mjs OK')
