@@ -1712,6 +1712,7 @@ export default function FlashbackApp() {
   if (kind.kind === 'redirect') {
     main = (
       <div className="fb-doc">
+        <meta http-equiv="refresh" content={'0;url=' + kind.to} />
         <p className="fb-movie-blurb">
           {'Taking you to '}
           <a className="fb-link" href={kind.to}>
