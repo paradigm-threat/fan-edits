@@ -166,11 +166,13 @@ test('shuffleCopy is deterministic for a seed and preserves membership', () => {
 test('tip M3U master nests albums with #EXT-RANDOM', () => {
   const master = parseM3uEntries(fs.readFileSync(path.join(dir, 'lobby.m3u'), 'utf8'))
   assert.equal(master.random, true)
-  assert.equal(master.entries.length, 2)
+  assert.equal(master.entries.length, 3)
   assert.equal(master.entries[0].kind, 'playlist')
   assert.match(master.entries[0].url, /public-domain\.m3u$/)
   assert.equal(master.entries[1].kind, 'playlist')
   assert.match(master.entries[1].url, /christmas\.m3u$/)
+  assert.equal(master.entries[2].kind, 'playlist')
+  assert.match(master.entries[2].url, /somafm\.m3u$/)
 
   const pd = parseM3uEntries(
     fs.readFileSync(path.join(dir, 'public-domain.m3u'), 'utf8'),
@@ -187,6 +189,23 @@ test('tip M3U master nests albums with #EXT-RANDOM', () => {
   const xmas = parseM3uEntries(fs.readFileSync(path.join(dir, 'christmas.m3u'), 'utf8'))
   assert.equal(xmas.random, true)
   assert.ok(xmas.entries.length >= 13)
+
+  const soma = parseM3uEntries(fs.readFileSync(path.join(dir, 'somafm.m3u'), 'utf8'))
+  assert.equal(soma.random, true)
+  assert.equal(soma.entries.length, 8)
+  const urls = soma.entries.map((e) => e.url).join('\n')
+  assert.match(urls, /deepspaceone/)
+  assert.match(urls, /secretagent/)
+  assert.match(urls, /christmas-128/)
+  assert.match(urls, /illstreet/)
+  assert.match(urls, /groovesalad-128/)
+  assert.match(urls, /groovesalad2/)
+  assert.match(urls, /gsclassic/)
+  assert.match(urls, /suburbsofgoa/)
+  for (const e of soma.entries) {
+    assert.equal(e.kind, 'track')
+    assert.match(e.url, /^https:\/\/ice2\.somafm\.com\//)
+  }
 })
 
 test('readWebMode migrates legacy enabled flag', () => {

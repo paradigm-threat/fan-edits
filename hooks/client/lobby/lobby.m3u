@@ -4,3 +4,5 @@
 /hooks/client/lobby/public-domain.m3u
 #EXTINF:-1 type="playlist",Christmas
 /hooks/client/lobby/christmas.m3u
+#EXTINF:-1 type="playlist",SomaFM
+/hooks/client/lobby/somafm.m3u

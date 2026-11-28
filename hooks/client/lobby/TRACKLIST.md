@@ -7,8 +7,9 @@ Playlists are **M3U** (tip):
 | [`lobby.m3u`](./lobby.m3u) | Master — nests album playlists |
 | [`public-domain.m3u`](./public-domain.m3u) | Classical album |
 | [`christmas.m3u`](./christmas.m3u) | Christmas / winter album |
+| [`somafm.m3u`](./somafm.m3u) | SomaFM Icecast stations (live) |
 
-Audio lives on Bunny CDN (`lobby/public-domain/`, `lobby/christmas/`) — not in git.
+Local album audio lives on Bunny CDN (`lobby/public-domain/`, `lobby/christmas/`) — not in git. SomaFM entries are live `ice*.somafm.com` MP3 streams (never fire `ended`; use Next to change station).
 
 SI: `<ct-playlist src="/hooks/client/lobby/lobby.m3u" autoplay="1">`. Nested `.m3u` entries are stacked (finish album → resume master). `#EXT-RANDOM` shuffles that playlist’s entries once when entered. No loop — playback stops when the master finishes.
 
@@ -55,3 +56,18 @@ Bridge until that rip is available: overlapping tracks from *A Fresh Aire Christ
 | 13 | Auld Lang Syne | Extraordinaire 12 | `13-auld-lang-syne.mp3` |
 
 **Bridge note:** private CD rips / tribute covers for lobby CDN only — replace with *Christmas Symphony II* when available. Not redistributed in git.
+
+## SomaFM (`somafm.m3u`)
+
+Public Icecast MP3 (128k). Primary mirror `ice2.somafm.com`.
+
+| Station | Stream |
+|---------|--------|
+| Deep Space One | `…/deepspaceone-128-mp3` |
+| Secret Agent | `…/secretagent-128-mp3` |
+| Christmas Lounge | `…/christmas-128-mp3` |
+| Illinois Street Lounge | `…/illstreet-128-mp3` |
+| Groove Salad | `…/groovesalad-128-mp3` |
+| Groove Salad 2 | `…/groovesalad2-128-mp3` |
+| Groove Salad Classic | `…/gsclassic-128-mp3` |
+| Suburbs of Goa | `…/suburbsofgoa-128-mp3` |
