@@ -470,6 +470,33 @@ function folderNameFromPath(projectPath) {
  * No `#` → title = folderName, body = full README.
  * CleverScript-safe.
  */
+// README Watch block → park page: remove Clevertree SI play tags line by line.
+// CleverScript-safe: no regex literals, no .push.
+function stripSiPlayTags(text) {
+  const lines = str(text).split('\n')
+  let out = ''
+  let wrote = false
+  for (let i = 0; i < lines.length; i++) {
+    const raw = str(lines[i])
+    const t = raw.trim()
+    if (t.indexOf('<ct-video') === 0) {
+      continue
+    }
+    if (t.indexOf('<ct-affirm') === 0 || t.indexOf('</ct-affirm') === 0) {
+      continue
+    }
+    if (t === '## Watch') {
+      continue
+    }
+    if (wrote) {
+      out = out + '\n'
+    }
+    out = out + raw
+    wrote = true
+  }
+  return out
+}
+
 function parseReadmeHero(readme, folderName) {
   const raw = str(readme)
   const fallbackTitle = str(folderName)
@@ -1072,6 +1099,9 @@ function routeKind(route) {
   if (route === '/motivation' || route === '/why') {
     return { kind: 'md', file: 'content/motivation.md', title: 'Why we’re doing this' }
   }
+  if (route === '/blog') {
+    return { kind: 'blog', title: 'Blog' }
+  }
   // Retired pages → the in-page lobby chat (#room). Requests + submissions start in chat.
   if (
     route === '/chat' ||
@@ -1433,6 +1463,8 @@ export default function FlashbackApp() {
   let readme = ''
   if (kind.kind === 'home') {
     homeMd = fetchText('content/home.md')
+  }
+  if (kind.kind === 'blog') {
     try {
       const raw = fetchText('content/blog/index.json')
       const data = raw ? JSON.parse(raw) : null
@@ -1728,6 +1760,19 @@ export default function FlashbackApp() {
         />
       </div>
     )
+  } else if (kind.kind === 'blog') {
+    main = (
+      <div className="fb-doc">
+        <h1 className="fb-movie-title">{'Blog'}</h1>
+        <div className="fb-home-blog">
+          {blogPosts.length === 0 ? (
+            <p className="fb-blog-empty">{'No posts yet.'}</p>
+          ) : (
+            blogCards
+          )}
+        </div>
+      </div>
+    )
   } else if (kind.kind === 'app') {
     main = (
       <article className="fb-doc fb-prose">
@@ -1888,10 +1933,12 @@ export default function FlashbackApp() {
     const posterHref = encodeMarkdownUrl(absoluteStreamUrl(projectPosterPath(selected)))
     // Strip Clevertree SI play tags for park MarkdownRenderer (play lives in chat SI).
     // CleverScript has no regex literals — use split/join only.
+    // Drops whole `<ct-video />` lines and the `<ct-affirm>` wrapper (play + ownership
+    // confirmation live in the chat SI), so neither SSR/bake nor the client page can
+    // render videos uncovered or leak raw tags/attributes as text.
     let readmeRaw = hero.body || ''
     try {
-      readmeRaw = str(readmeRaw).split('<ct-video').join('')
-      readmeRaw = readmeRaw.split('## Watch').join('')
+      readmeRaw = stripSiPlayTags(readmeRaw)
     } catch (eStrip) {}
     const readmeMd = rewriteReadmeAssetLinks(readmeRaw, selected ? selected.path : '')
     let mediaSurface = null
@@ -2059,18 +2106,8 @@ export default function FlashbackApp() {
           data-embed="1"
           data-movie-slug=""
         />
-        <div className="fb-home-lead">
-          <div className="fb-home-intro fb-prose">
-            <MarkdownRenderer content={homeMd || '# Welcome'} />
-          </div>
-          <aside className="fb-home-blog" aria-label="Blog">
-            <h2 className="fb-section-title">Blog</h2>
-            {blogPosts.length === 0 ? (
-              <p className="fb-blog-empty">No posts yet.</p>
-            ) : (
-              blogCards
-            )}
-          </aside>
+        <div className="fb-home-intro fb-prose">
+          <MarkdownRenderer content={homeMd || '# Welcome'} />
         </div>
         <section id="setup" className="fb-home-section" aria-label="Setup">
           <h2 className="fb-section-title">Setup</h2>
@@ -2087,7 +2124,11 @@ export default function FlashbackApp() {
             {'If you own a film, you should be able to improve it and share the cut with friends. Flashback is built on personal edits and restoration — not unauthorized distribution — and on a fair-use reading we will not water down.'}
           </p>
           <a className="fb-btn" href="/why">
-            Why we’re doing this
+            {'Why we’re doing this'}
+          </a>
+          {' '}
+          <a className="fb-link fb-home-section-more" href="/blog">
+            {'Blog'}
           </a>
         </section>
         <section id="apps" className="fb-home-section" aria-label="Apps">
@@ -2111,7 +2152,10 @@ export default function FlashbackApp() {
     <StyleContext src="hooks/client/theme.yaml">
       <div className="fb-app">
         <style>
-          {'@keyframes fb-glow-pulse{0%,100%{opacity:0.55}50%{opacity:0.95}}@media (prefers-reduced-motion:no-preference){.fb-screen-glow{animation:fb-glow-pulse 5.5s ease-in-out infinite}}@media (prefers-reduced-motion:reduce){.fb-screen-glow{animation:none!important}}@media (max-width:640px){.fb-movie-stage{flex-direction:column}.fb-movie-poster{width:min(280px,100%)}.fb-gate,.fb-affirmation-native{align-items:stretch;justify-content:flex-start;padding:0;overflow:auto}.fb-gate-panel,.fb-gate-card{max-width:none;width:100%;min-height:100%;border-radius:0;box-shadow:none;box-sizing:border-box;padding:max(20px,env(safe-area-inset-top)) 18px max(24px,env(safe-area-inset-bottom))}}'}
+          {'@keyframes fb-glow-pulse{0%,100%{opacity:0.55}50%{opacity:0.95}}@media (prefers-reduced-motion:no-preference){.fb-screen-glow{animation:fb-glow-pulse 5.5s ease-in-out infinite}}@media (prefers-reduced-motion:reduce){.fb-screen-glow{animation:none!important}}@media (max-width:640px){.fb-movie-stage{flex-direction:column}.fb-movie-poster{width:min(280px,100%)}.fb-gate,.fb-affirmation-native{align-items:stretch;justify-content:flex-start;padding:0;overflow:auto}.fb-gate-panel,.fb-gate-card{max-width:none;width:100%;min-height:100%;border-radius:0;box-shadow:none;box-sizing:border-box;padding:max(20px,env(safe-area-inset-top)) 18px max(24px,env(safe-area-inset-bottom))}}' +
+            '#room.fb-ct-chat-host{position:relative!important;inset:auto!important;transform:none!important;float:none!important;display:flex!important;box-sizing:border-box;width:100%!important;max-width:100%!important;height:min(80vh,760px)!important;min-height:480px!important;max-height:760px!important;margin:0 0 24px!important;overflow:hidden!important;contain:layout paint;isolation:isolate;z-index:1;background:#1B1E24;border:1px solid #3B414B;border-radius:14px;scroll-margin-top:84px}' +
+            '.fb-home-intro{margin-top:4px}.fb-home-section-more{margin-left:14px}' +
+            '@media (max-width:640px){#room.fb-ct-chat-host{height:min(82vh,700px)!important;min-height:440px!important;border-radius:10px}}'}
         </style>
         <div className={playing === true ? 'fb-backdrop fb-backdrop-playing' : 'fb-backdrop'} aria-hidden="true">
           <div className="fb-wall-lights fb-wall-lights-left" />
@@ -2130,7 +2174,7 @@ export default function FlashbackApp() {
             <span className="fb-brand-text">
               <span className="fb-brand-name">Flashback</span>
               <span className="fb-brand-tag">
-                Come for the film. Stay for the conversation.
+                {'Come for the film. Stay for the conversation.'}
               </span>
             </span>
           </a>
