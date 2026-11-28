@@ -1138,8 +1138,9 @@ function routeKind(route) {
   if (slug.indexOf('/') >= 0) {
     return { kind: 'home' }
   }
-  // Legacy long slugs → minimal FanMixes folder slugs (CleverScript: no quoted object keys).
-  const SLUG_REDIRECTS = {}
+  // Legacy long slugs → minimal FanMixes folder slugs (CleverScript: no quoted object keys;
+  // `let` because CleverScript treats `MAP[key] = v` as reassigning a const).
+  let SLUG_REDIRECTS = {}
   SLUG_REDIRECTS['2012-2009-open-the-gates'] = 'open-the-gates'
   SLUG_REDIRECTS['2012-2009-salvation'] = 'salvation'
   SLUG_REDIRECTS['alien-resurrection-1997-unjossed'] = 'alien-unjossed'
