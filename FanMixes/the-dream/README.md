@@ -53,4 +53,4 @@ The Rahad scene stays. It is desperation and loss of agency. Dirk, Reed, and Tod
 
 ---
 
-Want to contribute a cut? See [Submit](/submit).
+Want to contribute a cut? Tell us in [lobby chat](/#room).

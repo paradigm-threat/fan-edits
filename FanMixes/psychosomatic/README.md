@@ -46,4 +46,4 @@ Full list: [CHANGES.md](CHANGES.md).
 
 ---
 
-Want to contribute a cut or fix notes? See [Submit](/submit).
+Want to contribute a cut or fix notes? Tell us in [lobby chat](/#room).

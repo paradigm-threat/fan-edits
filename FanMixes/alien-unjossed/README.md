@@ -53,4 +53,4 @@ That is the voice this edit is refusing to let own the whole of *Alien Resurrect
 
 ---
 
-Want to contribute a cut or fix notes? See [Submit](/submit).
+Want to contribute a cut or fix notes? Tell us in [lobby chat](/#room).

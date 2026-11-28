@@ -48,4 +48,4 @@ The rest of the edit is the usual T3 cleanup. Bad comedy aging worse every year,
 
 ---
 
-Want to contribute a cut or fix notes? See [Submit](/submit).
+Want to contribute a cut or fix notes? Tell us in [lobby chat](/#room).

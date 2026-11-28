@@ -112,8 +112,8 @@
   }
 
   function requestSlug(slug, title) {
-    var subject = encodeURIComponent('Flashback request: ' + (title || slug))
-    global.location.href = '/request?title=' + encodeURIComponent(title || slug) + '&subject=' + subject
+    // Requests start in lobby chat now (no /request page).
+    global.location.href = '/#room'
   }
 
   function emitPresence(kind, payload) {

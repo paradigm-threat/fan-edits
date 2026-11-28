@@ -41,4 +41,4 @@ The brownie button itself (“You first,” about 00:32:56 on the source) is sti
 
 ---
 
-Want to contribute a cut or fix notes? See [Submit](/submit).
+Want to contribute a cut or fix notes? Tell us in [lobby chat](/#room).

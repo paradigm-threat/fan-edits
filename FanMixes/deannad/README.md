@@ -54,4 +54,4 @@ Your player may offer two English tracks:
 
 ---
 
-Want to contribute a cut? See [Submit](/submit). Need VLC one-click setup? See [Setup](/setup).
+Want to contribute a cut? Tell us in [lobby chat](/#room). Need VLC one-click setup? See [Setup](/setup).

@@ -8,7 +8,7 @@ export default function AppDownloads() {
     <section className="fb-app-downloads" aria-label="Flashback apps">
       <p className="fb-app-downloads-version">Legacy Flashback APK retired</p>
       <div className="fb-app-downloads-actions">
-        <a className="fb-btn fb-btn-primary" href="/chat" data-fb-open-chat="1">
+        <a className="fb-btn fb-btn-primary" href="/#room">
           {'Open #' + 'flashback lobby chat'}
         </a>
         <a className="fb-btn" href="https://clevertree.chat/">
@@ -17,7 +17,7 @@ export default function AppDownloads() {
       </div>
       <p className="fb-theater-downloads-note">
         {
-          'Uninstall com.flashback.repository on phones and TVs, then use Clevertree Chat or this site’s Chat dock. Website channels (#web, #flashback, #pt, …) appear first in the channel picker.'
+          'Uninstall com.flashback.repository on phones and TVs, then use Clevertree Chat or this site’s lobby chat. Website channels (#web, #flashback, #pt, …) appear first in the channel picker.'
         }
       </p>
     </section>

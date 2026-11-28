@@ -135,7 +135,7 @@ export default function ExternalPlay(props) {
       streamStatus = 'Ready on Bunny CDN (Now showing).'
     } else {
       streamStatus =
-        'Not Now showing. Open the IPFS link below, use the Flashback App, or Request Drive.'
+        'Not Now showing. Open the IPFS link below, use the Flashback App, or ask in lobby chat.'
     }
   }
 
@@ -201,7 +201,7 @@ export default function ExternalPlay(props) {
         <h3 className="fb-ways-section-title">1. Stream it now</h3>
         <p className="fb-ways-section-help">
           Works for Now showing titles (Bunny CDN HTTPS). Other titles: open the IPFS link below,
-          use the Flashback App, or Request Drive.
+          use the Flashback App, or ask in lobby chat.
         </p>
         <div className="fb-ways-actions fb-theater-external-actions">
           <a
@@ -279,18 +279,6 @@ export default function ExternalPlay(props) {
           </p>
         ) : null}
         <p className="fb-ways-status">{dlStatus}</p>
-      </section>
-
-      <section className="fb-ways-section fb-ways-email">
-        <h3 className="fb-ways-section-title">3. Get links by email</h3>
-        <p className="fb-ways-section-help">
-          Send the request email — the automatic reply includes the shared Drive library.
-        </p>
-        <div className="fb-ways-actions fb-theater-external-actions">
-          <a className="fb-btn fb-theater-request-drive" href="/request">
-            Request Drive links
-          </a>
-        </div>
       </section>
 
       <p className="fb-ways-helpers">

@@ -13,4 +13,4 @@ Waititi’s Ragnarok is already colorful, but living-room playback still hits vi
 
 ---
 
-Want to contribute a cut or fix notes? See [Submit](/submit).
+Want to contribute a cut or fix notes? Tell us in [lobby chat](/#room).

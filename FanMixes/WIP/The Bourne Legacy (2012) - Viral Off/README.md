@@ -43,4 +43,4 @@ No feature rip is on disk yet. Present locally: a torrent stub at `/media/ari/HD
 
 ---
 
-Want to contribute a cut? See [Submit](/submit).
+Want to contribute a cut? Tell us in [lobby chat](/#room).

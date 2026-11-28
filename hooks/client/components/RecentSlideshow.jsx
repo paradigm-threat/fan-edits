@@ -164,8 +164,8 @@ export default function RecentSlideshow(props) {
           <p className="fb-now-showing-sub">
             Ready to play or download on the server right now — not the full library. Other titles:
             stream/download via IPFS when peers are online, or{' '}
-            <a className="fb-link" href="/request">
-              request Drive links
+            <a className="fb-link" href="/#room">
+              ask in lobby chat
             </a>
             .
           </p>

@@ -334,7 +334,7 @@
       el(
         'p',
         'fb-ways-section-help',
-        'Works for Now showing titles (Bunny CDN HTTPS). Other titles: open the IPFS link below, use the Flashback App, or Request Drive.',
+        'Works for Now showing titles (Bunny CDN HTTPS). Other titles: open the IPFS link below, use the Flashback App, or ask in lobby chat.',
       ),
     );
     const streamActions = el('div', 'fb-ways-actions fb-theater-external-actions');
@@ -451,22 +451,6 @@
     dlSec.appendChild(dlStatus);
     root.appendChild(dlSec);
 
-    // --- 3. Email ---
-    const emailSec = el('section', 'fb-ways-section fb-ways-email');
-    emailSec.appendChild(el('h3', 'fb-ways-section-title', '3. Get links by email'));
-    emailSec.appendChild(
-      el(
-        'p',
-        'fb-ways-section-help',
-        'Send the request email — the automatic reply includes the shared Drive library.',
-      ),
-    );
-    const emailActions = el('div', 'fb-ways-actions fb-theater-external-actions');
-    const requestLink = el('a', 'fb-btn fb-theater-request-drive', 'Request Drive links');
-    requestLink.href = '/request';
-    emailActions.appendChild(requestLink);
-    emailSec.appendChild(emailActions);
-    root.appendChild(emailSec);
 
     // Helpers (not primary)
     const helpers = el('p', 'fb-ways-helpers');
@@ -591,7 +575,7 @@
       } else {
         if (!catalogShowing || !streamUrl) {
           streamStatus.textContent =
-            'Not Now showing. Open the IPFS link below, use the Flashback App, or Request Drive.';
+            'Not Now showing. Open the IPFS link below, use the Flashback App, or ask in lobby chat.';
         } else {
           streamStatus.textContent = 'Ready on Bunny CDN (Now showing).';
         }

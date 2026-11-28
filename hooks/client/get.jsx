@@ -14,9 +14,7 @@ import Affirmation, {
   welcomeStorageKey,
   movieStorageKey,
 } from 'hooks/client/native/Affirmation.js'
-import NowShowing from 'hooks/client/native/NowShowing.js'
 import ExternalPlay from 'hooks/client/native/ExternalPlay.js'
-import Board from 'hooks/client/native/Board.js'
 import AppDownloads from 'hooks/client/components/AppDownloads.jsx'
 // SSR-static tip (`hydrate: false`): no embed.js, so gallery CEs never upgrade.
 
@@ -592,37 +590,6 @@ function queryParam(search, key) {
   return ''
 }
 
-function boardQueryFromLocation() {
-  let path = '/'
-  let kind = 'comment'
-  try {
-    const loc = typeof globalThis !== 'undefined' ? globalThis.location : null
-    if (loc && loc.search) {
-      const q = loc.search
-      const rawPath = queryParam(q, 'path')
-      if (rawPath.length > 0) {
-        try {
-          path = globalThis.decodeURIComponent
-            ? globalThis.decodeURIComponent(rawPath)
-            : rawPath
-        } catch (e) {
-          path = rawPath
-        }
-        if (path.charAt(0) !== '/') {
-          path = '/' + path
-        }
-      } else if (loc.pathname && loc.pathname !== '/board') {
-        path = normalizeRoute(loc.pathname)
-      }
-      const rawKind = queryParam(q, 'kind')
-      if (rawKind === 'bug' || rawKind === 'review' || rawKind === 'comment') {
-        kind = rawKind
-      }
-    }
-  } catch (e2) {}
-  return { path: path, kind: kind }
-}
-
 function parseMediaTime(raw) {
   let s = str(raw).trim()
   if (s.length === 0) {
@@ -1105,10 +1072,24 @@ function routeKind(route) {
   if (route === '/motivation' || route === '/why') {
     return { kind: 'md', file: 'content/motivation.md', title: 'Why we’re doing this' }
   }
-  if (route === '/submit' || route === '/contribute') {
-    return { kind: 'md', file: 'content/submit.md', title: 'Submissions' }
+  // Retired pages → the in-page lobby chat (#room). Requests + submissions start in chat.
+  if (
+    route === '/chat' ||
+    route === '/submit' ||
+    route === '/contribute' ||
+    route === '/request' ||
+    route === '/downloads' ||
+    route === '/email' ||
+    route === '/board' ||
+    route === '/feedback' ||
+    route === '/bugs'
+  ) {
+    return { kind: 'redirect', to: '/#room' }
   }
-  if (route === '/setup' || route === '/playback' || route === '/vlc') {
+  if (route === '/playback' || route === '/vlc') {
+    return { kind: 'redirect', to: '/setup' }
+  }
+  if (route === '/setup') {
     return { kind: 'md', file: 'content/setup.md', title: 'Setup for playback' }
   }
   if (route === '/app' || route === '/android' || route === '/apk') {
@@ -1116,15 +1097,6 @@ function routeKind(route) {
   }
   if (route === '/android-lab') {
     return { kind: 'md', file: 'content/android-lab.md', title: 'Android APK lab' }
-  }
-  if (route === '/request' || route === '/downloads' || route === '/email') {
-    return { kind: 'request', file: 'content/request.md', title: 'Request downloads' }
-  }
-  if (route === '/board' || route === '/feedback' || route === '/bugs') {
-    return { kind: 'board' }
-  }
-  if (route === '/chat') {
-    return { kind: 'chat' }
   }
   let slug = route
   if (slug.charAt(0) === '/') {
@@ -1186,125 +1158,6 @@ function navigate(path) {
       return
     }
   } catch (e) {}
-}
-
-/** IRC channel key for page embeds (`movie-<slug>` / `page-<name>`). */
-function chatChannelForRoute(kind, route) {
-  try {
-    if (kind && kind.kind === 'movie' && kind.slug) {
-      return 'movie-' + str(kind.slug)
-    }
-    if (kind && kind.kind === 'home') {
-      return 'page-home'
-    }
-    if (kind && kind.kind === 'board') {
-      return 'page-board'
-    }
-    if (kind && kind.kind === 'chat') {
-      return 'flashback'
-    }
-    if (kind && kind.kind === 'app') {
-      return 'page-app'
-    }
-    if (kind && kind.kind === 'request') {
-      return 'page-request'
-    }
-    if (kind && kind.kind === 'md' && kind.file) {
-      const f = str(kind.file)
-      if (f.indexOf('setup') >= 0) {
-        return 'page-setup'
-      }
-      if (f.indexOf('legal') >= 0) {
-        return 'page-legal'
-      }
-      if (f.indexOf('terms') >= 0) {
-        return 'page-terms'
-      }
-      if (f.indexOf('motivation') >= 0) {
-        return 'page-motivation'
-      }
-      if (f.indexOf('submit') >= 0) {
-        return 'page-submit'
-      }
-      if (f.indexOf('android-lab') >= 0) {
-        return 'page-android-lab'
-      }
-    }
-  } catch (eCh) {}
-  let p = str(route || '/')
-  if (p === '/' || p === '') {
-    return 'page-home'
-  }
-  if (p.charAt(0) === '/') {
-    p = p.slice(1)
-  }
-  // CleverScript: no regex character-class negation / anchors — scrub char-by-char.
-  p = slugChannelPart(p)
-  if (!p) {
-    return 'page-home'
-  }
-  return 'page-' + p
-}
-
-/** Lowercase a–z / 0–9 / _ / - only; other chars → `-`. CleverScript-safe. */
-function slugChannelPart(raw) {
-  const s = str(raw).toLowerCase()
-  let out = ''
-  for (let i = 0; i < s.length; i++) {
-    const ch = s.charAt(i)
-    const code = s.charCodeAt(i)
-    const isNum = code >= 48 && code <= 57
-    const isLower = code >= 97 && code <= 122
-    if (isNum || isLower || ch === '_' || ch === '-') {
-      out = out + ch
-    } else {
-      out = out + '-'
-    }
-  }
-  return out
-}
-
-function stripLeadingHash(raw) {
-  let c = str(raw).trim()
-  if (c.charAt(0) === '#') {
-    c = c.slice(1)
-  }
-  return c
-}
-
-function chatChannelFromLocation(fallback) {
-  try {
-    const loc = typeof globalThis !== 'undefined' ? globalThis.location : null
-    if (loc && loc.search) {
-      const q = str(loc.search)
-      // CleverScript-safe: avoid URLSearchParams / bare String / decodeURIComponent
-      let c = ''
-      const parts = q.charAt(0) === '?' ? q.slice(1).split('&') : q.split('&')
-      for (let i = 0; i < parts.length; i++) {
-        const kv = parts[i].split('=')
-        if (kv[0] === 'c' || kv[0] === 'channel') {
-          const raw = kv.slice(1).join('=') || ''
-          if (typeof globalThis !== 'undefined' && globalThis.decodeURIComponent) {
-            try {
-              c = globalThis.decodeURIComponent(raw)
-            } catch (eDec) {
-              c = raw
-            }
-          } else {
-            c = raw
-          }
-          break
-        }
-      }
-      if (c) {
-        return stripLeadingHash(c)
-      }
-    }
-    if (loc && loc.hash && str(loc.hash).length > 1) {
-      return stripLeadingHash(str(loc.hash))
-    }
-  } catch (eLoc) {}
-  return fallback || 'flashback'
 }
 
 function projectSlug(p) {
@@ -1592,7 +1445,7 @@ export default function FlashbackApp() {
       blogPosts = []
     }
   }
-  if (kind.kind === 'md' || kind.kind === 'request' || kind.kind === 'app') {
+  if (kind.kind === 'md' || kind.kind === 'app') {
     md = fetchText(kind.file)
   }
 
@@ -1641,12 +1494,6 @@ export default function FlashbackApp() {
       }
     } catch (eApk) {}
   }
-
-  const REQUEST_EMAIL = 'ari@asu.edu'
-  const REQUEST_SUBJECT = 'Request: Flashback FanEdit Downloads'
-  const REQUEST_BODY = 'Flashback FanEdit Downloads'
-  const requestMailto =
-    'mailto:ari@asu.edu?subject=Request:%20Flashback%20FanEdit%20Downloads&body=Flashback%20FanEdit%20Downloads'
 
   const selected = kind.kind === 'movie' ? findProject(projects, kind.slug) : null
   if (kind.kind === 'movie' && selected) {
@@ -1854,34 +1701,18 @@ export default function FlashbackApp() {
   }
 
   let main = null
-  if (kind.kind === 'chat') {
-    main = (
-      <div className="fb-doc fb-chat-page">
-        <a className="fb-back" href="/">
-          ← Lobby
-        </a>
-        <h1 className="fb-movie-title">Lobby chat</h1>
-        <p className="fb-movie-blurb">
-          One shared room — <strong>{'#' + 'flashback'}</strong>. Ask for a film, talk with the lobby,
-          or hit Play from the SI panel. Chat opens in the Clevertree fullscreen dock.
-        </p>
-        <a className="fb-btn fb-btn-primary" href="/chat" data-fb-open-chat="1">
-          {'Enter #' + 'flashback'}
-        </a>
-      </div>
-    )
-  } else if (kind.kind === 'board') {
-    const bq = boardQueryFromLocation()
+  if (kind.kind === 'redirect') {
     main = (
       <div className="fb-doc">
-        <a className="fb-back" href="/">
-          ← Library
-        </a>
-        <h1 className="fb-movie-title">Board</h1>
         <p className="fb-movie-blurb">
-          Bugs, comments, and short reviews — public notes on the git comments branch.
+          Taking you to <a className="fb-link" href={kind.to}>{kind.to === '/#room' ? 'lobby chat' : 'Setup'}</a>…
         </p>
-        <Board path={bq.path} kind={bq.kind} />
+        <div
+          className="fb-ct-chat-host"
+          data-relay-park-native="fb-clevertree-chat"
+          data-redirect={kind.to}
+          hidden
+        />
       </div>
     )
   } else if (kind.kind === 'app') {
@@ -1969,50 +1800,6 @@ export default function FlashbackApp() {
         </article>
       )
     }
-  } else if (kind.kind === 'request') {
-    main = (
-      <article className="fb-doc fb-prose">
-        <MarkdownRenderer content={md || '# Request full-quality downloads'} />
-        <form
-          className="fb-request-form"
-          action={requestMailto}
-          method="get"
-          onSubmit={(e) => {
-            try {
-              e.preventDefault()
-            } catch (err) {}
-            try {
-              if (typeof globalThis !== 'undefined' && globalThis.location) {
-                globalThis.location.href = requestMailto
-              }
-            } catch (err2) {}
-          }}
-        >
-          <label className="fb-request-field">
-            <span>To</span>
-            <input type="text" name="to" value={REQUEST_EMAIL} readOnly />
-          </label>
-          <label className="fb-request-field">
-            <span>Subject</span>
-            <input type="text" name="subject" value={REQUEST_SUBJECT} readOnly />
-          </label>
-          <label className="fb-request-field">
-            <span>Body</span>
-            <input type="text" name="body" value={REQUEST_BODY} readOnly />
-          </label>
-          <p className="fb-request-hint">
-            Opens your email app. Send as-is — do not change the subject. The auto-reply has every download link.
-          </p>
-          <button type="submit" className="fb-btn fb-btn-primary fb-request-submit">
-            Open email app
-          </button>
-          <p className="fb-request-fallback">
-            Or mail <code>{REQUEST_EMAIL}</code> with subject{' '}
-            <code>{REQUEST_SUBJECT}</code>
-          </p>
-        </form>
-      </article>
-    )
   } else if (kind.kind === 'movie') {
     const folderName = selected
       ? folderNameFromPath(selected.path)
@@ -2206,7 +1993,7 @@ export default function FlashbackApp() {
               </div>
             ) : (
               <p className="fb-movie-nomedia">
-                Stream this title from lobby chat — open Chat and use the SI panel (Now showing).
+                Stream this title from <a className="fb-link" href="/#room">lobby chat</a> — use the SI panel (Now showing).
                 Project files are still listed below when present.
               </p>
             )}
@@ -2226,8 +2013,8 @@ export default function FlashbackApp() {
               {'Setup'}
             </a>
             {' and '}
-            <a className="fb-link" href="/submit">
-              {'Submit'}
+            <a className="fb-link" href="/#room">
+              {'lobby chat'}
             </a>
             .
           </p>
@@ -2239,9 +2026,9 @@ export default function FlashbackApp() {
               <a className="fb-link" href="/setup">
                 Setup
               </a>{' '}
-              or{' '}
-              <a className="fb-link" href="/submit">
-                Submit
+              or ask in{' '}
+              <a className="fb-link" href="/#room">
+                lobby chat
               </a>{' '}
               once they land.
             </p>
@@ -2252,6 +2039,13 @@ export default function FlashbackApp() {
   } else {
     main = (
       <div className="fb-home">
+        <div
+          id="room"
+          className="fb-ct-chat-host"
+          data-relay-park-native="fb-clevertree-chat"
+          data-embed="1"
+          data-movie-slug=""
+        />
         <div className="fb-home-lead">
           <div className="fb-home-intro fb-prose">
             <MarkdownRenderer content={homeMd || '# Welcome'} />
@@ -2265,20 +2059,38 @@ export default function FlashbackApp() {
             )}
           </aside>
         </div>
-        <p className="fb-home-chat-lead">
-          Browse and play titles in lobby chat — the SI panel is the catalog.
-        </p>
-        <a className="fb-btn fb-btn-primary" href="/chat" data-fb-open-chat="1">
-          {'Enter #' + 'flashback'}
-        </a>
-        <div
-          className="fb-ct-chat-host"
-          data-relay-park-native="fb-clevertree-chat"
-          data-label={'Enter #' + 'flashback'}
-          data-auto-open="1"
-          data-movie-slug=""
-          hidden
-        />
+        <section id="setup" className="fb-home-section" aria-label="Setup">
+          <h2 className="fb-section-title">Setup</h2>
+          <p className="fb-home-section-lead">
+            Titles play in VLC or your phone’s video app. Install VLC once, turn on one-click Open in VLC, and any
+            stream in the lobby opens straight into your player. Anything your browser can’t play shows an
+            “Open externally” menu with the same options.
+          </p>
+          <a className="fb-btn" href="/setup">
+            Full setup guide
+          </a>
+        </section>
+        <section id="why" className="fb-home-section" aria-label="Why">
+          <h2 className="fb-section-title">Why</h2>
+          <p className="fb-home-section-lead">
+            If you own a film, you should be able to improve it and share the cut with friends. Flashback is built on
+            personal edits and restoration — not unauthorized distribution — and on a fair-use reading we will not
+            water down.
+          </p>
+          <a className="fb-btn" href="/why">
+            Why we’re doing this
+          </a>
+        </section>
+        <section id="apps" className="fb-home-section" aria-label="Apps">
+          <h2 className="fb-section-title">Apps</h2>
+          <p className="fb-home-section-lead">
+            Use the lobby on the web, or install the Clevertree browser extension and app — chat opens in the side
+            panel and the catalog plays from the SI panel. The old Flashback APK is retired.
+          </p>
+          <a className="fb-btn" href="/app">
+            Apps
+          </a>
+        </section>
       </div>
     )
   }
@@ -2315,42 +2127,22 @@ export default function FlashbackApp() {
             </span>
           </a>
           <nav className="fb-nav">
-            <a className="fb-link" href="/">
+            <a className="fb-link" href="/#room">
               Lobby
-            </a>
-            <a className="fb-link" href="/chat" data-fb-open-chat="1">
-              Chat
             </a>
             <a className="fb-link" href="/setup">
               Setup
             </a>
-            <a className="fb-link" href="/request">
-              Request
-            </a>
-            <a className="fb-link" href="/motivation">
+            <a className="fb-link" href="/why">
               Why
-            </a>
-            <a className="fb-link" href="/submit">
-              Submit
-            </a>
-            <a className="fb-link" href="/board">
-              Board
             </a>
             <a className="fb-link" href="/app">
               Apps
-            </a>
-            <a className="fb-link" href="/legal">
-              Legal
             </a>
           </nav>
         </header>
         <main className="fb-main">
           {main}
-          {kind.kind !== 'chat' ? (
-            <a className="fb-btn" href="/chat" data-fb-open-chat="1">
-              Open lobby chat
-            </a>
-          ) : null}
         </main>
         <footer className="fb-footer">
           <span className="fb-footer-brand">
@@ -2364,36 +2156,8 @@ export default function FlashbackApp() {
             Flashback Repository
           </span>
           <span className="fb-footer-links">
-            <a className="fb-link" href="/app">
-              {'App'}
-            </a>
-            {' · '}
-            <a className="fb-link" href="/setup">
-              {'Setup / VLC'}
-            </a>
-            {' · '}
-            <a className="fb-link" href="/request">
-              {'Request downloads'}
-            </a>
-            {' · '}
-            <a className="fb-link" href="/motivation">
-              {"Why we're doing this"}
-            </a>
-            {' · '}
-            <a className="fb-link" href="/submit">
-              {'Submissions'}
-            </a>
-            {' · '}
-            <a className="fb-link" href="/board">
-              {'Board / Report a problem'}
-            </a>
-            {' · '}
-            <a className="fb-link" href="/chat">
-              {'Chat'}
-            </a>
-            {' · '}
             <a className="fb-link" href="/legal">
-              {'Ownership'}
+              {'Legal'}
             </a>
             {' · '}
             <a className="fb-link" href="/terms">

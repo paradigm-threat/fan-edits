@@ -26,4 +26,4 @@ One recurring flaw is how women are portrayed, loaded with stereotypical charact
 
 ---
 
-Want to contribute a cut? See [Submit](/submit).
+Want to contribute a cut? Tell us in [lobby chat](/#room).

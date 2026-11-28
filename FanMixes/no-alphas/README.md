@@ -18,4 +18,4 @@ Theatrical *Contact* spends a lot of runtime on Palmer Joss’s private pressure
 
 ---
 
-Want to contribute a cut or fix notes? See [Submit](/submit).
+Want to contribute a cut or fix notes? Tell us in [lobby chat](/#room).

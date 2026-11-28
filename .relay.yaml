@@ -23,12 +23,9 @@ hits:
   movieUnique: true
   exclude:
     - /setup
-    - /submit
-    - /board
     - /chat
     - /legal
     - /terms
-    - /request
     - /motivation
   windows:
     - 1h

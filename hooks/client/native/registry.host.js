@@ -11,7 +11,6 @@
     '/hooks/client/native/telemetry.js',
     '/hooks/client/native/ExternalPlay.host.js',
     '/hooks/client/native/NowShowing.host.js',
-    '/hooks/client/native/Board.host.js',
     '/hooks/client/native/ClevertreeChatButton.host.js',
     '/hooks/client/native/FlashbackMovieSi.host.js',
   ];

@@ -28,4 +28,4 @@ Much of the Baldwin and Buscemi acting pulls focus from the story Sakaguchi insi
 
 ---
 
-Want to contribute a cut? See [Submit](/submit).
+Want to contribute a cut? Tell us in [lobby chat](/#room).

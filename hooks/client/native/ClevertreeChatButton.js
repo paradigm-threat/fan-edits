@@ -13,6 +13,10 @@ export default function ClevertreeChatButton(props) {
   if (p.autoOpen === true || p.autoOpen === '1' || p.autoOpen === 'true') {
     auto = '1'
   }
+  let embed = '0'
+  if (p.embed === true || p.embed === '1' || p.embed === 'true') {
+    embed = '1'
+  }
   let movie = ''
   if (p.movieSlug !== null && p.movieSlug !== undefined) {
     movie = '' + p.movieSlug
@@ -23,6 +27,7 @@ export default function ClevertreeChatButton(props) {
       data-relay-park-native="fb-clevertree-chat"
       data-label={label}
       data-auto-open={auto}
+      data-embed={embed}
       data-movie-slug={movie}
     />
   )

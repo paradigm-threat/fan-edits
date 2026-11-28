@@ -152,10 +152,48 @@
           dock: 'fullscreen',
           noFab: true,
           placeholder:
-            (pack && pack.placeholder) ||
-            "Where can I find a movie… · What do you recommend to watch… · I'd like to request a fan edit of a movie…",
+            (pack && pack.placeholder) || PLACEHOLDER_FALLBACK,
           placeholderCollapsed:
             (pack && pack.placeholder_collapsed) || "Ask for a film…",
+          starters: [],
+        })
+      })
+  }
+
+  var PLACEHOLDER_FALLBACK =
+    "Where can I find a movie… · What do you recommend to watch… · I'd like to request a fan edit of a movie… · I'd like to submit a fan edit I made…"
+
+  /** Lobby + chat as one in-page surface (MyProblem-style #room hero). */
+  function mountEmbed(el) {
+    el.classList.add('fb-ct-room-hero')
+    el.setAttribute('data-channel', CHANNEL)
+    el.setAttribute('aria-label', 'Flashback lobby chat')
+    return ensureAssets()
+      .then(applyTheme)
+      .then(function (pack) {
+        var R = global.CleverTreeRoom
+        if (!R || typeof R.mount !== 'function') {
+          console.warn('[fb-ct] CleverTreeRoom missing')
+          return
+        }
+        if (el._fbRoomApi && el._fbRoomApi.destroy) {
+          try {
+            el._fbRoomApi.destroy()
+          } catch (e) {}
+        }
+        el.innerHTML = ''
+        el._fbRoomApi = R.mount(el, {
+          mode: 'embed',
+          channel: CHANNEL,
+          title: 'Flashback Repository',
+          topicId: 0,
+          aiOpen: true,
+          siteOrigin: location.origin,
+          apiBase: API_BASE,
+          showGather: false,
+          placeholder: (pack && pack.placeholder) || PLACEHOLDER_FALLBACK,
+          placeholderCollapsed:
+            (pack && pack.placeholder_collapsed) || 'Ask for a film…',
           starters: [],
         })
       })
@@ -164,6 +202,18 @@
   function mount(el) {
     if (!el || el.getAttribute('data-fb-ct-mounted') === '1') return
     el.setAttribute('data-fb-ct-mounted', '1')
+    var redirect = el.getAttribute('data-redirect')
+    if (redirect) {
+      try {
+        location.replace(redirect)
+      } catch (e) {}
+      return
+    }
+    if (el.getAttribute('data-embed') === '1') {
+      el.hidden = false
+      mountEmbed(el)
+      return
+    }
     var label = el.getAttribute('data-label') || 'Open lobby chat'
     var auto = el.getAttribute('data-auto-open') === '1'
     var wrap = document.createElement('div')
@@ -220,20 +270,37 @@
       '.fb-ct-chat-open{appearance:none;border:none;border-radius:10px;background:#E7BC70;color:#21180C;font:inherit;font-weight:600;padding:0.75rem 1.25rem;cursor:pointer;min-height:48px}' +
       '.fb-ct-chat-open:hover{filter:brightness(1.05)}' +
       '.fb-ct-chat-hint{margin:0.75rem 0 0;color:#B9B7B0;font-size:0.9rem}' +
-      '.fb-header .fb-link[data-fb-open-chat]{cursor:pointer}'
+      '.fb-ct-room-hero{display:block;width:100%;height:min(82vh,820px);min-height:520px;margin:0 0 2rem;border:1px solid #3B414B;border-radius:14px;overflow:hidden;background:#1B1E24;scroll-margin-top:84px}' +
+      '.fb-ct-room-hero[hidden]{display:none}' +
+      '@media (max-width:640px){.fb-ct-room-hero{height:min(88vh,760px);min-height:460px;border-radius:10px}}'
     document.head.appendChild(st)
   }
 
+  // Lobby links scroll to the in-page #room hero (no fullscreen dock overlay).
   document.addEventListener(
     'click',
     function (ev) {
       var t = ev.target
       if (!t || !t.closest) return
-      var a = t.closest('a[data-fb-open-chat],button[data-fb-open-chat]')
+      var a = t.closest('a[href="/#room"],a[href="#room"]')
       if (!a) return
+      var room = document.getElementById('room')
+      if (!room) return
       ev.preventDefault()
-      openChat({})
+      try {
+        room.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        if (history && history.replaceState) history.replaceState(null, '', '/#room')
+      } catch (e) {}
     },
     true
   )
+
+  // Land on /#room after redirects from retired routes.
+  function scrollToRoomHash() {
+    if (location.hash !== '#room') return
+    var room = document.getElementById('room')
+    if (room) room.scrollIntoView({ block: 'start' })
+  }
+  window.addEventListener('hashchange', scrollToRoomHash)
+  window.addEventListener('load', scrollToRoomHash)
 })(typeof window !== 'undefined' ? window : globalThis)

@@ -30,4 +30,4 @@ Spielberg also likes to portray the human race as decadent and ignorant, and thi
 
 ---
 
-Want to contribute a cut? See [Submit](/submit).
+Want to contribute a cut? Tell us in [lobby chat](/#room).

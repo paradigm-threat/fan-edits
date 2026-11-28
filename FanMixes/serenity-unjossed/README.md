@@ -19,4 +19,4 @@ For an audience that wants the Firefly movie without Reaver shock cuts. Liked on
 
 ---
 
-Want to contribute a cut? See [Submit](/submit).
+Want to contribute a cut? Tell us in [lobby chat](/#room).

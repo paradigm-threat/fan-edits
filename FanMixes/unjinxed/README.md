@@ -40,4 +40,4 @@ Companion to [The Chronicles Of Riddick (2004) — Fry's Edition](../The%20Chron
 
 ---
 
-Want to contribute a cut or fix notes? See [Submit](/submit).
+Want to contribute a cut or fix notes? Tell us in [lobby chat](/#room).

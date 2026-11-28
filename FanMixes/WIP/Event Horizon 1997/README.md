@@ -73,4 +73,4 @@ Full inventory of the notorious / useless sequences: [PLAN.md](PLAN.md).
 
 ---
 
-Want to contribute a cut? See [Submit](/submit).
+Want to contribute a cut? Tell us in [lobby chat](/#room).

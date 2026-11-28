@@ -14,4 +14,4 @@ Frank’s antagonist thread (abuse, kidnapping, river dump, trial, barbecue reve
 
 ---
 
-Want to contribute a cut? See [Submit](/submit).
+Want to contribute a cut? Tell us in [lobby chat](/#room).

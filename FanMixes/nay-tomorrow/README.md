@@ -27,4 +27,4 @@ Tamimi — for an awesome remix that made us pay attention to Silent Hill.
 
 ---
 
-Want to contribute a cut? See [Submit](/submit).
+Want to contribute a cut? Tell us in [lobby chat](/#room).

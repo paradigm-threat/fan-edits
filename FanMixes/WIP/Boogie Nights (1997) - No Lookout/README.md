@@ -13,4 +13,4 @@ The On the Lookout / Valley night-drive / donut-shop kill stretch is a long bad-
 
 ---
 
-Want to contribute a cut? See [Submit](/submit).
+Want to contribute a cut? Tell us in [lobby chat](/#room).

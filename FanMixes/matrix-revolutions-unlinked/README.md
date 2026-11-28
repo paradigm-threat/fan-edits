@@ -38,4 +38,4 @@ What still looks like the original vision is that Square design, finished by ESC
 
 ---
 
-Want to contribute a cut or fix notes? See [Submit](/submit).
+Want to contribute a cut or fix notes? Tell us in [lobby chat](/#room).

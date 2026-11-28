@@ -12,4 +12,4 @@ The theatrical cut piles on unnecessary death scenes and cartoonish Russian-vill
 
 ---
 
-Want to contribute a cut or fix notes? See [Submit](/submit).
+Want to contribute a cut or fix notes? Tell us in [lobby chat](/#room).

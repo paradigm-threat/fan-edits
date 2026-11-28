@@ -344,7 +344,7 @@ READMEs are the **public argument** for the cut — not a dump of hole times (th
 5. **`## Changes`** — runtime removed + hole count; link to `CHANGES.md`; group bullets by theme (not raw timecode lists).
 6. **`## Source media (not in git)`** — rip filename; `_sources/theatrical.srt` for labels; warn if project `*.srt` is cut-timed / unreliable (§12).
 7. **Build / render / sync** — only if the project has scripts; always remind: copy rip **local** before render (§5 Phase F).
-8. Footer: contribute link to `/submit`.
+8. Footer: contribute link to `/#room` (lobby chat).
 
 Optional: poster image under the title; trailer embed; `## TODO` for open picture QC.
 
@@ -396,7 +396,7 @@ Copy source rip from NAS to local disk first (see docs/LLM-FAN-EDIT-INSTRUCTIONS
 
 ---
 
-Want to contribute a cut or fix notes? See [Submit](/submit).
+Want to contribute a cut or fix notes? Tell us in [lobby chat](/#room).
 ```
 
 ---

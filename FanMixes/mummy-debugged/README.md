@@ -40,4 +40,4 @@ Related reading: [AU-062 Mountain of Heaven](https://paradigmthreat.net/influenc
 
 ---
 
-Want to contribute a cut? See [Submit](/submit). Need VLC one-click setup? See [Setup](/setup).
+Want to contribute a cut? Tell us in [lobby chat](/#room). Need VLC one-click setup? See [Setup](/setup).

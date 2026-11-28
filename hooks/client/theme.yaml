@@ -976,40 +976,19 @@ themes:
         background: "var(gold)"
       ".fb-doc":
         fontSize: "1.02rem"
-      ".fb-request-form":
-        marginTop: "1.75rem"
-        marginBottom: "2rem"
-        maxWidth: "28rem"
-        display: "flex"
-        flexDirection: "column"
-        gap: "12px"
-      ".fb-request-field":
-        display: "flex"
-        flexDirection: "column"
-        gap: "4px"
-        fontSize: "0.9rem"
-        color: "var(creamMuted)"
-      ".fb-request-field input":
-        padding: "10px 12px"
-        background: "rgba(12,8,8,0.85)"
+      ".fb-home-section":
+        marginTop: "28px"
+        padding: "18px 20px 20px"
+        background: "linear-gradient(160deg, rgba(42,18,22,0.92), rgba(14,8,10,0.96))"
         border: "1px solid var(border)"
-        color: "var(cream)"
-        fontFamily: "inherit"
-        fontSize: "0.95rem"
-      ".fb-request-hint":
-        margin: "0"
-        fontSize: "0.88rem"
+        scrollMarginTop: "84px"
+      ".fb-home-section .fb-section-title":
+        marginTop: "0"
+      ".fb-home-section-lead":
+        margin: "0 0 14px"
+        maxWidth: "46rem"
         color: "var(creamMuted)"
-      ".fb-request-submit":
-        alignSelf: "flex-start"
-        marginTop: "4px"
-      ".fb-request-fallback":
-        margin: "8px 0 0"
-        fontSize: "0.82rem"
-        color: "var(creamMuted)"
-      ".fb-request-fallback code":
-        color: "var(gold)"
-        fontSize: "0.8rem"
+        lineHeight: "1.6"
       ".fb-prose":
         color: "var(creamMuted)"
         lineHeight: "1.6"

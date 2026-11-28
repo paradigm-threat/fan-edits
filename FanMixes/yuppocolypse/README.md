@@ -77,4 +77,4 @@ Picture-confirm silent pads (holes 6, 36) and any join that still fights intent.
 
 ---
 
-Want to contribute a cut or fix notes? See [Submit](/submit).
+Want to contribute a cut or fix notes? Tell us in [lobby chat](/#room).
