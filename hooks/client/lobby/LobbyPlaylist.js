@@ -1,15 +1,11 @@
 /**
- * flashback-logical-playlist/v1 — web lobby music.
+ * Flashback lobby menu helpers (mode / volume / SomaFM).
+ * Track playback SoT is M3U: lobby.m3u → public-domain.m3u / christmas.m3u
+ * (SI `<ct-playlist>`). This module no longer evaluates JSON track lists.
  *
  * Menu (localStorage `fb-lobby-music-mode`):
  *   off | default | allYear | winter | SomaFM station ids
- * **default** hashes the local date. Year-round: Classical, Deep Space One,
- * Secret Agent, Illinois Street Lounge, Groove Salad, Groove Salad 2,
- * Groove Salad Classic. November–February also include Winter and Christmas Lounge.
- * An explicit choice ignores that roll until the user selects Default again.
  * Volume (localStorage `fb-lobby-volume`): 0–1, default 0.25.
- * Legacy `auto` / `fb-lobby-music-enabled` migrates to default/off.
- * Unset storage stays off (no autoplay for a first visit).
  */
 ;(function (global) {
   'use strict'
@@ -228,24 +224,21 @@
     return src ? src.label : 'Off'
   }
 
-  function tracksFor(playlist, songId) {
-    var songs = (playlist && playlist.songs) || {}
-    var song = songs[songId] || (songId === 'winter' ? songs.christmas : null) || {}
-    var raw = song.tracks || []
-    var tracks = []
-    for (var i = 0; i < raw.length; i++) {
-      var u = String(raw[i] || '').trim()
-      if (u.indexOf('http') === 0) tracks.push(u)
+  /** Map legacy song ids → tip M3U paths (SI ct-playlist is SoT for playback). */
+  function playlistUrlForSong(songId) {
+    if (songId === 'winter') return '/hooks/client/lobby/christmas.m3u'
+    if (songId === 'publicDomain' || songId === 'allYear') {
+      return '/hooks/client/lobby/public-domain.m3u'
     }
-    return { song: song, tracks: tracks }
+    return '/hooks/client/lobby/lobby.m3u'
   }
 
   /**
-   * @param {object} playlist
+   * Host menu helper. Local albums are M3U URLs now (no JSON track lists).
+   * @param {object} [_playlist] ignored (legacy JSON removed)
    * @param {{ mode?: string, enabled?: boolean, theater: boolean, now?: Date }} host
    */
-  function evaluate(playlist, host) {
-    var pl = playlist || {}
+  function evaluate(_playlist, host) {
     var mode =
       host && host.mode != null
         ? normalizeMode(host.mode)
@@ -256,15 +249,13 @@
             : 'off'
     var now = host && host.now
     var theater = !!(host && host.theater)
-    var volume = typeof pl.volume === 'number' ? pl.volume : 0.25
-    var fadeInMs = typeof pl.fadeInMs === 'number' ? pl.fadeInMs : 1200
-    var fadeOutMs = typeof pl.fadeOutMs === 'number' ? pl.fadeOutMs : 800
     var base = {
-      volume: volume,
-      fadeInMs: fadeInMs,
-      fadeOutMs: fadeOutMs,
-      ms: fadeOutMs,
+      volume: DEFAULT_VOLUME,
+      fadeInMs: 1200,
+      fadeOutMs: 800,
+      ms: 800,
       mode: mode,
+      loop: false,
     }
     if (mode === 'off' || theater) {
       base.action = 'fadeOut'
@@ -281,12 +272,11 @@
       base.label = source.label
       return base
     }
-    var loaded = tracksFor(pl, source.songId)
     base.action = 'play'
     base.song = source.songId
-    base.tracks = loaded.tracks
-    base.loop = loaded.song.loop !== false
-    base.shuffle = !!loaded.song.shuffle
+    base.playlistUrl = playlistUrlForSong(source.songId)
+    base.tracks = []
+    base.shuffle = true
     base.label = source.label
     return base
   }
@@ -326,6 +316,7 @@
     readWebEnabled: readWebEnabled,
     writeWebEnabled: writeWebEnabled,
     evaluate: evaluate,
+    playlistUrlForSong: playlistUrlForSong,
     shuffleCopy: shuffleCopy,
   }
 })(typeof globalThis !== 'undefined' ? globalThis : this)

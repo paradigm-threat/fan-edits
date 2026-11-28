@@ -277,7 +277,7 @@
     if (!global.document) return;
     // LobbyPlaylist stays available for SI ct-playlist; header LobbyAudio UI is retired.
     var specs = [
-      { file: 'LobbyPlaylist.js', src: '/hooks/client/lobby/LobbyPlaylist.js?v=45' },
+      { file: 'LobbyPlaylist.js', src: '/hooks/client/lobby/LobbyPlaylist.js?v=46' },
     ];
     var nodes = global.document.scripts || [];
     for (var i = 0; i < specs.length; i++) {

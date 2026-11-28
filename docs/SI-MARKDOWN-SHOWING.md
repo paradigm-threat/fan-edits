@@ -15,7 +15,7 @@ Root `now-showing.json` is **retired**. Play URLs exist only as `<ct-video src="
 
 - `<ct-carousel open="tab" src="/hooks/client/si/showing.json">` — loads the publish list; click opens an SI detail tab for that README.
 - `<ct-video label="…" src="https://….b-cdn.net/…">` — play via MediaController (gesture unlock if autoplay blocked).
-- `<ct-playlist src="/hooks/client/lobby/lobby.playlist.json" autoplay="1">` — lobby music in SI only.
+- `<ct-playlist src="/hooks/client/lobby/lobby.m3u" autoplay="1">` — lobby music in SI only (nested M3U + `#EXT-RANDOM`).
 
 CleverScript-in-SI is **future only**. Chat messages never autoplay media.
 

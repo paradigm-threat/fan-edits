@@ -1,12 +1,12 @@
 /**
  * Site lobby music. Playlist select + volume live in the header.
- * Local tracks come from lobby.playlist.json. SomaFM stations are public Icecast MP3s.
+ * Local albums are tip M3U files (see lobby/lobby.m3u). SomaFM stations are public Icecast MP3s.
  * Autoplay waits for a gesture: unlock / resume.
  */
 ;(function (global) {
   'use strict'
 
-  var PLAYLIST_URL = '/hooks/client/lobby/lobby.playlist.json'
+  var PLAYLIST_URL = '/hooks/client/lobby/lobby.m3u'
   var CHANNELS_URL = 'https://somafm.com/channels.json'
   var audio = null
   var playlist = null

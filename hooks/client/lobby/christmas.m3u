@@ -1,5 +1,5 @@
 #EXTM3U
-# winter — from lobby.playlist.json
+#EXT-RANDOM
 #EXTINF:-1,01-carol-of-the-bells.mp3
 https://flashbackrepository.b-cdn.net/lobby/christmas/01-carol-of-the-bells.mp3
 #EXTINF:-1,02-veni-veni.mp3
