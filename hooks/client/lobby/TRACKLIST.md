@@ -1,23 +1,18 @@
 # Flashback lobby OST — tracklists
 
-Logical playlist: [`lobby.playlist.json`](./lobby.playlist.json).  
+Playlists are **M3U** (tip):
+
+| File | Role |
+|------|------|
+| [`lobby.m3u`](./lobby.m3u) | Master — nests album playlists |
+| [`public-domain.m3u`](./public-domain.m3u) | Classical album |
+| [`christmas.m3u`](./christmas.m3u) | Christmas / winter album |
+
 Audio lives on Bunny CDN (`lobby/public-domain/`, `lobby/christmas/`) — not in git.
 
-## Menu music modes
+SI: `<ct-playlist src="/hooks/client/lobby/lobby.m3u" autoplay="1">`. Nested `.m3u` entries are stacked (finish album → resume master). `#EXT-RANDOM` shuffles that playlist’s entries once when entered. No loop — playback stops when the master finishes.
 
-Header and APK menu: **Off**, **Default**, **Classical**, **Winter**, then SomaFM stations (Deep Space One, Secret Agent, Christmas Lounge, Illinois Street Lounge, Groove Salad, Groove Salad 2, Groove Salad Classic).
-
-| Mode | Behavior |
-|------|----------|
-| off | Silent. A first visit to the website stays here until someone picks a playlist. |
-| default | Same local date always picks the same source. Year-round pool: Classical, Deep Space One, Secret Agent, Illinois Street Lounge, Groove Salad, Groove Salad 2, Groove Salad Classic. November–February also include Winter and Christmas Lounge. |
-| Classical (`allYear`) | Always song `publicDomain` |
-| winter | Always song `winter` (local carols), any month |
-| SomaFM ids | Live Icecast stream for that station, any month |
-
-An explicit playlist ignores the day roll until Default is selected again. Volume defaults to 25%.
-
-## Default song: `publicDomain`
+## Public domain (`public-domain.m3u`)
 
 Harkins-style classical lobby (Mozart-era + common PD staples). Prefer PD/CC0/CC-BY **recordings**.
 
@@ -35,9 +30,9 @@ Harkins-style classical lobby (Mozart-era + common PD staples). Prefer PD/CC0/CC
 | pd-10 | Bach — Brandenburg Concerto No. 3, I | `12-bach-brandenburg-3-i.mp3` | [IA 78](https://archive.org/details/78_brandenburg-concerto-no-3-in-g-major_j-s-bach_gbia0479750b) — George Blood / 78rpm |
 | pd-11 | Handel — Water Music, Alla Hornpipe | `13-handel-water-music-hornpipe.mp3` | [IA 78](https://archive.org/details/78_hornpipe_philharmonia-orchestra-of-hamburg-george-frederick-handel-hans-jrgen-walt_gbia0268936) — George Blood / 78rpm |
 
-**Ingested:** 11 tracks (pd-01–05 + former pd-08–13). Removed: Figaro Overture, Magic Flute Overture, Messiah Hallelujah, Vivaldi Spring.
+**Ingested:** 11 tracks. Removed: Figaro Overture, Magic Flute Overture, Messiah Hallelujah, Vivaldi Spring.
 
-## Winter song: `winter` (Mannheim)
+## Christmas (`christmas.m3u`)
 
 Canonical target: **Mannheim Steamroller — Christmas Symphony II** (2013).
 
@@ -60,7 +55,3 @@ Bridge until that rip is available: overlapping tracks from *A Fresh Aire Christ
 | 13 | Auld Lang Syne | Extraordinaire 12 | `13-auld-lang-syne.mp3` |
 
 **Bridge note:** private CD rips / tribute covers for lobby CDN only — replace with *Christmas Symphony II* when available. Not redistributed in git.
-
-## Default roll
-
-Only **Default** is date-gated. November, December, January, and February add Winter and Christmas Lounge to that roll. Choosing Winter or Christmas Lounge directly still plays them in any month.

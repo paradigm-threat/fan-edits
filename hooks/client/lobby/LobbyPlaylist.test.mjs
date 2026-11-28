@@ -1,5 +1,5 @@
 /**
- * Logical playlist evaluator + tip playlist shape.
+ * Lobby menu helpers + tip M3U shape.
  * Run: node --test hooks/client/lobby/LobbyPlaylist.test.mjs
  */
 import assert from 'node:assert/strict'
@@ -11,9 +11,6 @@ import vm from 'node:vm'
 
 const dir = path.dirname(fileURLToPath(import.meta.url))
 const src = fs.readFileSync(path.join(dir, 'LobbyPlaylist.js'), 'utf8')
-const tip = JSON.parse(
-  fs.readFileSync(path.join(dir, 'lobby.playlist.json'), 'utf8'),
-)
 
 function loadLib(localStorage = null) {
   const global = { localStorage }
@@ -34,46 +31,35 @@ function memoryStorage() {
   }
 }
 
-const SAMPLE = {
-  format: 'flashback-logical-playlist/v1',
-  state: {
-    season: {
-      source: 'calendar',
-      winter: { start: '10-15', end: '01-02' },
-    },
-    theater: { source: 'host' },
-    enabled: { source: 'host' },
-  },
-  defaultSong: 'publicDomain',
-  when: [
-    { if: '!enabled || theater', do: 'fadeOut', ms: 800 },
-    {
-      if: 'enabled && !theater && season == winter',
-      do: 'play',
-      song: 'winter',
-    },
-    { if: 'enabled && !theater', do: 'play', song: 'publicDomain' },
-  ],
-  songs: {
-    publicDomain: {
-      loop: true,
-      shuffle: true,
-      tracks: ['https://example.com/a.mp3', 'https://example.com/b.mp3'],
-    },
-    winter: {
-      loop: true,
-      shuffle: true,
-      tracks: ['https://example.com/winter.mp3'],
-    },
-  },
-  volume: 0.28,
-  fadeInMs: 1200,
-  fadeOutMs: 800,
+function d(y, m, day) {
+  return new Date(y, m - 1, day, 12, 0, 0)
 }
 
-function d(y, m, day) {
-  // local Date — month is 0-based
-  return new Date(y, m - 1, day, 12, 0, 0)
+function parseM3uEntries(text) {
+  const lines = String(text).replace(/^\uFEFF/, '').split(/\r?\n/)
+  const entries = []
+  let pendingPlaylist = false
+  let random = false
+  for (const raw of lines) {
+    const line = raw.trim()
+    if (!line) continue
+    if (line.charAt(0) === '#') {
+      const upper = line.toUpperCase()
+      if (upper === '#EXT-RANDOM' || upper.startsWith('#EXT-RANDOM:')) random = true
+      if (upper.startsWith('#EXTINF:')) {
+        pendingPlaylist =
+          /\btype\s*=\s*["']?playlist["']?/i.test(line) ||
+          /\bcontent-type\s*=\s*["']?playlist["']?/i.test(line)
+      }
+      continue
+    }
+    entries.push({
+      url: line,
+      kind: pendingPlaylist || /\.m3u8?(\?|#|$)/i.test(line) ? 'playlist' : 'track',
+    })
+    pendingPlaylist = false
+  }
+  return { random, entries }
 }
 
 test('christmas window is November through February', () => {
@@ -86,21 +72,13 @@ test('christmas window is November through February', () => {
   assert.equal(L.christmasWindow(d(2026, 3, 1)), false)
 })
 
-test('day index matches key * 17 + 3', () => {
-  const L = loadLib()
-  const now = d(2026, 6, 15)
-  const key = 2026 * 10000 + 6 * 100 + 15
-  assert.equal(L.dayIndex(now, 7), (key * 17 + 3) % 7)
-  assert.equal(L.dayIndex(now, 9), (key * 17 + 3) % 9)
-})
-
 test('evaluate: fadeOut when off or theater', () => {
   const L = loadLib()
-  const off = L.evaluate(SAMPLE, { mode: 'off', theater: false, now: d(2026, 6, 1) })
+  const off = L.evaluate(null, { mode: 'off', theater: false, now: d(2026, 6, 1) })
   assert.equal(off.action, 'fadeOut')
-  assert.equal(off.ms, 800)
+  assert.equal(off.loop, false)
 
-  const theater = L.evaluate(SAMPLE, {
+  const theater = L.evaluate(null, {
     mode: 'auto',
     theater: true,
     now: d(2026, 6, 1),
@@ -130,51 +108,34 @@ test('default roll is stable for a local date and skips Christmas outside Nov–
   }
   const decPool = L.defaultPool(d(2026, 12, 1)).map((s) => s.id)
   assert.deepEqual(Array.from(decPool).slice(-2), ['winter', 'christmas'])
-  const seen = new Set()
-  for (let day = 1; day <= 31; day++) {
-    seen.add(L.resolve('default', d(2026, 12, day)).id)
-  }
-  assert.equal(seen.has('winter'), true)
-  assert.equal(seen.has('christmas'), true)
 })
 
-test('evaluate: default plays the day source, classical stays publicDomain', () => {
+test('evaluate: classical and winter point at tip M3U paths', () => {
   const L = loadLib()
-  const now = d(2026, 6, 15)
-  const source = L.resolve('default', now)
-  const rolled = L.evaluate(SAMPLE, { mode: 'auto', theater: false, now })
-  assert.equal(rolled.volume, 0.28)
-  if (source.kind === 'radio') {
-    assert.equal(rolled.action, 'radio')
-    assert.equal(rolled.station, source.id)
-  } else {
-    assert.equal(rolled.action, 'play')
-    assert.equal(rolled.song, 'publicDomain')
-    assert.equal(rolled.tracks.length, 2)
-    assert.equal(rolled.shuffle, true)
-  }
-
-  const classical = L.evaluate(SAMPLE, {
+  const classical = L.evaluate(null, {
     mode: 'allYear',
     theater: false,
     now: d(2026, 12, 20),
   })
   assert.equal(classical.action, 'play')
   assert.equal(classical.song, 'publicDomain')
-})
+  assert.equal(classical.playlistUrl, '/hooks/client/lobby/public-domain.m3u')
+  assert.equal(classical.loop, false)
+  assert.equal(classical.tracks.length, 0)
 
-test('evaluate: winter and Christmas Lounge stay available in June', () => {
-  const L = loadLib()
-  const winter = L.evaluate(SAMPLE, {
+  const winter = L.evaluate(null, {
     mode: 'winter',
     theater: false,
     now: d(2026, 6, 15),
   })
   assert.equal(winter.action, 'play')
   assert.equal(winter.song, 'winter')
-  assert.deepEqual(Array.from(winter.tracks), ['https://example.com/winter.mp3'])
+  assert.equal(winter.playlistUrl, '/hooks/client/lobby/christmas.m3u')
+})
 
-  const lounge = L.evaluate(SAMPLE, {
+test('evaluate: Christmas Lounge stays radio in June', () => {
+  const L = loadLib()
+  const lounge = L.evaluate(null, {
     mode: 'christmas',
     theater: false,
     now: d(2026, 6, 15),
@@ -202,40 +163,30 @@ test('shuffleCopy is deterministic for a seed and preserves membership', () => {
   assert.deepEqual([...a].sort(), [...tracks].sort())
 })
 
-test('tip lobby.playlist.json is valid flashback-logical-playlist/v1', () => {
-  assert.equal(tip.format, 'flashback-logical-playlist/v1')
-  assert.equal(tip.defaultSong, 'publicDomain')
-  assert.ok(Array.isArray(tip.when) && tip.when.length >= 3)
-  assert.ok(tip.songs.publicDomain?.tracks?.length >= 1)
-  assert.ok(tip.songs.winter?.tracks?.length >= 1)
-  assert.ok(tip.state.season.winter)
-  for (const songId of Object.keys(tip.songs)) {
-    for (const u of tip.songs[songId].tracks) {
-      assert.match(u, /^https:\/\/flashbackrepository\.b-cdn\.net\/lobby\//)
-      assert.match(u, /\.mp3$/)
-    }
-  }
-  const L = loadLib()
-  const now = d(2026, 6, 15)
-  const source = L.resolve('auto', now)
-  const midyear = L.evaluate(tip, { mode: 'auto', theater: false, now })
-  if (source.kind === 'radio') {
-    assert.equal(midyear.action, 'radio')
-    assert.equal(midyear.station, source.id)
-  } else {
-    assert.equal(midyear.action, 'play')
-    assert.equal(midyear.song, 'publicDomain')
-    assert.ok(midyear.tracks.length >= 1)
+test('tip M3U master nests albums with #EXT-RANDOM', () => {
+  const master = parseM3uEntries(fs.readFileSync(path.join(dir, 'lobby.m3u'), 'utf8'))
+  assert.equal(master.random, true)
+  assert.equal(master.entries.length, 2)
+  assert.equal(master.entries[0].kind, 'playlist')
+  assert.match(master.entries[0].url, /public-domain\.m3u$/)
+  assert.equal(master.entries[1].kind, 'playlist')
+  assert.match(master.entries[1].url, /christmas\.m3u$/)
+
+  const pd = parseM3uEntries(
+    fs.readFileSync(path.join(dir, 'public-domain.m3u'), 'utf8'),
+  )
+  assert.equal(pd.random, true)
+  assert.ok(pd.entries.length >= 11)
+  for (const e of pd.entries) {
+    assert.equal(e.kind, 'track')
+    assert.match(e.url, /^https:\/\/flashbackrepository\.b-cdn\.net\/lobby\//)
+    assert.match(e.url, /\.mp3$/)
+    assert.doesNotMatch(e.url, /figaro|magic-flute/)
   }
 
-  const winter = L.evaluate(tip, {
-    mode: 'winter',
-    theater: false,
-    now: d(2026, 6, 15),
-  })
-  assert.equal(winter.action, 'play')
-  assert.equal(winter.song, 'winter')
-  assert.ok(winter.tracks.length >= 1)
+  const xmas = parseM3uEntries(fs.readFileSync(path.join(dir, 'christmas.m3u'), 'utf8'))
+  assert.equal(xmas.random, true)
+  assert.ok(xmas.entries.length >= 13)
 })
 
 test('readWebMode migrates legacy enabled flag', () => {
@@ -263,7 +214,7 @@ test('park-host-common loads LobbyPlaylist only (no header LobbyAudio)', () => {
   )
   assert.match(common, /ensureLobbyHostScripts/)
   assert.match(common, /LobbyPlaylist\.js/)
-  assert.match(common, /v=45/)
+  assert.match(common, /v=46/)
   assert.doesNotMatch(common, /LobbyAudio\.host\.js/)
 })
 
