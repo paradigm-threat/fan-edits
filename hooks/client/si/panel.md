@@ -6,4 +6,4 @@ Ask in chat for a movie you want to watch, or browse what’s showing below.
 
 ## Now showing
 
-<ct-carousel open="tab" src="/hooks/client/si/showing.json"></ct-carousel>
+<ct-carousel open="tab" mode="grid" src="/hooks/client/si/showing.json"></ct-carousel>
