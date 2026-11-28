@@ -28,16 +28,14 @@ Harkins-style classical lobby (Mozart-era + common PD staples). Prefer PD/CC0/CC
 | pd-03 | Mozart — Eine kleine Nachtmusik, III. Menuetto | `03-mozart-eine-kleine-nachtmusik-iii.mp3` | same set as pd-01 |
 | pd-04 | Mozart — Eine kleine Nachtmusik, IV. Rondo | `04-mozart-eine-kleine-nachtmusik-iv.mp3` | same set as pd-01 |
 | pd-05 | Mozart — Symphony No. 40, I. Molto allegro | `05-mozart-symphony-40-i.mp3` | [IA 78](https://archive.org/details/78_symphony-no-40-in-g-minor-k550_mozart-vienna-philharmonic-orchestra-wilhelm-furt_gbia7013241b) — George Blood / 78rpm |
-| pd-06 | Mozart — Le nozze di Figaro, Overture | `06-mozart-figaro-overture.mp3` | Internet Archive 78rpm-style upload (composition PD) |
-| pd-07 | Mozart — Die Zauberflöte, Overture | `07-mozart-magic-flute-overture.mp3` | Internet Archive 78rpm-style upload (composition PD) |
-| pd-08 | Mozart — Piano Concerto No. 21, II. Andante | `08-mozart-piano-concerto-21-ii.mp3` | [IA](https://archive.org/details/MozartPianoConcertoNo.212ndMvmtandaSalzburgMozarteum-dg) — Anda / Salzburg Mozarteum (composition PD; Folksoundomy upload, no explicit CC on item) |
-| pd-09 | Mozart — Clarinet Concerto, II. Adagio | `09-mozart-clarinet-concerto-ii.mp3` | [IA](https://archive.org/details/WolfgangAmadeusMozartClarinetConcertoInAMajorK.622II.Adagio) — composition PD; Folksoundomy upload, no explicit CC on item |
-| pd-10 | Mozart — Ave verum corpus, K. 618 | `10-mozart-ave-verum-corpus.mp3` | [IA 78](https://archive.org/details/78_ave-verum_c-warwick-evans-mozart-squire_gbia0085457a) — George Blood / 78rpm |
-| pd-11 | Bach — Air on the G String | `11-bach-air-on-the-g-string.mp3` | [IA](https://archive.org/details/AirOnTheGStringviolincello) |
-| pd-12 | Bach — Brandenburg Concerto No. 3, I | `12-bach-brandenburg-3-i.mp3` | [IA 78](https://archive.org/details/78_brandenburg-concerto-no-3-in-g-major_j-s-bach_gbia0479750b) — George Blood / 78rpm |
-| pd-13 | Handel — Water Music, Alla Hornpipe | `13-handel-water-music-hornpipe.mp3` | [IA 78](https://archive.org/details/78_hornpipe_philharmonia-orchestra-of-hamburg-george-frederick-handel-hans-jrgen-walt_gbia0268936) — George Blood / 78rpm |
+| pd-06 | Mozart — Piano Concerto No. 21, II. Andante | `08-mozart-piano-concerto-21-ii.mp3` | [IA](https://archive.org/details/MozartPianoConcertoNo.212ndMvmtandaSalzburgMozarteum-dg) — Anda / Salzburg Mozarteum (composition PD; Folksoundomy upload, no explicit CC on item) |
+| pd-07 | Mozart — Clarinet Concerto, II. Adagio | `09-mozart-clarinet-concerto-ii.mp3` | [IA](https://archive.org/details/WolfgangAmadeusMozartClarinetConcertoInAMajorK.622II.Adagio) — composition PD; Folksoundomy upload, no explicit CC on item |
+| pd-08 | Mozart — Ave verum corpus, K. 618 | `10-mozart-ave-verum-corpus.mp3` | [IA 78](https://archive.org/details/78_ave-verum_c-warwick-evans-mozart-squire_gbia0085457a) — George Blood / 78rpm |
+| pd-09 | Bach — Air on the G String | `11-bach-air-on-the-g-string.mp3` | [IA](https://archive.org/details/AirOnTheGStringviolincello) |
+| pd-10 | Bach — Brandenburg Concerto No. 3, I | `12-bach-brandenburg-3-i.mp3` | [IA 78](https://archive.org/details/78_brandenburg-concerto-no-3-in-g-major_j-s-bach_gbia0479750b) — George Blood / 78rpm |
+| pd-11 | Handel — Water Music, Alla Hornpipe | `13-handel-water-music-hornpipe.mp3` | [IA 78](https://archive.org/details/78_hornpipe_philharmonia-orchestra-of-hamburg-george-frederick-handel-hans-jrgen-walt_gbia0268936) — George Blood / 78rpm |
 
-**Ingested:** pd-01–13 (13 tracks). Removed: Messiah Hallelujah, Vivaldi Spring.
+**Ingested:** 11 tracks (pd-01–05 + former pd-08–13). Removed: Figaro Overture, Magic Flute Overture, Messiah Hallelujah, Vivaldi Spring.
 
 ## Winter song: `winter` (Mannheim)
 
