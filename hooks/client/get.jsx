@@ -1393,6 +1393,14 @@ export default function FlashbackApp() {
   ensureOwnershipAckFromBrowser()
   const route = initialRoute()
   const kind = routeKind(route)
+  if (kind.kind === 'redirect') {
+    // Retired routes (/request, /board, …) → lobby chat; client render only (SSR has no location).
+    try {
+      if (typeof globalThis !== 'undefined' && globalThis.location && globalThis.location.replace) {
+        globalThis.location.replace(kind.to)
+      }
+    } catch (eRedir) {}
+  }
   if (kind.kind === 'movie' && kind.slug) {
     ensureMovieOwnAckFromBrowser(kind.slug)
   }
@@ -1705,7 +1713,11 @@ export default function FlashbackApp() {
     main = (
       <div className="fb-doc">
         <p className="fb-movie-blurb">
-          Taking you to <a className="fb-link" href={kind.to}>{kind.to === '/#room' ? 'lobby chat' : 'Setup'}</a>…
+          {'Taking you to '}
+          <a className="fb-link" href={kind.to}>
+            {kind.to === '/#room' ? 'lobby chat' : 'Setup'}
+          </a>
+          {'…'}
         </p>
         <div
           className="fb-ct-chat-host"
@@ -2062,9 +2074,7 @@ export default function FlashbackApp() {
         <section id="setup" className="fb-home-section" aria-label="Setup">
           <h2 className="fb-section-title">Setup</h2>
           <p className="fb-home-section-lead">
-            Titles play in VLC or your phone’s video app. Install VLC once, turn on one-click Open in VLC, and any
-            stream in the lobby opens straight into your player. Anything your browser can’t play shows an
-            “Open externally” menu with the same options.
+            {'Titles play in VLC or your phone’s video app. Install VLC once, turn on one-click Open in VLC, and any stream in the lobby opens straight into your player. Anything your browser can’t play shows an “Open externally” menu with the same options.'}
           </p>
           <a className="fb-btn" href="/setup">
             Full setup guide
@@ -2073,9 +2083,7 @@ export default function FlashbackApp() {
         <section id="why" className="fb-home-section" aria-label="Why">
           <h2 className="fb-section-title">Why</h2>
           <p className="fb-home-section-lead">
-            If you own a film, you should be able to improve it and share the cut with friends. Flashback is built on
-            personal edits and restoration — not unauthorized distribution — and on a fair-use reading we will not
-            water down.
+            {'If you own a film, you should be able to improve it and share the cut with friends. Flashback is built on personal edits and restoration — not unauthorized distribution — and on a fair-use reading we will not water down.'}
           </p>
           <a className="fb-btn" href="/why">
             Why we’re doing this
@@ -2084,8 +2092,7 @@ export default function FlashbackApp() {
         <section id="apps" className="fb-home-section" aria-label="Apps">
           <h2 className="fb-section-title">Apps</h2>
           <p className="fb-home-section-lead">
-            Use the lobby on the web, or install the Clevertree browser extension and app — chat opens in the side
-            panel and the catalog plays from the SI panel. The old Flashback APK is retired.
+            {'Use the lobby on the web, or install the Clevertree browser extension and app — chat opens in the side panel and the catalog plays from the SI panel. The old Flashback APK is retired.'}
           </p>
           <a className="fb-btn" href="/app">
             Apps
