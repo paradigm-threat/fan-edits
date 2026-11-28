@@ -3,6 +3,7 @@
 !downloads/
 !downloads/*.apk
 ops/chat/chat-edge/node_modules/
+ops/chat/logs-mirror/
 
 # Local source rips and extracts. Project files (.kdenlive, edit subs, notes) stay tracked.
 FanMixes/**/_sources/
