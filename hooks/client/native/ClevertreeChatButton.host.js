@@ -151,8 +151,12 @@
           apiBase: API_BASE,
           dock: 'fullscreen',
           noFab: true,
-          placeholder: (pack && pack.placeholder) || "I'd like to watch …",
-          starters: (pack && pack.starters) || [],
+          placeholder:
+            (pack && pack.placeholder) ||
+            "Where can I find a movie… · What do you recommend to watch… · I'd like to request a fan edit of a movie…",
+          placeholderCollapsed:
+            (pack && pack.placeholder_collapsed) || "Ask for a film…",
+          starters: [],
         })
       })
   }
