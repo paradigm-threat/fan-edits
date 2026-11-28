@@ -2101,7 +2101,7 @@ export default function FlashbackApp() {
       </div>
     )
   } else {
-    // Room hero renders OUTSIDE <main> (full viewport width); sections stay in the article column.
+    // Room hero is the first block inside the article column (same margins as the sections).
     roomHero = (
       <section id="room" className="fb-room-band" aria-label="Lobby chat">
         <div
@@ -2125,6 +2125,7 @@ export default function FlashbackApp() {
     }
     main = (
       <div className="fb-home">
+        {roomHero}
         <div className="fb-home-intro fb-prose">
           <MarkdownRenderer content={homeMd || '# Welcome'} />
         </div>
@@ -2189,13 +2190,15 @@ export default function FlashbackApp() {
             '.fb-nav a.fb-link{padding:6px 0}' +
             '.fb-nav a.fb-link[aria-current="true"]{color:#F4F0E8;font-weight:600;text-decoration:underline;text-decoration-color:#E7BC70;text-decoration-thickness:2px;text-underline-offset:0.45em}' +
             'section[id]{scroll-margin-top:calc(var(--fb-header-h) + 16px)}' +
-            '.fb-room-band{position:relative;z-index:2;width:100%;scroll-margin-top:var(--fb-header-h)!important}' +
-            '.fb-room-band .fb-ct-chat-host{position:relative!important;inset:auto!important;transform:none!important;float:none!important;display:flex!important;box-sizing:border-box;width:100%!important;max-width:none!important;height:min(80vh,760px)!important;min-height:480px!important;max-height:760px!important;margin:0!important;overflow:hidden!important;contain:layout paint;isolation:isolate;z-index:1;background:#1B1E24;border:0;border-bottom:1px solid #3B414B;border-radius:0}' +
+            '.fb-room-band{position:relative;margin:0 0 24px;scroll-margin-top:var(--fb-header-h)!important}' +
+            '.fb-room-band .fb-ct-chat-host{position:relative!important;inset:auto!important;transform:none!important;float:none!important;display:flex!important;box-sizing:border-box;width:100%!important;max-width:100%!important;height:min(80vh,760px)!important;min-height:480px!important;margin:0!important;overflow:hidden!important;contain:layout paint;background:#1B1E24;border:1px solid #3B414B;border-radius:14px}' +
             '.fb-room-band .fb-ct-chat-host[hidden]{display:none!important}' +
+            '.fb-room-band .fb-ct-chat-host:fullscreen{width:100vw!important;max-width:none!important;height:100vh!important;max-height:none!important;min-height:0!important;margin:0!important;border:0;border-radius:0;contain:none}' +
+            '.fb-room-band .fb-ct-chat-host:-webkit-full-screen{width:100vw!important;max-width:none!important;height:100vh!important;max-height:none!important;min-height:0!important;margin:0!important;border:0;border-radius:0}' +
             '.fb-home-intro{margin-top:4px}.fb-home-section-more{margin-left:14px}' +
             '.fb-home-teasers{list-style:none;margin:0 0 14px;padding:0}.fb-home-teaser{margin:0 0 6px}' +
             '@media (max-width:900px){.fb-header .fb-brand-tag{display:none}}' +
-            '@media (max-width:640px){.fb-app{--fb-header-h:56px}.fb-header{padding:0 12px!important;gap:10px!important}.fb-header .fb-brand-logo{height:34px;max-width:96px}.fb-header .fb-brand-text{display:none}.fb-nav{gap:13px!important;font-size:0.86rem!important}.fb-room-band .fb-ct-chat-host{height:min(82vh,700px)!important;min-height:440px!important}}'}
+            '@media (max-width:640px){.fb-app{--fb-header-h:56px}.fb-header{padding:0 12px!important;gap:10px!important}.fb-header .fb-brand-logo{height:34px;max-width:96px}.fb-header .fb-brand-text{display:none}.fb-nav{gap:13px!important;font-size:0.86rem!important}.fb-room-band .fb-ct-chat-host{height:min(82vh,700px)!important;min-height:440px!important;border-radius:10px}}'}
         </style>
         <div className={playing === true ? 'fb-backdrop fb-backdrop-playing' : 'fb-backdrop'} aria-hidden="true">
           <div className="fb-wall-lights fb-wall-lights-left" />
@@ -2236,7 +2239,6 @@ export default function FlashbackApp() {
             </a>
           </nav>
         </header>
-        {roomHero}
         <main className="fb-main">
           {main}
         </main>
