@@ -117,14 +117,7 @@
     "favicon": "icons/favicon.svg",
     "app_icon": "icons/app-icon.svg"
   },
-  "starters": [
-    "I'd like to watch \u2026",
-    "Where can I find \u2026?",
-    "What's showing tonight?",
-    "Who's watching right now?",
-    "Tell me about the edit of \u2026",
-    "Can I request \u2026?"
-  ],
-  "placeholder": "I'd like to watch \u2026",
+  "starters": [],
+  "placeholder": "Where can I find a movie\u2026 \u00b7 What do you recommend to watch\u2026 \u00b7 I'd like to request a fan edit of a movie\u2026",
   "placeholder_collapsed": "Ask for a film\u2026"
 }

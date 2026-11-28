@@ -188,9 +188,11 @@ export function openFlashbackChat(opts) {
       if (!L || typeof L.open !== 'function') {
         throw new Error('ClevertreeChatLauncher missing')
       }
-      const starters = (pack && pack.starters) || []
       const placeholder =
-        (pack && pack.placeholder) || "I'd like to watch …"
+        (pack && pack.placeholder) ||
+        "Where can I find a movie… · What do you recommend to watch… · I'd like to request a fan edit of a movie…"
+      const placeholderCollapsed =
+        (pack && pack.placeholder_collapsed) || "Ask for a film…"
       L.open({
         channel: CHANNEL,
         title: opts.title || 'Flashback Repository',
@@ -200,7 +202,8 @@ export function openFlashbackChat(opts) {
         dock: 'fullscreen',
         noFab: true,
         placeholder: placeholder,
-        starters: starters,
+        placeholderCollapsed: placeholderCollapsed,
+        starters: [],
         channelThemeUrl: THEME_PATH,
         onOpenChange: function (open) {
           if (!open) {
