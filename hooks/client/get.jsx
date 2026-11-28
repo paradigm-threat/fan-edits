@@ -2054,8 +2054,9 @@ export default function FlashbackApp() {
               </div>
             ) : (
               <p className="fb-movie-nomedia">
-                Stream this title from <a className="fb-link" href="/#room">lobby chat</a> — use the SI panel (Now showing).
-                Project files are still listed below when present.
+                {'Stream this title from '}
+                <a className="fb-link" href="/#room">{'lobby chat'}</a>
+                {' — use the SI panel (Now showing). Project files are still listed below when present.'}
               </p>
             )}
           </div>
