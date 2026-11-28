@@ -1465,7 +1465,8 @@ export default function FlashbackApp() {
   if (kind.kind === 'home') {
     homeMd = fetchText('content/home.md')
   }
-  if (kind.kind === 'blog') {
+  if (kind.kind === 'blog' || kind.kind === 'home') {
+    const wantBlogBody = kind.kind === 'blog'
     try {
       const raw = fetchText('content/blog/index.json')
       const data = raw ? JSON.parse(raw) : null
@@ -1479,7 +1480,7 @@ export default function FlashbackApp() {
           slug: meta.slug || '',
           date: meta.date || '',
           title: meta.title || 'Post',
-          body: fetchText(meta.path) || '',
+          body: wantBlogBody ? (fetchText(meta.path) || '') : '',
         }])
       }
     } catch (e) {
@@ -1742,6 +1743,7 @@ export default function FlashbackApp() {
   }
 
   let main = null
+  let roomHero = null
   if (kind.kind === 'redirect') {
     main = (
       <div className="fb-doc">
@@ -2099,15 +2101,30 @@ export default function FlashbackApp() {
       </div>
     )
   } else {
-    main = (
-      <div className="fb-home">
+    // Room hero renders OUTSIDE <main> (full viewport width); sections stay in the article column.
+    roomHero = (
+      <section id="room" className="fb-room-band" aria-label="Lobby chat">
         <div
-          id="room"
           className="fb-ct-chat-host"
           data-relay-park-native="fb-clevertree-chat"
           data-embed="1"
           data-movie-slug=""
         />
+      </section>
+    )
+    let blogTeasers = []
+    for (let i = 0; i < blogPosts.length; i++) {
+      const post = blogPosts[i]
+      blogTeasers = blogTeasers.concat([
+        <li key={post.slug || post.title} className="fb-home-teaser">
+          <span className="fb-blog-date">{post.date}</span>
+          {' '}
+          <a className="fb-link" href="/blog">{post.title}</a>
+        </li>
+      ])
+    }
+    main = (
+      <div className="fb-home">
         <div className="fb-home-intro fb-prose">
           <MarkdownRenderer content={homeMd || '# Welcome'} />
         </div>
@@ -2117,7 +2134,7 @@ export default function FlashbackApp() {
             {'Titles play in VLC or your phone’s video app. Install VLC once, turn on one-click Open in VLC, and any stream in the lobby opens straight into your player. Anything your browser can’t play shows an “Open externally” menu with the same options.'}
           </p>
           <a className="fb-btn" href="/setup">
-            Full setup guide
+            {'Read the full setup guide'}
           </a>
         </section>
         <section id="why" className="fb-home-section" aria-label="Why">
@@ -2126,11 +2143,11 @@ export default function FlashbackApp() {
             {'If you own a film, you should be able to improve it and share the cut with friends. Flashback is built on personal edits and restoration — not unauthorized distribution — and on a fair-use reading we will not water down.'}
           </p>
           <a className="fb-btn" href="/why">
-            {'Why we’re doing this'}
+            {'Read why we’re doing this'}
           </a>
           {' '}
-          <a className="fb-link fb-home-section-more" href="/blog">
-            {'Blog'}
+          <a className="fb-link fb-home-section-more" href="/legal">
+            {'Ownership policy'}
           </a>
         </section>
         <section id="apps" className="fb-home-section" aria-label="Apps">
@@ -2139,7 +2156,16 @@ export default function FlashbackApp() {
             {'Use the lobby on the web, or install the Clevertree browser extension and app — chat opens in the side panel and the catalog plays from the SI panel. The old Flashback APK is retired.'}
           </p>
           <a className="fb-btn" href="/app">
-            Apps
+            {'Read more about the apps'}
+          </a>
+        </section>
+        <section id="blog" className="fb-home-section" aria-label="Blog">
+          <h2 className="fb-section-title">Blog</h2>
+          <ul className="fb-home-teasers">
+            {blogTeasers}
+          </ul>
+          <a className="fb-btn" href="/blog">
+            {'Read the blog'}
           </a>
         </section>
       </div>
@@ -2155,9 +2181,21 @@ export default function FlashbackApp() {
       <div className="fb-app">
         <style>
           {'@keyframes fb-glow-pulse{0%,100%{opacity:0.55}50%{opacity:0.95}}@media (prefers-reduced-motion:no-preference){.fb-screen-glow{animation:fb-glow-pulse 5.5s ease-in-out infinite}}@media (prefers-reduced-motion:reduce){.fb-screen-glow{animation:none!important}}@media (max-width:640px){.fb-movie-stage{flex-direction:column}.fb-movie-poster{width:min(280px,100%)}.fb-gate,.fb-affirmation-native{align-items:stretch;justify-content:flex-start;padding:0;overflow:auto}.fb-gate-panel,.fb-gate-card{max-width:none;width:100%;min-height:100%;border-radius:0;box-shadow:none;box-sizing:border-box;padding:max(20px,env(safe-area-inset-top)) 18px max(24px,env(safe-area-inset-bottom))}}' +
-            '#room.fb-ct-chat-host{position:relative!important;inset:auto!important;transform:none!important;float:none!important;display:flex!important;box-sizing:border-box;width:100%!important;max-width:100%!important;height:min(80vh,760px)!important;min-height:480px!important;max-height:760px!important;margin:0 0 24px!important;overflow:hidden!important;contain:layout paint;isolation:isolate;z-index:1;background:#1B1E24;border:1px solid #3B414B;border-radius:14px;scroll-margin-top:84px}' +
+            '.fb-app{--fb-header-h:64px;padding-top:var(--fb-header-h)}html{scroll-behavior:smooth}' +
+            '.fb-header{position:fixed!important;top:0!important;left:0!important;right:0!important;height:var(--fb-header-h);box-sizing:border-box;flex-wrap:nowrap!important;padding:0 20px!important;z-index:200!important;background:rgba(18,20,25,0.94)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}' +
+            '.fb-header .fb-brand-logo{height:44px}' +
+            '.fb-nav{flex-wrap:nowrap!important;gap:20px!important;white-space:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0}' +
+            '.fb-nav::-webkit-scrollbar{display:none}' +
+            '.fb-nav a.fb-link{padding:6px 0}' +
+            '.fb-nav a.fb-link[aria-current="true"]{color:#F4F0E8;font-weight:600;text-decoration:underline;text-decoration-color:#E7BC70;text-decoration-thickness:2px;text-underline-offset:0.45em}' +
+            'section[id]{scroll-margin-top:calc(var(--fb-header-h) + 16px)}' +
+            '.fb-room-band{position:relative;z-index:2;width:100%;scroll-margin-top:var(--fb-header-h)!important}' +
+            '.fb-room-band .fb-ct-chat-host{position:relative!important;inset:auto!important;transform:none!important;float:none!important;display:flex!important;box-sizing:border-box;width:100%!important;max-width:none!important;height:min(80vh,760px)!important;min-height:480px!important;max-height:760px!important;margin:0!important;overflow:hidden!important;contain:layout paint;isolation:isolate;z-index:1;background:#1B1E24;border:0;border-bottom:1px solid #3B414B;border-radius:0}' +
+            '.fb-room-band .fb-ct-chat-host[hidden]{display:none!important}' +
             '.fb-home-intro{margin-top:4px}.fb-home-section-more{margin-left:14px}' +
-            '@media (max-width:640px){#room.fb-ct-chat-host{height:min(82vh,700px)!important;min-height:440px!important;border-radius:10px}}'}
+            '.fb-home-teasers{list-style:none;margin:0 0 14px;padding:0}.fb-home-teaser{margin:0 0 6px}' +
+            '@media (max-width:900px){.fb-header .fb-brand-tag{display:none}}' +
+            '@media (max-width:640px){.fb-app{--fb-header-h:56px}.fb-header{padding:0 12px!important;gap:10px!important}.fb-header .fb-brand-logo{height:34px;max-width:96px}.fb-header .fb-brand-text{display:none}.fb-nav{gap:13px!important;font-size:0.86rem!important}.fb-room-band .fb-ct-chat-host{height:min(82vh,700px)!important;min-height:440px!important}}'}
         </style>
         <div className={playing === true ? 'fb-backdrop fb-backdrop-playing' : 'fb-backdrop'} aria-hidden="true">
           <div className="fb-wall-lights fb-wall-lights-left" />
@@ -2165,7 +2203,7 @@ export default function FlashbackApp() {
           <div className="fb-screen-glow" />
         </div>
         <header className="fb-header">
-          <a className="fb-brand" href="/" aria-label="Flashback Repository">
+          <a className="fb-brand" href="/" aria-label="Flashback Repository" data-fb-spy-home="1">
             <img
               className="fb-brand-logo"
               src="/hooks/client/brand/png/logo-header.png"
@@ -2180,21 +2218,25 @@ export default function FlashbackApp() {
               </span>
             </span>
           </a>
-          <nav className="fb-nav">
-            <a className="fb-link" href="/#room">
-              Lobby
+          <nav className="fb-nav" aria-label="Sections">
+            <a className="fb-link" href="/#room" data-fb-spy="room">
+              {'Lobby'}
             </a>
-            <a className="fb-link" href="/setup">
-              Setup
+            <a className="fb-link" href="/#setup" data-fb-spy="setup">
+              {'Setup'}
             </a>
-            <a className="fb-link" href="/why">
-              Why
+            <a className="fb-link" href="/#why" data-fb-spy="why">
+              {'Why'}
             </a>
-            <a className="fb-link" href="/app">
-              Apps
+            <a className="fb-link" href="/#apps" data-fb-spy="apps">
+              {'Apps'}
+            </a>
+            <a className="fb-link" href="/#blog" data-fb-spy="blog">
+              {'Blog'}
             </a>
           </nav>
         </header>
+        {roomHero}
         <main className="fb-main">
           {main}
         </main>

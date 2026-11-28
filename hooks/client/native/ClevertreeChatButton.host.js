@@ -270,39 +270,147 @@
       '.fb-ct-chat-open{appearance:none;border:none;border-radius:10px;background:#E7BC70;color:#21180C;font:inherit;font-weight:600;padding:0.75rem 1.25rem;cursor:pointer;min-height:48px}' +
       '.fb-ct-chat-open:hover{filter:brightness(1.05)}' +
       '.fb-ct-chat-hint{margin:0.75rem 0 0;color:#B9B7B0;font-size:0.9rem}' +
-      // In-flow hero: must beat clevertree-room.css `.room.ct-room-host{height:100%}`;
-      // `contain:paint` keeps the room's fixed overlays/toasts inside the box.
-      '#room.fb-ct-room-hero{position:relative!important;inset:auto!important;transform:none!important;float:none!important;display:flex!important;box-sizing:border-box;width:100%!important;max-width:100%!important;height:min(80vh,760px)!important;min-height:480px!important;max-height:760px!important;margin:0 0 24px!important;overflow:hidden!important;contain:layout paint;isolation:isolate;z-index:1;background:#1B1E24;border:1px solid #3B414B;border-radius:14px;scroll-margin-top:84px}' +
-      '#room.fb-ct-room-hero[hidden]{display:none!important}' +
-      '@media (max-width:640px){#room.fb-ct-room-hero{height:min(82vh,700px)!important;min-height:440px!important;border-radius:10px}}'
+      // Full-width in-flow hero band (rendered outside the article column by get.jsx);
+      // beats clevertree-room.css `.room.ct-room-host{height:100%}`; `contain:paint`
+      // keeps the room's fixed overlays/toasts inside the box.
+      '.fb-room-band .fb-ct-room-hero{position:relative!important;inset:auto!important;transform:none!important;float:none!important;display:flex!important;box-sizing:border-box;width:100%!important;max-width:none!important;height:min(80vh,760px)!important;min-height:480px!important;max-height:760px!important;margin:0!important;overflow:hidden!important;contain:layout paint;isolation:isolate;z-index:1;background:#1B1E24;border:0;border-bottom:1px solid #3B414B;border-radius:0}' +
+      '.fb-room-band .fb-ct-room-hero[hidden]{display:none!important}' +
+      '@media (max-width:640px){.fb-room-band .fb-ct-room-hero{height:min(82vh,700px)!important;min-height:440px!important}}'
     document.head.appendChild(st)
   }
 
-  // Lobby links scroll to the in-page #room hero (no fullscreen dock overlay).
+  // ---- Header section nav + scrollspy (same approach as myproblem.app SiteHeader) ----
+  // Header links are `/#section` anchors. On the front page they smooth-scroll in place and the
+  // link for the section under the fixed header gets aria-current="true". On other pages they
+  // navigate back to the front-page section.
+  var spyLockUntil = 0
+  var activeSpyId = ''
+
+  function onHomePage() {
+    return location.pathname === '/' || location.pathname === ''
+  }
+
+  function headerOffset() {
+    var hd = document.querySelector('.fb-header')
+    return (hd ? hd.offsetHeight : 64) + 8
+  }
+
+  function spyLinks() {
+    return document.querySelectorAll('.fb-nav a[data-fb-spy]')
+  }
+
+  function spyIds() {
+    var ids = []
+    var links = spyLinks()
+    for (var i = 0; i < links.length; i++) {
+      var id = links[i].getAttribute('data-fb-spy')
+      if (id && ids.indexOf(id) < 0 && document.getElementById(id)) ids.push(id)
+    }
+    return ids
+  }
+
+  function paintActive(id) {
+    var links = spyLinks()
+    for (var i = 0; i < links.length; i++) {
+      var on = !!id && links[i].getAttribute('data-fb-spy') === id
+      if (on) {
+        if (links[i].getAttribute('aria-current') !== 'true') links[i].setAttribute('aria-current', 'true')
+      } else if (links[i].hasAttribute('aria-current')) {
+        links[i].removeAttribute('aria-current')
+      }
+    }
+    var hd = document.querySelector('.fb-header')
+    if (hd && id) hd.setAttribute('data-active-section', id)
+  }
+
+  function setActive(id, updateHash) {
+    activeSpyId = id
+    paintActive(id)
+    if (updateHash && id && location.hash !== '#' + id) {
+      try {
+        history.replaceState(null, '', '/#' + id)
+      } catch (e) {}
+    }
+  }
+
+  function scrollToSection(id, smooth) {
+    var el = document.getElementById(id)
+    if (!el) return false
+    spyLockUntil = Date.now() + 700
+    setActive(id, true)
+    var scroller = document.scrollingElement || document.documentElement
+    var top = id === 'room' ? 0 : el.getBoundingClientRect().top + scroller.scrollTop - headerOffset() + 8
+    try {
+      scroller.scrollTo({ top: Math.max(0, top), behavior: smooth === false ? 'auto' : 'smooth' })
+    } catch (e) {
+      scroller.scrollTop = Math.max(0, top)
+    }
+    return true
+  }
+
+  function pickActiveFromScroll() {
+    if (!onHomePage() || Date.now() < spyLockUntil) return
+    var ids = spyIds()
+    if (!ids.length) return
+    var scroller = document.scrollingElement || document.documentElement
+    var last = ids[0]
+    var off = headerOffset()
+    for (var i = 0; i < ids.length; i++) {
+      var el = document.getElementById(ids[i])
+      if (el && el.getBoundingClientRect().top - off <= 8) last = ids[i]
+    }
+    // Short final sections never reach the header line — hand over at the page bottom.
+    if (window.innerHeight + scroller.scrollTop >= scroller.scrollHeight - 4) last = ids[ids.length - 1]
+    if (last !== activeSpyId || !document.querySelector('.fb-nav a[aria-current="true"]')) {
+      setActive(last, last !== activeSpyId)
+    }
+  }
+
   document.addEventListener(
     'click',
     function (ev) {
       var t = ev.target
       if (!t || !t.closest) return
-      var a = t.closest('a[href="/#room"],a[href="#room"]')
-      if (!a) return
-      var room = document.getElementById('room')
-      if (!room) return
+      var a = t.closest('a')
+      if (!a || ev.defaultPrevented || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button) return
+      var href = a.getAttribute('href') || ''
+      var id = ''
+      if (href.indexOf('/#') === 0) id = href.slice(2)
+      else if (href.indexOf('#') === 0) id = href.slice(1)
+      else if (a.getAttribute('data-fb-spy-home') === '1' && onHomePage()) id = 'room'
+      if (!id || !onHomePage()) return
+      if (!document.getElementById(id)) return
       ev.preventDefault()
-      try {
-        room.scrollIntoView({ behavior: 'smooth', block: 'start' })
-        if (history && history.replaceState) history.replaceState(null, '', '/#room')
-      } catch (e) {}
+      ev.stopPropagation()
+      scrollToSection(id, true)
     },
     true
   )
 
-  // Land on /#room after redirects from retired routes.
-  function scrollToRoomHash() {
-    if (location.hash !== '#room') return
-    var room = document.getElementById('room')
-    if (room) room.scrollIntoView({ block: 'start' })
+  function fromHash() {
+    if (!onHomePage()) return
+    var id = (location.hash || '').replace('#', '')
+    if (id && document.getElementById(id)) scrollToSection(id, false)
+    else pickActiveFromScroll()
   }
-  window.addEventListener('hashchange', scrollToRoomHash)
-  window.addEventListener('load', scrollToRoomHash)
+
+  var spyTicking = false
+  function onScroll() {
+    if (spyTicking) return
+    spyTicking = true
+    window.requestAnimationFrame(function () {
+      spyTicking = false
+      pickActiveFromScroll()
+    })
+  }
+  document.addEventListener('scroll', onScroll, { passive: true, capture: true })
+  window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('hashchange', fromHash)
+  window.addEventListener('load', function () {
+    // Room/section heights settle after assets load; re-land on the hash target.
+    fromHash()
+    setTimeout(fromHash, 800)
+  })
+  // The client runtime re-renders the header; re-apply aria-current and catch missed scrolls.
+  setInterval(pickActiveFromScroll, 250)
 })(typeof window !== 'undefined' ? window : globalThis)
