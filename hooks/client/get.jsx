@@ -2193,13 +2193,13 @@ export default function FlashbackApp() {
             '.fb-nav a.fb-link{padding:6px 0}' +
             '.fb-nav a.fb-link[aria-current="true"]{color:#F4F0E8;font-weight:600;text-decoration:underline;text-decoration-color:#E7BC70;text-decoration-thickness:2px;text-underline-offset:0.45em}' +
             'section[id]{scroll-margin-top:calc(var(--fb-header-h) + 16px)}' +
-            // Room stays in-flow under the header; z-index 250 so chrome stays clickable
-            // when the fixed header overlaps during scroll (owner: "above the header").
-            '.fb-room-band{position:relative;z-index:250;margin:0 0 24px;scroll-margin-top:var(--fb-header-h)!important}' +
-            '.fb-room-band .fb-ct-chat-host,.fb-room-band .fb-ct-room-hero{position:relative!important;z-index:250!important;inset:auto!important;transform:none!important;float:none!important;display:flex!important;box-sizing:border-box;width:100%!important;max-width:100%!important;height:min(80vh,760px)!important;min-height:480px!important;margin:0!important;overflow:hidden!important;contain:layout paint;background:#1B1E24;border:1px solid #3B414B;border-radius:14px}' +
+            // Inline room below .fb-header (200). High z-index only when Clevertree
+            // maximize (.ct-room-maximized) or browser :fullscreen is active.
+            '.fb-room-band{position:relative;z-index:auto;margin:0 0 24px;scroll-margin-top:var(--fb-header-h)!important}' +
+            '.fb-room-band .fb-ct-chat-host,.fb-room-band .fb-ct-room-hero{position:relative!important;z-index:auto!important;inset:auto!important;transform:none!important;float:none!important;display:flex!important;box-sizing:border-box;width:100%!important;max-width:100%!important;height:min(80vh,760px)!important;min-height:480px!important;margin:0!important;overflow:hidden!important;contain:layout paint;background:#1B1E24;border:1px solid #3B414B;border-radius:14px}' +
             '.fb-room-band .fb-ct-chat-host[hidden],.fb-room-band .fb-ct-room-hero[hidden]{display:none!important}' +
-            '.fb-room-band .fb-ct-chat-host:fullscreen,.fb-room-band .fb-ct-room-hero:fullscreen{width:100vw!important;max-width:none!important;height:100vh!important;max-height:none!important;min-height:0!important;margin:0!important;border:0;border-radius:0;contain:none;z-index:401!important}' +
-            '.fb-room-band .fb-ct-chat-host:-webkit-full-screen,.fb-room-band .fb-ct-room-hero:-webkit-full-screen{width:100vw!important;max-width:none!important;height:100vh!important;max-height:none!important;min-height:0!important;margin:0!important;border:0;border-radius:0;z-index:401!important}' +
+            '.fb-room-band .fb-ct-chat-host.ct-room-maximized,.fb-room-band .fb-ct-room-hero.ct-room-maximized,.fb-room-band .fb-ct-chat-host:fullscreen,.fb-room-band .fb-ct-room-hero:fullscreen{position:fixed!important;inset:0!important;width:100vw!important;max-width:none!important;height:100vh!important;max-height:none!important;min-height:0!important;margin:0!important;border:0;border-radius:0;contain:none;z-index:401!important}' +
+            '.fb-room-band .fb-ct-chat-host:-webkit-full-screen,.fb-room-band .fb-ct-room-hero:-webkit-full-screen{position:fixed!important;inset:0!important;width:100vw!important;max-width:none!important;height:100vh!important;max-height:none!important;min-height:0!important;margin:0!important;border:0;border-radius:0;contain:none;z-index:401!important}' +
             '.fb-home-intro{margin-top:4px}.fb-home-section-more{margin-left:14px}' +
             '.fb-home-teasers{list-style:none;margin:0 0 14px;padding:0}.fb-home-teaser{margin:0 0 6px}' +
             '@media (max-width:900px){.fb-header .fb-brand-tag{display:none}}' +

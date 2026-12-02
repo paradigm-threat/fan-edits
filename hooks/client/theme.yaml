@@ -265,10 +265,11 @@ themes:
         marginLeft: "auto"
         marginRight: "auto"
         boxSizing: "border-box"
-      # Above fixed .fb-header (200) so lobby chrome stays clickable when they overlap.
+      # Inline room stays under .fb-header (200). Maximized uses Clevertree
+      # .ct-room-maximized (fixed + high z-index) — needs .fb-main z-index:auto.
       ".fb-room-band":
         position: "relative"
-        zIndex: "250"
+        zIndex: "auto"
       ".fb-affirmation":
         padding: "20px 18px 8px"
         boxSizing: "border-box"
