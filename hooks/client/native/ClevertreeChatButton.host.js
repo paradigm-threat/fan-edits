@@ -14,12 +14,12 @@
     BASE + '/fronts/room/context-tags.js',
     BASE + '/fronts/room/channel-route.js',
     BASE + '/fronts/room/stream-playback.js',
-    BASE + '/fronts/room/clevertree-room.js',
-    BASE + '/fronts/room/chat-launcher.js',
+    BASE + '/fronts/room/clevertree-room.js?v=anim1',
+    BASE + '/fronts/room/chat-launcher.js?v=anim1',
   ]
   var STYLES = [
     BASE + '/fronts/room/tokens.css',
-    BASE + '/fronts/room/clevertree-room.css',
+    BASE + '/fronts/room/clevertree-room.css?v=anim1',
   ]
 
   function loadCss(href) {
@@ -272,11 +272,13 @@
       '.fb-ct-chat-hint{margin:0.75rem 0 0;color:#B9B7B0;font-size:0.9rem}' +
       // Plain in-flow hero inside the article column. Beats clevertree-room.css
       // `.room.ct-room-host{height:100%}`; `contain:paint` keeps the room's fixed
-      // overlays/toasts inside the box. The room host itself may go :fullscreen.
-      '.fb-room-band .fb-ct-room-hero{position:relative!important;inset:auto!important;transform:none!important;float:none!important;display:flex!important;box-sizing:border-box;width:100%!important;max-width:100%!important;height:min(80vh,760px)!important;min-height:480px!important;margin:0!important;overflow:hidden!important;contain:layout paint;background:#1B1E24;border:1px solid #3B414B;border-radius:14px}' +
+      // overlays/toasts inside the box. z-index 250 > .fb-header (200) so room
+      // chrome stays above the fixed site header when they overlap on scroll.
+      '.fb-room-band{position:relative;z-index:250}' +
+      '.fb-room-band .fb-ct-room-hero{position:relative!important;z-index:250!important;inset:auto!important;transform:none!important;float:none!important;display:flex!important;box-sizing:border-box;width:100%!important;max-width:100%!important;height:min(80vh,760px)!important;min-height:480px!important;margin:0!important;overflow:hidden!important;contain:layout paint;background:#1B1E24;border:1px solid #3B414B;border-radius:14px}' +
       '.fb-room-band .fb-ct-room-hero[hidden]{display:none!important}' +
-      '.fb-room-band .fb-ct-room-hero:fullscreen{width:100vw!important;max-width:none!important;height:100vh!important;max-height:none!important;min-height:0!important;margin:0!important;border:0;border-radius:0;contain:none}' +
-      '.fb-room-band .fb-ct-room-hero:-webkit-full-screen{width:100vw!important;max-width:none!important;height:100vh!important;max-height:none!important;min-height:0!important;margin:0!important;border:0;border-radius:0}' +
+      '.fb-room-band .fb-ct-room-hero:fullscreen{width:100vw!important;max-width:none!important;height:100vh!important;max-height:none!important;min-height:0!important;margin:0!important;border:0;border-radius:0;contain:none;z-index:401!important}' +
+      '.fb-room-band .fb-ct-room-hero:-webkit-full-screen{width:100vw!important;max-width:none!important;height:100vh!important;max-height:none!important;min-height:0!important;margin:0!important;border:0;border-radius:0;z-index:401!important}' +
       '@media (max-width:640px){.fb-room-band .fb-ct-room-hero{height:min(82vh,700px)!important;min-height:440px!important;border-radius:10px}}'
     document.head.appendChild(st)
   }
@@ -362,7 +364,10 @@
       if (el && el.getBoundingClientRect().top - off <= 8) last = ids[i]
     }
     // Short final sections never reach the header line — hand over at the page bottom.
-    if (window.innerHeight + scroller.scrollTop >= scroller.scrollHeight - 4) last = ids[ids.length - 1]
+    // Only when actually scrolled; a short page that fits the viewport must stay on Lobby.
+    if (scroller.scrollTop > 8 && window.innerHeight + scroller.scrollTop >= scroller.scrollHeight - 4) {
+      last = ids[ids.length - 1]
+    }
     if (last !== activeSpyId || !document.querySelector('.fb-nav a[aria-current="true"]')) {
       setActive(last, last !== activeSpyId)
     }

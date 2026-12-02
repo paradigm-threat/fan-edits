@@ -254,9 +254,10 @@ themes:
         letterSpacing: "0.12em"
         textTransform: "uppercase"
         color: "var(gold)"
+      # z-index auto (not 2): a stacking context here trapped #room under .fb-header (200).
       ".fb-main":
         position: "relative"
-        zIndex: "2"
+        zIndex: "auto"
         flex: "1"
         padding: "20px 18px 40px"
         maxWidth: "960px"
@@ -264,6 +265,10 @@ themes:
         marginLeft: "auto"
         marginRight: "auto"
         boxSizing: "border-box"
+      # Above fixed .fb-header (200) so lobby chrome stays clickable when they overlap.
+      ".fb-room-band":
+        position: "relative"
+        zIndex: "250"
       ".fb-affirmation":
         padding: "20px 18px 8px"
         boxSizing: "border-box"
