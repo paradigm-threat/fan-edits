@@ -2183,9 +2183,6 @@ export default function FlashbackApp() {
         <style>
           {'@keyframes fb-glow-pulse{0%,100%{opacity:0.55}50%{opacity:0.95}}@media (prefers-reduced-motion:no-preference){.fb-screen-glow{animation:fb-glow-pulse 5.5s ease-in-out infinite}}@media (prefers-reduced-motion:reduce){.fb-screen-glow{animation:none!important}}@media (max-width:640px){.fb-movie-stage{flex-direction:column}.fb-movie-poster{width:min(280px,100%)}.fb-gate,.fb-affirmation-native{align-items:stretch;justify-content:flex-start;padding:0;overflow:auto}.fb-gate-panel,.fb-gate-card{max-width:none;width:100%;min-height:100%;border-radius:0;box-shadow:none;box-sizing:border-box;padding:max(20px,env(safe-area-inset-top)) 18px max(24px,env(safe-area-inset-bottom))}}' +
             '.fb-app{--fb-header-h:64px;padding-top:var(--fb-header-h)}html{scroll-behavior:smooth}' +
-            // Header stays fixed over page text. Main must NOT create a stacking context
-            // (theme.yaml z-index:2), or the room can never paint above the header.
-            '.fb-main{z-index:auto!important}' +
             '.fb-header{position:fixed!important;top:0!important;left:0!important;right:0!important;height:var(--fb-header-h);box-sizing:border-box;flex-wrap:nowrap!important;padding:0 20px!important;z-index:200!important;background:rgba(18,20,25,0.94)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}' +
             '.fb-header .fb-brand-logo{height:44px}' +
             '.fb-nav{flex-wrap:nowrap!important;gap:20px!important;white-space:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0}' +
@@ -2193,13 +2190,11 @@ export default function FlashbackApp() {
             '.fb-nav a.fb-link{padding:6px 0}' +
             '.fb-nav a.fb-link[aria-current="true"]{color:#F4F0E8;font-weight:600;text-decoration:underline;text-decoration-color:#E7BC70;text-decoration-thickness:2px;text-underline-offset:0.45em}' +
             'section[id]{scroll-margin-top:calc(var(--fb-header-h) + 16px)}' +
-            // Inline room below .fb-header (200). High z-index only when Clevertree
-            // maximize (.ct-room-maximized) or browser :fullscreen is active.
-            '.fb-room-band{position:relative;z-index:auto;margin:0 0 24px;scroll-margin-top:var(--fb-header-h)!important}' +
-            '.fb-room-band .fb-ct-chat-host,.fb-room-band .fb-ct-room-hero{position:relative!important;z-index:auto!important;inset:auto!important;transform:none!important;float:none!important;display:flex!important;box-sizing:border-box;width:100%!important;max-width:100%!important;height:min(80vh,760px)!important;min-height:480px!important;margin:0!important;overflow:hidden!important;contain:layout paint;background:#1B1E24;border:1px solid #3B414B;border-radius:14px}' +
+            // Host layout only — room stacking (inline under header / maximize cover)
+            // lives in Clevertree clevertree-room.css + syncEmbedPortal.
+            '.fb-room-band{position:relative;margin:0 0 24px;scroll-margin-top:var(--fb-header-h)!important}' +
+            '.fb-room-band .fb-ct-chat-host,.fb-room-band .fb-ct-room-hero{position:relative!important;inset:auto!important;transform:none!important;float:none!important;display:flex!important;box-sizing:border-box;width:100%!important;max-width:100%!important;height:min(80vh,760px)!important;min-height:480px!important;margin:0!important;overflow:hidden!important;contain:layout paint;background:#1B1E24;border:1px solid #3B414B;border-radius:14px}' +
             '.fb-room-band .fb-ct-chat-host[hidden],.fb-room-band .fb-ct-room-hero[hidden]{display:none!important}' +
-            '.fb-room-band .fb-ct-chat-host.ct-room-maximized,.fb-room-band .fb-ct-room-hero.ct-room-maximized,.fb-room-band .fb-ct-chat-host:fullscreen,.fb-room-band .fb-ct-room-hero:fullscreen{position:fixed!important;inset:0!important;width:100vw!important;max-width:none!important;height:100vh!important;max-height:none!important;min-height:0!important;margin:0!important;border:0;border-radius:0;contain:none;z-index:401!important}' +
-            '.fb-room-band .fb-ct-chat-host:-webkit-full-screen,.fb-room-band .fb-ct-room-hero:-webkit-full-screen{position:fixed!important;inset:0!important;width:100vw!important;max-width:none!important;height:100vh!important;max-height:none!important;min-height:0!important;margin:0!important;border:0;border-radius:0;contain:none;z-index:401!important}' +
             '.fb-home-intro{margin-top:4px}.fb-home-section-more{margin-left:14px}' +
             '.fb-home-teasers{list-style:none;margin:0 0 14px;padding:0}.fb-home-teaser{margin:0 0 6px}' +
             '@media (max-width:900px){.fb-header .fb-brand-tag{display:none}}' +

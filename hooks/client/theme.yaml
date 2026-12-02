@@ -254,10 +254,9 @@ themes:
         letterSpacing: "0.12em"
         textTransform: "uppercase"
         color: "var(gold)"
-      # z-index auto (not 2): a stacking context here trapped #room under .fb-header (200).
       ".fb-main":
         position: "relative"
-        zIndex: "auto"
+        zIndex: "2"
         flex: "1"
         padding: "20px 18px 40px"
         maxWidth: "960px"
@@ -265,11 +264,9 @@ themes:
         marginLeft: "auto"
         marginRight: "auto"
         boxSizing: "border-box"
-      # Inline room stays under .fb-header (200). Maximized uses Clevertree
-      # .ct-room-maximized (fixed + high z-index) — needs .fb-main z-index:auto.
+      # Room stacking owned by Clevertree (inline auto / maximize portal).
       ".fb-room-band":
         position: "relative"
-        zIndex: "auto"
       ".fb-affirmation":
         padding: "20px 18px 8px"
         boxSizing: "border-box"
