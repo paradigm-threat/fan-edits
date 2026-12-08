@@ -4,7 +4,7 @@
 (function (global) {
   'use strict'
 
-  var BASE = 'https://clevertree.chat'
+  var BASE = 'https://api.clevertree.chat'
   var API_BASE = 'https://api.clevertree.chat'
   var THEME_URL = '/hooks/client/chat-theme/theme.json'
   var CHANNEL = '#flashback'
@@ -14,12 +14,12 @@
     BASE + '/fronts/room/context-tags.js',
     BASE + '/fronts/room/channel-route.js',
     BASE + '/fronts/room/stream-playback.js',
-    BASE + '/fronts/room/clevertree-room.js?v=chatif1',
-    BASE + '/fronts/room/chat-launcher.js?v=chatif1',
+    BASE + '/fronts/room/clevertree-room.js?v=chatif2',
+    BASE + '/fronts/room/chat-launcher.js?v=chatif2',
   ]
   var STYLES = [
     BASE + '/fronts/room/tokens.css',
-    BASE + '/fronts/room/clevertree-room.css?v=chatif1',
+    BASE + '/fronts/room/clevertree-room.css?v=chatif2',
   ]
 
   function loadCss(href) {
@@ -152,10 +152,48 @@
           dock: 'fullscreen',
           noFab: true,
           placeholder:
-            (pack && pack.placeholder) ||
-            "Where can I find a movie… · What do you recommend to watch… · I'd like to request a fan edit of a movie…",
+            (pack && pack.placeholder) || PLACEHOLDER_FALLBACK,
           placeholderCollapsed:
             (pack && pack.placeholder_collapsed) || "Ask for a film…",
+          starters: [],
+        })
+      })
+  }
+
+  var PLACEHOLDER_FALLBACK =
+    "Where can I find a movie… · What do you recommend to watch… · I'd like to request a fan edit of a movie… · I'd like to submit a fan edit I made…"
+
+  /** Lobby + chat as one in-page surface (MyProblem-style #room hero). */
+  function mountEmbed(el) {
+    el.classList.add('fb-ct-room-hero')
+    el.setAttribute('data-channel', CHANNEL)
+    el.setAttribute('aria-label', 'Flashback lobby chat')
+    return ensureAssets()
+      .then(applyTheme)
+      .then(function (pack) {
+        var R = global.CleverTreeRoom
+        if (!R || typeof R.mount !== 'function') {
+          console.warn('[fb-ct] CleverTreeRoom missing')
+          return
+        }
+        if (el._fbRoomApi && el._fbRoomApi.destroy) {
+          try {
+            el._fbRoomApi.destroy()
+          } catch (e) {}
+        }
+        el.innerHTML = ''
+        el._fbRoomApi = R.mount(el, {
+          mode: 'embed',
+          channel: CHANNEL,
+          title: 'Flashback Repository',
+          topicId: 0,
+          aiOpen: true,
+          siteOrigin: location.origin,
+          apiBase: API_BASE,
+          showGather: false,
+          placeholder: (pack && pack.placeholder) || PLACEHOLDER_FALLBACK,
+          placeholderCollapsed:
+            (pack && pack.placeholder_collapsed) || 'Ask for a film…',
           starters: [],
         })
       })
@@ -164,6 +202,18 @@
   function mount(el) {
     if (!el || el.getAttribute('data-fb-ct-mounted') === '1') return
     el.setAttribute('data-fb-ct-mounted', '1')
+    var redirect = el.getAttribute('data-redirect')
+    if (redirect) {
+      try {
+        location.replace(redirect)
+      } catch (e) {}
+      return
+    }
+    if (el.getAttribute('data-embed') === '1') {
+      el.hidden = false
+      mountEmbed(el)
+      return
+    }
     var label = el.getAttribute('data-label') || 'Open lobby chat'
     var auto = el.getAttribute('data-auto-open') === '1'
     var wrap = document.createElement('div')
@@ -211,7 +261,7 @@
   // Expose for header Chat link
   global.FlashbackClevertreeChat = { open: openChat, ensureAssets: ensureAssets, applyTheme: applyTheme }
 
-  var cssId = 'fb-ct-chat-bar-css'
+  var cssId = 'fb-ct-chat-bar-css-zinline'
   if (!document.getElementById(cssId)) {
     var st = document.createElement('style')
     st.id = cssId
@@ -220,8 +270,103 @@
       '.fb-ct-chat-open{appearance:none;border:none;border-radius:10px;background:#E7BC70;color:#21180C;font:inherit;font-weight:600;padding:0.75rem 1.25rem;cursor:pointer;min-height:48px}' +
       '.fb-ct-chat-open:hover{filter:brightness(1.05)}' +
       '.fb-ct-chat-hint{margin:0.75rem 0 0;color:#B9B7B0;font-size:0.9rem}' +
-      '.fb-header .fb-link[data-fb-open-chat]{cursor:pointer}'
+      // Host layout only (height/contain/border). Room stacking is Clevertree
+      // standard CSS + syncEmbedPortal — no Flashback z-index compensation.
+      '.fb-room-band{position:relative}' +
+      '.fb-room-band .fb-ct-room-hero{position:relative!important;inset:auto!important;transform:none!important;float:none!important;display:flex!important;box-sizing:border-box;width:100%!important;max-width:100%!important;height:min(80vh,760px)!important;min-height:480px!important;margin:0!important;overflow:hidden!important;contain:layout paint;background:#1B1E24;border:1px solid #3B414B;border-radius:14px}' +
+      '.fb-room-band .fb-ct-room-hero[hidden]{display:none!important}' +
+      '@media (max-width:640px){.fb-room-band .fb-ct-room-hero{height:min(82vh,700px)!important;min-height:440px!important;border-radius:10px}}'
     document.head.appendChild(st)
+  }
+
+  // ---- Header section nav + scrollspy (same approach as myproblem.app SiteHeader) ----
+  // Header links are `/#section` anchors. On the front page they smooth-scroll in place and the
+  // link for the section under the fixed header gets aria-current="true". On other pages they
+  // navigate back to the front-page section.
+  var spyLockUntil = 0
+  var activeSpyId = ''
+
+  function onHomePage() {
+    return location.pathname === '/' || location.pathname === ''
+  }
+
+  function headerOffset() {
+    var hd = document.querySelector('.fb-header')
+    return (hd ? hd.offsetHeight : 64) + 8
+  }
+
+  function spyLinks() {
+    return document.querySelectorAll('.fb-nav a[data-fb-spy]')
+  }
+
+  function spyIds() {
+    var ids = []
+    var links = spyLinks()
+    for (var i = 0; i < links.length; i++) {
+      var id = links[i].getAttribute('data-fb-spy')
+      if (id && ids.indexOf(id) < 0 && document.getElementById(id)) ids.push(id)
+    }
+    return ids
+  }
+
+  function paintActive(id) {
+    var links = spyLinks()
+    for (var i = 0; i < links.length; i++) {
+      var on = !!id && links[i].getAttribute('data-fb-spy') === id
+      if (on) {
+        if (links[i].getAttribute('aria-current') !== 'true') links[i].setAttribute('aria-current', 'true')
+      } else if (links[i].hasAttribute('aria-current')) {
+        links[i].removeAttribute('aria-current')
+      }
+    }
+    var hd = document.querySelector('.fb-header')
+    if (hd && id) hd.setAttribute('data-active-section', id)
+  }
+
+  function setActive(id, updateHash) {
+    activeSpyId = id
+    paintActive(id)
+    if (updateHash && id && location.hash !== '#' + id) {
+      try {
+        history.replaceState(null, '', '/#' + id)
+      } catch (e) {}
+    }
+  }
+
+  function scrollToSection(id, smooth) {
+    var el = document.getElementById(id)
+    if (!el) return false
+    spyLockUntil = Date.now() + 700
+    setActive(id, true)
+    var scroller = document.scrollingElement || document.documentElement
+    var top = id === 'room' ? 0 : el.getBoundingClientRect().top + scroller.scrollTop - headerOffset() + 8
+    try {
+      scroller.scrollTo({ top: Math.max(0, top), behavior: smooth === false ? 'auto' : 'smooth' })
+    } catch (e) {
+      scroller.scrollTop = Math.max(0, top)
+    }
+    return true
+  }
+
+  function pickActiveFromScroll() {
+    if (!onHomePage() || Date.now() < spyLockUntil) return
+    var ids = spyIds()
+    if (!ids.length) return
+    var scroller = document.scrollingElement || document.documentElement
+    var last = ids[0]
+    var off = headerOffset()
+    for (var i = 0; i < ids.length; i++) {
+      var el = document.getElementById(ids[i])
+      if (el && el.getBoundingClientRect().top - off <= 8) last = ids[i]
+    }
+    // Short final sections never reach the header line — hand over at the page bottom.
+    // Only when actually scrolled; a short page that fits the viewport must stay on Lobby.
+    if (scroller.scrollTop > 8 && window.innerHeight + scroller.scrollTop >= scroller.scrollHeight - 4) {
+      last = ids[ids.length - 1]
+    }
+    if (last !== activeSpyId || !document.querySelector('.fb-nav a[aria-current="true"]')) {
+      setActive(last, last !== activeSpyId)
+    }
   }
 
   document.addEventListener(
@@ -229,11 +374,46 @@
     function (ev) {
       var t = ev.target
       if (!t || !t.closest) return
-      var a = t.closest('a[data-fb-open-chat],button[data-fb-open-chat]')
-      if (!a) return
+      var a = t.closest('a')
+      if (!a || ev.defaultPrevented || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button) return
+      var href = a.getAttribute('href') || ''
+      var id = ''
+      if (href.indexOf('/#') === 0) id = href.slice(2)
+      else if (href.indexOf('#') === 0) id = href.slice(1)
+      else if (a.getAttribute('data-fb-spy-home') === '1' && onHomePage()) id = 'room'
+      if (!id || !onHomePage()) return
+      if (!document.getElementById(id)) return
       ev.preventDefault()
-      openChat({})
+      ev.stopPropagation()
+      scrollToSection(id, true)
     },
     true
   )
+
+  function fromHash() {
+    if (!onHomePage()) return
+    var id = (location.hash || '').replace('#', '')
+    if (id && document.getElementById(id)) scrollToSection(id, false)
+    else pickActiveFromScroll()
+  }
+
+  var spyTicking = false
+  function onScroll() {
+    if (spyTicking) return
+    spyTicking = true
+    window.requestAnimationFrame(function () {
+      spyTicking = false
+      pickActiveFromScroll()
+    })
+  }
+  document.addEventListener('scroll', onScroll, { passive: true, capture: true })
+  window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('hashchange', fromHash)
+  window.addEventListener('load', function () {
+    // Room/section heights settle after assets load; re-land on the hash target.
+    fromHash()
+    setTimeout(fromHash, 800)
+  })
+  // The client runtime re-renders the header; re-apply aria-current and catch missed scrolls.
+  setInterval(pickActiveFromScroll, 250)
 })(typeof window !== 'undefined' ? window : globalThis)
