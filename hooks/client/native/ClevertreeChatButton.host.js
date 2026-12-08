@@ -4,7 +4,7 @@
 (function (global) {
   'use strict'
 
-  var BASE = 'https://clevertree.chat'
+  var BASE = 'https://api.clevertree.chat'
   var API_BASE = 'https://api.clevertree.chat'
   var THEME_URL = '/hooks/client/chat-theme/theme.json'
   var CHANNEL = '#flashback'
@@ -14,12 +14,12 @@
     BASE + '/fronts/room/context-tags.js',
     BASE + '/fronts/room/channel-route.js',
     BASE + '/fronts/room/stream-playback.js',
-    BASE + '/fronts/room/clevertree-room.js?v=chatif1',
-    BASE + '/fronts/room/chat-launcher.js?v=chatif1',
+    BASE + '/fronts/room/clevertree-room.js?v=chatif2',
+    BASE + '/fronts/room/chat-launcher.js?v=chatif2',
   ]
   var STYLES = [
     BASE + '/fronts/room/tokens.css',
-    BASE + '/fronts/room/clevertree-room.css?v=chatif1',
+    BASE + '/fronts/room/clevertree-room.css?v=chatif2',
   ]
 
   function loadCss(href) {
