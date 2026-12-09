@@ -1,8 +1,9 @@
 #EXTM3U
 #EXT-RANDOM
+# SoT: clevos-music Bunny (do not point at flashbackrepository.b-cdn.net/lobby)
 #EXTINF:-1 type="playlist",Public domain
-/hooks/client/lobby/public-domain.m3u
+https://clevos-music.b-cdn.net/playlists/public-domain.m3u
 #EXTINF:-1 type="playlist",Christmas
-/hooks/client/lobby/christmas.m3u
+https://clevos-music.b-cdn.net/playlists/christmas.m3u
 #EXTINF:-1 type="playlist",SomaFM
-/hooks/client/lobby/somafm.m3u
+https://clevos-music.b-cdn.net/playlists/somafm.m3u

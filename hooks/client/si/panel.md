@@ -2,7 +2,7 @@
 
 Ask in chat for a movie you want to watch, or browse what’s showing below.
 
-<ct-playlist src="/hooks/client/lobby/lobby.m3u" autoplay="1"></ct-playlist>
+<ct-playlist src="https://clevos-music.b-cdn.net/playlists/lobby.m3u" autoplay="1"></ct-playlist>
 
 ## Now showing
 
