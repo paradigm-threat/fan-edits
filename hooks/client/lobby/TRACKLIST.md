@@ -13,7 +13,7 @@ Published M3Us (also under `hooks/client/playlists/` in that repo):
 
 Tip files in this folder are **stubs** that nest those absolute URLs so local relative links cannot drift back to the Flashback music CDN.
 
-SI: `<ct-playlist src="https://clevos-music.b-cdn.net/playlists/lobby.m3u" autoplay="1">`. Nested `.m3u` entries are stacked (finish album → resume master). `#EXT-RANDOM` shuffles that playlist’s entries once when entered. No loop — playback stops when the master finishes.
+SI: `<ct-music src="https://clevos-music.b-cdn.net/playlists/lobby.m3u" catalog="https://clevos-music.b-cdn.net/catalog/browse.jsonl" open="popup" autoplay="1">`. Nested `.m3u` entries are stacked (finish album → resume master). `#EXT-RANDOM` shuffles that playlist’s entries once when entered. No loop — playback stops when the master finishes.
 
 Rebuild album M3Us from catalog tags with `python3 clevos/scripts/music/build-lobby-m3u.py` (`Flashback Classical` / `Flashback Christmas` on `meta.yaml` rows).
 
