@@ -14,12 +14,12 @@
     BASE + '/fronts/room/context-tags.js',
     BASE + '/fronts/room/channel-route.js',
     BASE + '/fronts/room/stream-playback.js',
-    BASE + '/fronts/room/clevertree-room.js?v=chatif3',
-    BASE + '/fronts/room/chat-launcher.js?v=chatif3',
+    BASE + '/fronts/room/clevertree-room.js?v=chatif4',
+    BASE + '/fronts/room/chat-launcher.js?v=chatif4',
   ]
   var STYLES = [
     BASE + '/fronts/room/tokens.css',
-    BASE + '/fronts/room/clevertree-room.css?v=chatif3',
+    BASE + '/fronts/room/clevertree-room.css?v=chatif4',
   ]
 
   function loadCss(href) {
