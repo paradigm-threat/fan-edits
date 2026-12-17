@@ -1,0 +1,54 @@
+{
+  "schema": "flashback.calendar.v1",
+  "tz": "local",
+  "days": {
+    "12-15": {
+      "title": "Fear and Loathing in Las Vegas (1998) \u2014 No North Star",
+      "readme": "/FanMixes/no-north-star/README.md",
+      "poster": "/FanMixes/no-north-star/poster.jpg",
+      "year": 1998
+    },
+    "12-16": {
+      "title": "American Psycho (2000) \u2014 Psychosomatic",
+      "readme": "/FanMixes/psychosomatic/README.md",
+      "poster": "/FanMixes/psychosomatic/poster.jpg",
+      "year": 2000
+    },
+    "12-17": {
+      "title": "Boogie Nights (1997) \u2014 The Dream",
+      "readme": "/FanMixes/the-dream/README.md",
+      "poster": "/FanMixes/the-dream/poster.jpg",
+      "year": 1997
+    },
+    "12-18": {
+      "title": "Tron Legacy (2010) \u2014 The Miracle",
+      "readme": "/FanMixes/the-miracle/README.md",
+      "poster": "/FanMixes/the-miracle/poster.jpg",
+      "year": 2010
+    },
+    "12-19": {
+      "title": "Alien Resurrection (1997) \u2014 UnJossed",
+      "readme": "/FanMixes/alien-unjossed/README.md",
+      "poster": "/FanMixes/alien-unjossed/poster.jpg",
+      "year": 1997
+    },
+    "12-24": {
+      "title": "The Day After Tomorrow (2004) \u2014 Yuppocolypse",
+      "readme": "/FanMixes/yuppocolypse/README.md",
+      "poster": "/FanMixes/yuppocolypse/poster.jpg",
+      "year": 2004
+    },
+    "12-25": {
+      "title": "Van Helsing (2004) \u2014 DeAnna'd",
+      "readme": "/FanMixes/deannad/README.md",
+      "poster": "/FanMixes/deannad/poster.jpg",
+      "year": 2004
+    },
+    "12-31": {
+      "title": "2012 (2009) \u2014 Open The Gates",
+      "readme": "/FanMixes/open-the-gates/README.md",
+      "poster": "/FanMixes/open-the-gates/poster.jpg",
+      "year": 2009
+    }
+  }
+}
