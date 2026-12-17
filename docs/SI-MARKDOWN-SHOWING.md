@@ -40,7 +40,7 @@ Predetermined **one title per calendar date**. Keys are `MM-DD` (leap day option
 - `<ct-day-feature src="/hooks/client/si/calendar.json" open="auto">` — resolves today’s `MM-DD` locally; empty state or featured poster. `open="auto"` opens the FanMix README detail tab once per session (full write-up + `<ct-video>`); `open="tab"` waits for a click.
 - `<ct-carousel open="tab" mode="grid" src="/hooks/client/si/showing.json">` — loads the publish list as a wrapping grid (default horizontal strip if `mode` omitted); click opens an SI detail tab for that README.
 - `<ct-video label="…" src="https://….b-cdn.net/…">` — play via MediaController (gesture unlock if autoplay blocked).
-- `<ct-playlist src="/hooks/client/lobby/lobby.m3u" autoplay="1" theme="system">` — lobby music in SI only (nested M3U + `#EXT-RANDOM`). `theme` is `light` | `dark` | `system` (OS `prefers-color-scheme`); omit to follow the room theme.
+- `<ct-music src="https://clevos-music.b-cdn.net/playlists/lobby.m3u" open="popup" autoplay="1">` — lobby music in SI only (nested M3U + `#EXT-RANDOM`).
 
 CleverScript-in-SI is **future only**. Chat messages never autoplay media.
 
