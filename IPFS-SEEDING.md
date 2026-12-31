@@ -34,6 +34,16 @@ See also: [docs/RELAY_DESKTOP.md](docs/RELAY_DESKTOP.md), [docs/PARKED_THIN_VIDE
 3. Optional: install repo hooks so staged binaries are ingested before commit:
    `relay-ipfs-ingest --install-hooks`
 
+## Large files stay out of git
+
+`scripts/check-large-binaries.py` refuses videos, app builds, archives and anything over 5 MB. GitLab has no runner for this project, so turn on the hook once per clone:
+
+```bash
+git config core.hooksPath scripts/git-hooks
+```
+
+New app builds go on Bunny, with only the link and SHA-256 in git. The three apps already in `downloads/` stay until they're replaced.
+
 ## Source renders (local disk)
 
 Final encodes are kept **outside Git** on NAS/local disk. The bulk helper expects:
